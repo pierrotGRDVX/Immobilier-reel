@@ -187,6 +187,12 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"nomRue\"", response.data)
         self.assertIn(b"id=\"numeroRue\"", response.data)
         self.assertIn(b"id=\"complement\"", response.data)
+        self.assertIn(b"id=\"ouvrir-ville-modal\"", response.data)
+        self.assertIn(b"id=\"popupVille\"", response.data)
+        self.assertIn(b"id=\"formulaireVille\"", response.data)
+        self.assertIn(b"Ajouter ville", response.data)
+        self.assertIn(b"name=\"ville\"", response.data)
+        self.assertIn(b"name=\"codePostal\"", response.data)
 
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
@@ -208,6 +214,8 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"supprimerBien", scriptResponse.data)
             self.assertIn(b"reportValidity", scriptResponse.data)
             self.assertIn(b"/api/assurances", scriptResponse.data)
+            self.assertIn(b"popupVille", scriptResponse.data)
+            self.assertIn(b"showModal", scriptResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")

@@ -30,6 +30,8 @@ const assuranceForm = document.querySelector("#assurance-form");
 const proprioSelect = document.querySelector("#personneId");
 const proprioStatus = document.querySelector("#proprioStatus");
 const adresseSubmitButton = adresseForm.querySelector("button[type='submit']");
+const popupVille = document.querySelector("#popupVille");
+const ouvrirVilleModalButton = document.querySelector("#ouvrir-ville-modal");
 
 async function readResponse(response) {
     const result = await response.json();
@@ -369,6 +371,9 @@ assuranceForm.addEventListener("submit", enregistrerGlobal);
 boutonEnregistrementGlobal.addEventListener("click", enregistrerGlobal);
 hasGarage.addEventListener("change", mettreAJourGarageFerme);
 ouvrirAdresseModalButton.addEventListener("click", ouvrirModale);
+ouvrirVilleModalButton.addEventListener("click", () => {
+    popupVille.showModal();
+});
 villeSelect.addEventListener("change", () => {
     adresseSubmitButton.disabled = villeSelect.value === "";
 });
@@ -385,3 +390,4 @@ chargerVilles();
 Promise.all([chargerAdressesBien(), chargerProprios()]).finally(() => {
     boutonEnregistrementGlobal.disabled = false;
 });
+popupVille.showModal();

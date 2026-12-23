@@ -20,6 +20,13 @@
                     aria-haspopup="dialog"
                     aria-controls="adresse-modal"
                 >Ajouter adresse</button>
+                <button
+                    id="ouvrir-ville-modal"
+                    class="button is-primary is-fullwidth"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="popupVille"
+                >Ajouter une ville</button>
             </nav>
             <p id="adresse-status" class="status" role="status" aria-live="polite"></p>
         </aside>
@@ -221,6 +228,22 @@
         </footer>
     </form>
 </div>
+<dialog id="popupVille" aria-label="Ajouter ville">
+    <form id="formulaireVille" method="dialog">
+        <h2>Ajouter ville</h2>
+
+        <label for="ville">Nom de la ville</label>
+        <input id="ville" name="ville" type="text" maxlength="120" autocomplete="address-level2" required>
+
+        <label for="codePostal">Code postal</label>
+        <input id="codePostal" name="codePostal" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
+
+        <div class="field-row">
+            <button type="submit" value="annuler" formnovalidate>Annuler</button>
+            <button type="submit" value="ajouter">Ajouter</button>
+        </div>
+    </form>
+</dialog>
 <noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation, les adresses, les villes et les propriétaires, et pour ajouter un bien, une adresse ou une assurance.</noscript>
 {% endblock %}
 
