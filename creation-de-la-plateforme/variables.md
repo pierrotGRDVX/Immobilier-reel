@@ -9,16 +9,17 @@ Le serveur utilise Python avec Flask et l’interface utilise JavaScript. Les ex
 ## Règles de création
 
 1. **Être compréhensible par un utilisateur français** : toutes les variables doivent être nommées avec des termes français ou des termes techniques couramment compris en français, sans jargon inutile.
-2. **Donner un rôle précis** : une variable doit représenter une seule notion métier ou technique.
-3. **Utiliser un nom explicite** : le nom doit permettre de comprendre la valeur portée sans lire tout le contexte.
-4. **Limiter la portée** : déclarer la variable au plus près de son utilisation et dans le bloc le plus restreint possible.
-5. **Privilégier l’immutabilité** : utiliser une constante lorsque la valeur ne doit pas être réassignée.
-6. **Initialiser explicitement** : ne pas laisser une variable dans un état indéfini lorsque le langage l’autorise.
-7. **Typer ou documenter la valeur** : utiliser le système de types du langage ou une documentation claire lorsque le typage est dynamique.
-8. **Éviter les valeurs magiques** : extraire les valeurs métier ou techniques répétées dans des constantes nommées.
-9. **Ne pas réutiliser une variable pour un autre concept** : créer une nouvelle variable lorsque le sens ou le type change.
-10. **Éviter les variables globales** : passer les dépendances et les valeurs par des paramètres ou des objets explicitement définis.
-11. **Vérifier la convention à chaque revue** : tout ajout ou renommage doit respecter la checklist de ce document.
+2. **Autoriser certains termes anglais usuels et techniques** : des termes comme `cache`, `buffer`, `id` ou `URL` peuvent être utilisés lorsqu’ils sont très courants dans le code et immédiatement compréhensibles dans leur contexte technique.
+3. **Donner un rôle précis** : une variable doit représenter une seule notion métier ou technique.
+4. **Utiliser un nom explicite** : le nom doit permettre de comprendre la valeur portée sans lire tout le contexte.
+5. **Limiter la portée** : déclarer la variable au plus près de son utilisation et dans le bloc le plus restreint possible.
+6. **Privilégier l’immutabilité** : utiliser une constante lorsque la valeur ne doit pas être réassignée.
+7. **Initialiser explicitement** : ne pas laisser une variable dans un état indéfini lorsque le langage l’autorise.
+8. **Typer ou documenter la valeur** : utiliser le système de types du langage ou une documentation claire lorsque le typage est dynamique.
+9. **Éviter les valeurs magiques** : extraire les valeurs métier ou techniques répétées dans des constantes nommées.
+10. **Ne pas réutiliser une variable pour un autre concept** : créer une nouvelle variable lorsque le sens ou le type change.
+11. **Éviter les variables globales** : passer les dépendances et les valeurs par des paramètres ou des objets explicitement définis.
+12. **Vérifier la convention à chaque revue** : tout ajout ou renommage doit respecter la checklist de ce document.
 
 ## Règles de nommage
 
@@ -67,6 +68,7 @@ Avant de valider toute création ou modification d’une variable :
 
 - [ ] Son rôle métier ou technique est clairement identifié.
 - [ ] Son nom est compréhensible par un utilisateur français.
+- [ ] Tout terme anglais utilisé est très usuel, technique et compréhensible dans son contexte.
 - [ ] Son nom est explicite et respecte la convention du tableau.
 - [ ] Sa portée est aussi réduite que possible.
 - [ ] Elle est immuable sauf si une réassignation est nécessaire.
