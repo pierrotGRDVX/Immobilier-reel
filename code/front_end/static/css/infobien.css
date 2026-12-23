@@ -28,6 +28,32 @@
     overflow-wrap: anywhere;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+#ouvrir-locataire-modal {
+    margin-top: 1rem;
+}
+
+#locataire-form .modal-card-body {
+    display: grid;
+    gap: 0.65rem;
+}
+
+#locataire-form label {
+    font-weight: 650;
+}
+
+#locataire-form .select,
+#locataire-form select {
+    width: 100%;
+}
+
+#locataire-form .modal-card-foot {
+    gap: 0.75rem;
+}
+
 .back-link {
     margin-top: 1rem;
 }

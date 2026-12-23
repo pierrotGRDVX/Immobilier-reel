@@ -31,16 +31,26 @@
 
         <section class="bloc info-box" aria-labelledby="locataire-title">
             <h2 id="locataire-title">Locataire</h2>
-            <dl class="info-list">
+            <dl id="locataire-infos" class="info-list" hidden>
                 <dt>Nom</dt>
-                <dd id="info-locataire-nom">Non renseigné</dd>
+                <dd id="info-locataire-nom"></dd>
                 <dt>Sexe</dt>
-                <dd id="info-locataire-sexe">Non renseigné</dd>
+                <dd id="info-locataire-sexe"></dd>
                 <dt>Téléphone</dt>
-                <dd id="info-locataire-telephone">Non renseigné</dd>
+                <dd id="info-locataire-telephone"></dd>
                 <dt>Email</dt>
-                <dd id="info-locataire-email">Non renseigné</dd>
+                <dd id="info-locataire-email"></dd>
             </dl>
+            <p id="locataire-empty" class="status">Aucun locataire enregistré pour ce bien.</p>
+            <button
+                id="ouvrir-locataire-modal"
+                class="button is-primary"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="locataire-modal"
+                hidden
+            >Ajouter locataire</button>
+            <p id="locataire-status" class="status" role="status" aria-live="polite"></p>
         </section>
 
         <section class="bloc info-box" aria-labelledby="gestionnaire-title">
@@ -67,6 +77,34 @@
     </div>
     <p class="back-link"><a href="{{ url_for('page.gestionbien') }}">Retour à la gestion des biens</a></p>
     <noscript>JavaScript est nécessaire pour afficher les informations du bien.</noscript>
+</div>
+
+<div id="locataire-modal" class="modal" aria-hidden="true">
+    <div class="modal-background js-fermer-modale"></div>
+    <form id="locataire-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="locataire-modal-title">
+        <header class="modal-card-head">
+            <p id="locataire-modal-title" class="modal-card-title">Ajouter un locataire</p>
+            <button
+                id="fermer-locataire-modal"
+                class="delete js-fermer-modale"
+                type="button"
+                aria-label="Fermer"
+            ></button>
+        </header>
+        <section class="modal-card-body">
+            <label for="locataire-select">Locataire</label>
+            <div class="select is-fullwidth">
+                <select id="locataire-select" name="locataireId" required disabled>
+                    <option value="">Chargement des locataires…</option>
+                </select>
+            </div>
+            <p id="locataire-form-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+        <footer class="modal-card-foot">
+            <button id="enregistrer-locataire" class="button is-primary" type="submit" disabled>Enregistrer</button>
+            <button class="button js-fermer-modale" type="button">Annuler</button>
+        </footer>
+    </form>
 </div>
 {% endblock %}
 

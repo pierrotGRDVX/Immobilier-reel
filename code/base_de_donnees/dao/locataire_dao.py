@@ -28,6 +28,23 @@ class LocataireDAO(SqliteDAO):
             email=locataireDTO.email,
         )
 
+    def get_by_id(self, locataireId: int) -> LocataireDTO:
+        with self.connect() as connection:
+            ligne = connection.execute(
+                "SELECT id, nom, prenom, sexe, telephone, email FROM locataire WHERE id = ?",
+                (locataireId,),
+            ).fetchone()
+        if ligne is None:
+            raise KeyError(locataireId)
+        return LocataireDTO(
+            id=ligne["id"],
+            nom=ligne["nom"],
+            prenom=ligne["prenom"],
+            sexe=ligne["sexe"],
+            telephone=ligne["telephone"],
+            email=ligne["email"],
+        )
+
     def getAll(self) -> list[LocataireDTO]:
         with self.connect() as connection:
             lignes = connection.execute(
