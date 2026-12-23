@@ -9,6 +9,9 @@ class SqliteDAO:
         self.cheminBase = Path(cheminBase)
         self.cheminBase.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as connection:
+            tableTypesBienExistante = connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'typesBien'"
+            ).fetchone()
             connection.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS villes (
@@ -16,6 +19,11 @@ class SqliteDAO:
                     nom TEXT NOT NULL,
                     codePostal TEXT NOT NULL,
                     UNIQUE (nom, codePostal)
+                );
+
+                CREATE TABLE IF NOT EXISTS typesBien (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL UNIQUE
                 );
 
                 CREATE TABLE IF NOT EXISTS adresses (
@@ -28,6 +36,16 @@ class SqliteDAO:
                 );
                 """
             )
+            if tableTypesBienExistante is None:
+                connection.executemany(
+                    "INSERT INTO typesBien (nom) VALUES (?)",
+                    [
+                        ("Appartement",),
+                        ("Maison",),
+                        ("Terrain",),
+                        ("Local commercial",),
+                    ],
+                )
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:

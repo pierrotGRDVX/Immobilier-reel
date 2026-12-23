@@ -24,9 +24,24 @@
             <p id="adresse-status" class="status" role="status" aria-live="polite"></p>
         </aside>
         <div class="column">
-            <section class="bloc" aria-labelledby="form-title">
-                <h2 id="form-title">Ajouter un bien</h2>
-                <form id="property-form">
+            <form id="property-form">
+                <section class="bloc" aria-labelledby="type-bien-title">
+                    <h2 id="type-bien-title">Type de bien</h2>
+                    <fieldset
+                        id="types-bien-fieldset"
+                        class="types-bien-fieldset"
+                        aria-labelledby="type-bien-title"
+                        aria-describedby="types-bien-status"
+                        disabled
+                    >
+                        <legend class="is-sr-only">Choix du type de bien</legend>
+                        <div id="types-bien-list" class="types-bien-list"></div>
+                    </fieldset>
+                    <p id="types-bien-status" class="status" role="status" aria-live="polite">Chargement des types de bien…</p>
+                </section>
+
+                <section class="bloc property-fields" aria-labelledby="form-title">
+                    <h2 id="form-title">Ajouter un bien</h2>
                     <label for="name">Nom du bien</label>
                     <input id="name" name="name" type="text" maxlength="120" required>
 
@@ -49,9 +64,9 @@
 
                     <button type="submit">Enregistrer le bien</button>
                     <p id="form-status" class="status" role="status" aria-live="polite"></p>
-                </form>
-                <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
-            </section>
+                </section>
+            </form>
+            <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
         </div>
     </div>
 </div>
@@ -100,7 +115,7 @@
         </footer>
     </form>
 </div>
-<noscript>JavaScript est nécessaire pour charger les villes et ajouter un bien ou une adresse.</noscript>
+<noscript>JavaScript est nécessaire pour charger les types de bien et les villes, et pour ajouter un bien ou une adresse.</noscript>
 {% endblock %}
 
 {% block scripts %}

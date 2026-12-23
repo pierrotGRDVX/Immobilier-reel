@@ -1,8 +1,12 @@
 const API_URL = "/api/properties";
+const TYPES_BIEN_API_URL = "/api/types-bien";
 const VILLES_API_URL = "/api/villes";
 const ADRESSES_API_URL = "/api/adresses";
 const propertyForm = document.querySelector("#property-form");
 const formStatus = document.querySelector("#form-status");
+const typesBienFieldset = document.querySelector("#types-bien-fieldset");
+const typesBienList = document.querySelector("#types-bien-list");
+const typesBienStatus = document.querySelector("#types-bien-status");
 const adresseModal = document.querySelector("#adresse-modal");
 const adresseForm = document.querySelector("#adresse-form");
 const villeSelect = document.querySelector("#villeId");
@@ -37,6 +41,42 @@ function fermerModale() {
     document.documentElement.classList.remove("is-clipped");
     ouvrirAdresseModalButton.focus();
     adresseModal.setAttribute("aria-hidden", "true");
+}
+
+async function chargerTypesBien() {
+    typesBienFieldset.disabled = true;
+    typesBienStatus.textContent = "Chargement des types de bien…";
+
+    try {
+        const reponse = await fetch(TYPES_BIEN_API_URL);
+        const typesBien = await readResponse(reponse);
+        typesBienList.replaceChildren();
+        typesBien.forEach((typeBien) => {
+            const radioId = `type-bien-${typeBien.id}`;
+            const label = document.createElement("label");
+            label.className = "type-bien-option";
+            label.htmlFor = radioId;
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "typeBienId";
+            radio.id = radioId;
+            radio.value = typeBien.id;
+            label.append(radio, document.createTextNode(typeBien.nom));
+            typesBienList.appendChild(label);
+        });
+
+        typesBienFieldset.disabled = typesBien.length === 0;
+        typesBienStatus.textContent = typesBien.length === 0
+            ? "Aucun type de bien enregistré."
+            : "";
+    } catch (error) {
+        typesBienList.replaceChildren();
+        typesBienFieldset.disabled = true;
+        typesBienStatus.textContent = error instanceof Error
+            ? error.message
+            : "Impossible de charger les types de bien.";
+    }
 }
 
 async function chargerVilles() {
@@ -155,4 +195,5 @@ document.addEventListener("keydown", (event) => {
         fermerModale();
     }
 });
+chargerTypesBien();
 chargerVilles();

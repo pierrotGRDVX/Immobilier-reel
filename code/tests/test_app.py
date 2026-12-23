@@ -64,6 +64,14 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"/static/js/ajouterbien.js", response.data)
         self.assertIn(b"/static/css/ajouterbien.css", response.data)
         self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b"id=\"type-bien-title\"", response.data)
+        self.assertIn(b"Type de bien", response.data)
+        self.assertIn(b"id=\"types-bien-fieldset\"", response.data)
+        self.assertIn(b"id=\"types-bien-list\"", response.data)
+        self.assertLess(
+            response.data.index(b"id=\"type-bien-title\""),
+            response.data.index(b"id=\"form-title\""),
+        )
         self.assertIn(b"id=\"ouvrir-adresse-modal\"", response.data)
         self.assertIn(b"Ajouter adresse", response.data)
         self.assertIn(b"id=\"adresse-modal\"", response.data)
@@ -76,6 +84,8 @@ class AppTest(unittest.TestCase):
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"chargerTypesBien", scriptResponse.data)
+            self.assertIn(b"/api/types-bien", scriptResponse.data)
             self.assertIn(b"chargerVilles", scriptResponse.data)
             self.assertIn(b"enregistrerAdresse", scriptResponse.data)
             self.assertIn(b"/api/villes", scriptResponse.data)
@@ -160,6 +170,17 @@ class AppTest(unittest.TestCase):
         self.assertEqual(deleteResponse.status_code, 204)
         self.assertEqual(self.client.get(f"/api/properties/{propertyId}").status_code, 404)
         self.assertEqual(self.client.get("/api/properties").get_json(), [])
+
+    def test_property_type_list_api(self):
+        response = self.client.get("/api/types-bien")
+
+        self.assertEqual(response.status_code, 200)
+        typesBien = response.get_json()
+        self.assertEqual(
+            [typeBien["nom"] for typeBien in typesBien],
+            ["Appartement", "Local commercial", "Maison", "Terrain"],
+        )
+        self.assertTrue(all(typeBien["id"] > 0 for typeBien in typesBien))
 
     def test_city_list_api(self):
         emptyResponse = self.client.get("/api/villes")

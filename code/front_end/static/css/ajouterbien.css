@@ -14,7 +14,49 @@
     margin: 1rem 0.75rem;
 }
 
-#property-form,
+.types-bien-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.types-bien-fieldset:disabled {
+    opacity: 0.65;
+}
+
+.types-bien-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.type-bien-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.type-bien-option input[type="radio"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #315efb;
+}
+
+.type-bien-option input[type="radio"]:focus-visible {
+    outline: 3px solid rgb(49 94 251 / 25%);
+    outline-offset: 2px;
+}
+
+#property-form {
+    display: grid;
+    gap: 1rem;
+}
+
+#property-form .property-fields,
 #adresse-form .modal-card-body {
     display: grid;
     gap: 0.65rem;
@@ -25,7 +67,7 @@ label {
     font-weight: 650;
 }
 
-#property-form input,
+#property-form input:not([type="radio"]),
 #property-form textarea,
 #adresse-form input {
     width: 100%;
@@ -36,7 +78,7 @@ label {
     border-radius: 0.5rem;
 }
 
-#property-form input:focus,
+#property-form input:not([type="radio"]):focus,
 #property-form textarea:focus,
 #adresse-form input:focus,
 #villeId:focus,
