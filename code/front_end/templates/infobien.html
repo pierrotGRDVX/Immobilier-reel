@@ -3,26 +3,70 @@
 
 {% block title %}{{ pageTitle }} | Immobilier-reel{% endblock %}
 
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/infobien.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="page-content">
-    <section class="bloc" aria-labelledby="infos-title">
-        <h2 id="infos-title">Informations du bien</h2>
-        <p id="page-status" class="status" role="status" aria-live="polite">Chargement des informations…</p>
-        <dl id="infos-bien" hidden>
-            <dt>Nom</dt>
-            <dd id="info-nom"></dd>
-            <dt>Prix (€)</dt>
-            <dd id="info-prix"></dd>
-            <dt>Superficie (m²)</dt>
-            <dd id="info-surface"></dd>
-            <dt>Description</dt>
-            <dd id="info-description"></dd>
-            <dt>État</dt>
-            <dd id="info-etat"></dd>
-        </dl>
-        <p class="back-link"><a href="{{ url_for('page.gestionbien') }}">Retour à la gestion des biens</a></p>
-        <noscript>JavaScript est nécessaire pour afficher les informations du bien.</noscript>
-    </section>
+    <p id="page-status" class="status" role="status" aria-live="polite">Chargement des informations…</p>
+    <div id="infos-bien" class="info-boxes" hidden>
+        <section class="bloc info-box" aria-labelledby="etat-bien-title">
+            <h2 id="etat-bien-title">État du bien</h2>
+            <dl class="info-list">
+                <dt>État</dt>
+                <dd id="info-etat">—</dd>
+                <dt>Description</dt>
+                <dd id="info-description">—</dd>
+            </dl>
+        </section>
+
+        <section class="bloc info-box" aria-labelledby="proprietaire-title">
+            <h2 id="proprietaire-title">Propriétaire</h2>
+            <dl class="info-list">
+                <dt>Nom</dt>
+                <dd id="info-proprietaire">Non renseigné</dd>
+            </dl>
+        </section>
+
+        <section class="bloc info-box" aria-labelledby="locataire-title">
+            <h2 id="locataire-title">Locataire</h2>
+            <dl class="info-list">
+                <dt>Nom</dt>
+                <dd id="info-locataire-nom">Non renseigné</dd>
+                <dt>Sexe</dt>
+                <dd id="info-locataire-sexe">Non renseigné</dd>
+                <dt>Téléphone</dt>
+                <dd id="info-locataire-telephone">Non renseigné</dd>
+                <dt>Email</dt>
+                <dd id="info-locataire-email">Non renseigné</dd>
+            </dl>
+        </section>
+
+        <section class="bloc info-box" aria-labelledby="gestionnaire-title">
+            <h2 id="gestionnaire-title">Gestionnaire de biens</h2>
+            <dl class="info-list">
+                <dt>Nom</dt>
+                <dd id="info-gestionnaire">Aucun gestionnaire renseigné</dd>
+                <dt>Numéro du contrat</dt>
+                <dd id="info-numero-contrat">—</dd>
+            </dl>
+        </section>
+
+        <section class="bloc info-box" aria-labelledby="caracteristiques-techniques-title">
+            <h2 id="caracteristiques-techniques-title">Caractéristiques techniques</h2>
+            <dl class="info-list">
+                <dt>Nom</dt>
+                <dd id="info-nom"></dd>
+                <dt>Prix (€)</dt>
+                <dd id="info-prix"></dd>
+                <dt>Superficie (m²)</dt>
+                <dd id="info-surface"></dd>
+            </dl>
+        </section>
+    </div>
+    <p class="back-link"><a href="{{ url_for('page.gestionbien') }}">Retour à la gestion des biens</a></p>
+    <noscript>JavaScript est nécessaire pour afficher les informations du bien.</noscript>
 </div>
 {% endblock %}
 

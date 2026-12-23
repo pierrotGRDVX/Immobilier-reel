@@ -5,6 +5,13 @@ const infoPrix = document.querySelector("#info-prix");
 const infoSurface = document.querySelector("#info-surface");
 const infoDescription = document.querySelector("#info-description");
 const infoEtat = document.querySelector("#info-etat");
+const infoProprietaire = document.querySelector("#info-proprietaire");
+const infoLocataireNom = document.querySelector("#info-locataire-nom");
+const infoLocataireSexe = document.querySelector("#info-locataire-sexe");
+const infoLocataireTelephone = document.querySelector("#info-locataire-telephone");
+const infoLocataireEmail = document.querySelector("#info-locataire-email");
+const infoGestionnaire = document.querySelector("#info-gestionnaire");
+const infoNumeroContrat = document.querySelector("#info-numero-contrat");
 
 const ETATS_BIEN_API_URL = "/api/etats-bien";
 
@@ -16,6 +23,39 @@ async function readResponse(response) {
         throw new Error(result.error || "La requête a échoué.");
     }
     return result;
+}
+
+function nomComplet(personne) {
+    if (!personne) {
+        return "";
+    }
+    if (typeof personne === "string") {
+        return personne;
+    }
+    return [personne.prenom, personne.nom].filter(Boolean).join(" ");
+}
+
+function valeurOuDefaut(valeur, defaut = "Non renseigné") {
+    return valeur === null || valeur === undefined || valeur === ""
+        ? defaut
+        : String(valeur);
+}
+
+function afficherRelations(property) {
+    const proprietaire = property.proprietaire || property.proprio;
+    const locataire = property.locataire;
+    const gestionnaire = property.gestionnaireBien || property.gestionnaire;
+
+    infoProprietaire.textContent = valeurOuDefaut(nomComplet(proprietaire));
+    infoLocataireNom.textContent = valeurOuDefaut(nomComplet(locataire));
+    infoLocataireSexe.textContent = valeurOuDefaut(locataire?.sexe);
+    infoLocataireTelephone.textContent = valeurOuDefaut(locataire?.telephone);
+    infoLocataireEmail.textContent = valeurOuDefaut(locataire?.email);
+    infoGestionnaire.textContent = nomComplet(gestionnaire) || "Aucun gestionnaire renseigné";
+    infoNumeroContrat.textContent = valeurOuDefaut(
+        property.numeroContrat ?? property.numeroContratGestionnaire,
+        "—",
+    );
 }
 
 async function chargerInfosBien() {
@@ -42,6 +82,7 @@ async function chargerInfosBien() {
         infoEtat.textContent = property.etatBienId
             ? etatsById.get(property.etatBienId) || "—"
             : "—";
+        afficherRelations(property);
 
         infosBien.hidden = false;
         pageStatus.textContent = "";
