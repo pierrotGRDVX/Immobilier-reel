@@ -13,6 +13,10 @@ La convention de `variables.md` reste applicable à toutes les variables, foncti
 3. **Utiliser des noms compréhensibles par un utilisateur français** : les identifiants, les classes personnalisées et les variables doivent employer des termes français ou des termes techniques usuels immédiatement compréhensibles, en respectant `variables.md`.
 4. **Préfixer les identifiants des éléments utilisés par les scripts selon leur type** : les `box` Bulma doivent commencer par `box`, les `input` par `IPT`, les `select` par `SLT`, les `textarea` par `TXT` et les boutons radio (`input type="radio"`) par `RDO`. Le reste de l’identifiant doit respecter les règles de nécessité et de compréhensibilité définies ci-dessus.
 5. **Identifier les titres de box pour leur formatage CSS** : lorsqu’une `box` Bulma contient un titre décrivant son contenu, ce titre doit être nommé « titre box » et porter la classe `titre-box`, afin que le CSS associé puisse lui appliquer un formatage spécial.
+6. **Structurer chaque page en trois éléments** :
+   - **En-tête** : il est constitué par le template `base.html` ;
+   - **Contenu central** : l’élément central est désigné par « contenu central » et porte la classe `contenu-central` ;
+   - **Barre latérale** : l’élément latéral est désigné par « barre latérale » et porte la classe `barre-laterale`.
 
 ## Emplacement et nommage
 
@@ -45,7 +49,7 @@ Toute nouvelle page ou page refondue doit hériter de `code/front_end/templates/
 - Le bloc `content` contient son contenu principal.
 - Le bloc `scripts` contient ses scripts.
 
-Le template enfant ne doit pas dupliquer le `<!doctype html>`, l’élément `<html>`, le `<head>`, l’en-tête, la navigation, le `<main>`, le pied de page ou la structure déjà fournie par `base.html`. Une modification du template commun doit être revue pour toutes les pages qui en héritent.
+Le template enfant ne doit pas dupliquer le `<!doctype html>`, l’élément `<html>`, le `<head>`, l’en-tête ou la navigation fournis par `base.html`. Il définit le contenu central et la barre latérale sans dupliquer la structure commune. Une modification du template commun doit être revue pour toutes les pages qui en héritent.
 
 ## Structure HTML et contenu
 
@@ -111,6 +115,7 @@ python3 -m unittest discover -s code/tests -t code -v
 - [ ] Tous les noms choisis sont compréhensibles par un utilisateur français.
 - [ ] Les identifiants des éléments utilisés par les scripts commencent par `box`, `IPT`, `SLT`, `TXT` ou `RDO` selon leur type.
 - [ ] Tout titre décrivant le contenu d’une box porte la classe `titre-box` pour son formatage CSS spécifique.
+- [ ] Chaque page comporte l’en-tête de `base.html`, le contenu central `contenu-central` et la barre latérale `barre-laterale`.
 - [ ] Le template, le script et les styles respectent les emplacements et les règles de nommage.
 - [ ] Toute nouvelle variable a été validée et respecte `variables.md`.
 - [ ] La route Flask rend le bon template et les liens internes utilisent `url_for`.
