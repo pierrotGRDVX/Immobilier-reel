@@ -52,6 +52,33 @@ class AdresseDAOTest(unittest.TestCase):
             (2, "rue de Paris", "10", "Appartement 4B"),
         )
 
+    def test_get_all_formatees_join_cities_and_formats_french_addresses(self):
+        self.adresseDAO.create(
+            AdresseDTO(
+                villeId=2,
+                nomRue="rue de Paris",
+                numeroRue="10",
+                complement="Appartement 4B",
+            )
+        )
+        self.adresseDAO.create(
+            AdresseDTO(
+                villeId=1,
+                nomRue="avenue des Fleurs",
+                numeroRue="25",
+            )
+        )
+
+        adresses = self.adresseDAO.getAllFormatees()
+
+        self.assertEqual(
+            [adresse.libelle for adresse in adresses],
+            [
+                "25 avenue des Fleurs, 69000 Lyon",
+                "10 rue de Paris, Appartement 4B, 75001 Paris",
+            ],
+        )
+
     def test_unknown_city_is_rejected(self):
         adresseDTO = AdresseDTO(
             villeId=999,

@@ -5,6 +5,8 @@ const VILLES_API_URL = "/api/villes";
 const ADRESSES_API_URL = "/api/adresses";
 const propertyForm = document.querySelector("#property-form");
 const formStatus = document.querySelector("#form-status");
+const adresseBienSelect = document.querySelector("#adresseBienId");
+const adresseBienStatus = document.querySelector("#adresseBienStatus");
 const typesBienFieldset = document.querySelector("#types-bien-fieldset");
 const typesBienList = document.querySelector("#types-bien-list");
 const typesBienStatus = document.querySelector("#types-bien-status");
@@ -45,6 +47,35 @@ function fermerModale() {
     document.documentElement.classList.remove("is-clipped");
     ouvrirAdresseModalButton.focus();
     adresseModal.setAttribute("aria-hidden", "true");
+}
+
+async function chargerAdressesBien() {
+    adresseBienSelect.disabled = true;
+    adresseBienStatus.textContent = "Chargement des adresses…";
+
+    try {
+        const reponse = await fetch(ADRESSES_API_URL);
+        const adresses = await readResponse(reponse);
+        const optionAttente = new Option("Sélectionnez une adresse", "");
+        adresseBienSelect.replaceChildren(optionAttente);
+        adresses.forEach((adresse) => {
+            adresseBienSelect.add(new Option(adresse.libelle, adresse.id));
+        });
+
+        adresseBienSelect.disabled = false;
+        if (adresses.length === 0) {
+            optionAttente.textContent = "Aucune adresse enregistrée";
+            adresseBienStatus.textContent = "Utilisez « Ajouter adresse » pour créer une adresse.";
+        } else {
+            adresseBienStatus.textContent = "";
+        }
+    } catch (error) {
+        adresseBienSelect.replaceChildren(new Option("Adresses indisponibles", ""));
+        adresseBienSelect.disabled = false;
+        adresseBienStatus.textContent = error instanceof Error
+            ? error.message
+            : "Impossible de charger les adresses.";
+    }
 }
 
 async function chargerTypesBien() {
@@ -176,10 +207,12 @@ async function enregistrerAdresse(event) {
             },
             body: JSON.stringify(payload)
         });
-        await readResponse(reponse);
+        const adresseCreee = await readResponse(reponse);
         adresseForm.reset();
         fermerModale();
         adresseFormStatus.textContent = "";
+        await chargerAdressesBien();
+        adresseBienSelect.value = String(adresseCreee.id);
         adresseStatus.textContent = "L’adresse a été enregistrée.";
     } catch (error) {
         adresseFormStatus.textContent = error instanceof Error
@@ -194,9 +227,12 @@ async function handleFormSubmit(event) {
     event.preventDefault();
     const submitButton = propertyForm.querySelector("button[type='submit']");
     const formData = new FormData(propertyForm);
+    const adresseSelectionnee = adresseBienSelect.selectedOptions[0];
     const payload = {
         name: formData.get("name"),
-        address: formData.get("address"),
+        address: adresseBienSelect.value !== "" && adresseSelectionnee
+            ? adresseSelectionnee.textContent
+            : "",
         priceEur: Number(formData.get("priceEur")),
         surfaceM2: Number(formData.get("surfaceM2")),
         description: formData.get("description")
@@ -235,6 +271,7 @@ document.addEventListener("keydown", (event) => {
         fermerModale();
     }
 });
+chargerAdressesBien();
 chargerTypesBien();
 chargerTypesUtilisation();
 chargerVilles();

@@ -64,6 +64,10 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"/static/js/ajouterbien.js", response.data)
         self.assertIn(b"/static/css/ajouterbien.css", response.data)
         self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b">Adresse</h2>", response.data)
+        self.assertIn(b"id=\"adresseBienId\"", response.data)
+        self.assertIn(b"id=\"adresseBienStatus\"", response.data)
+        self.assertNotIn(b"id=\"address\"", response.data)
         self.assertIn(b"id=\"type-bien-title\"", response.data)
         self.assertIn(b"Type de bien", response.data)
         self.assertIn(b"id=\"types-bien-fieldset\"", response.data)
@@ -92,6 +96,7 @@ class AppTest(unittest.TestCase):
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"chargerAdressesBien", scriptResponse.data)
             self.assertIn(b"chargerTypesBien", scriptResponse.data)
             self.assertIn(b"/api/types-bien", scriptResponse.data)
             self.assertIn(b"chargerTypesUtilisation", scriptResponse.data)
@@ -254,6 +259,36 @@ class AppTest(unittest.TestCase):
                 "SELECT COUNT(*) FROM adresses"
             ).fetchone()[0]
         self.assertEqual(nombreAdresses, 1)
+
+    def test_formatted_address_list_api(self):
+        emptyResponse = self.client.get("/api/adresses")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        villeId = self.create_city("Paris", "75001")
+        createResponse = self.client.post(
+            "/api/adresses",
+            json={
+                "villeId": villeId,
+                "nomRue": "rue de Paris",
+                "numeroRue": "10",
+                "complement": "Appartement 4B",
+            },
+        )
+        self.assertEqual(createResponse.status_code, 201)
+
+        response = self.client.get("/api/adresses")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {
+                    "id": 1,
+                    "libelle": "10 rue de Paris, Appartement 4B, 75001 Paris",
+                }
+            ],
+        )
 
     def test_address_with_unknown_city_returns_400(self):
         response = self.client.post(

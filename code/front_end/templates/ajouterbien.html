@@ -54,12 +54,17 @@
                 </section>
 
                 <section class="bloc property-fields" aria-labelledby="form-title">
-                    <h2 id="form-title">Ajouter un bien</h2>
+                    <h2 id="form-title">Adresse</h2>
                     <label for="name">Nom du bien</label>
                     <input id="name" name="name" type="text" maxlength="120" required>
 
-                    <label for="address">Adresse</label>
-                    <input id="address" name="address" type="text" maxlength="240" autocomplete="street-address" required>
+                    <label for="adresseBienId">Adresse du bien</label>
+                    <div class="select is-fullwidth">
+                        <select id="adresseBienId" name="adresseBienId" required disabled>
+                            <option value="">Chargement des adresses…</option>
+                        </select>
+                    </div>
+                    <p id="adresseBienStatus" class="status" role="status" aria-live="polite">Chargement des adresses…</p>
 
                     <div class="field-row">
                         <div>
@@ -128,7 +133,7 @@
         </footer>
     </form>
 </div>
-<noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation et les villes, et pour ajouter un bien ou une adresse.</noscript>
+<noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation, les adresses et les villes, et pour ajouter un bien ou une adresse.</noscript>
 {% endblock %}
 
 {% block scripts %}

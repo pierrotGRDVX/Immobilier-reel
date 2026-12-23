@@ -12,6 +12,13 @@ def list_villes():
     return jsonify([villeDTO.to_dict() for villeDTO in villes])
 
 
+@adresseBlueprint.get("/api/adresses")
+def list_adresses():
+    adresseDAO = current_app.extensions["adresse_dao"]
+    adresses = adresseDAO.getAllFormatees()
+    return jsonify([adresseDTO.to_dict() for adresseDTO in adresses])
+
+
 @adresseBlueprint.post("/api/adresses")
 def create_adresse():
     adresseDAO = current_app.extensions["adresse_dao"]
