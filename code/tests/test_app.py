@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -35,6 +36,82 @@ class AppTest(unittest.TestCase):
         with self.client.get("/static/js/accueil.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+
+    def test_bien_page_links_matching_javascript(self):
+        response = self.client.get("/bien.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/bien.js", response.data)
+        self.assertIn(b"/static/css/bien.css", response.data)
+        self.assertIn(b"id=\"page-status\"", response.data)
+        self.assertIn(b"Ajouter bien", response.data)
+        self.assertIn(b"href=\"/ajouterbien.html\"", response.data)
+
+        with self.client.get("/static/js/bien.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"pageStatus", scriptResponse.data)
+
+    def test_ajouterbien_page_links_matching_javascript(self):
+        response = self.client.get("/ajouterbien.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/ajouterbien.js", response.data)
+        self.assertIn(b"/static/css/ajouterbien.css", response.data)
+        self.assertIn(b"id=\"property-form\"", response.data)
+
+        with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"handleFormSubmit", scriptResponse.data)
+
+    def test_proprio_page_links_matching_javascript(self):
+        response = self.client.get("/proprio.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/proprio.js", response.data)
+        self.assertIn(b"id=\"page-status\"", response.data)
+
+        with self.client.get("/static/js/proprio.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"pageStatus", scriptResponse.data)
+
+    def test_base_hero_and_tabs(self):
+        expectedPages = {
+            "/": (
+                "Accueil",
+                "Consultez les biens enregistrés et ajoutez un nouveau bien à la plateforme.",
+                "Accueil",
+            ),
+            "/bien.html": (
+                "Bien",
+                "Gérez les biens de la plateforme.",
+                "Bien",
+            ),
+            "/ajouterbien.html": (
+                "Ajouter bien",
+                "Renseignez les informations du bien à ajouter à la plateforme.",
+                "Bien",
+            ),
+            "/proprio.html": (
+                "Propriétaires",
+                "Cette page permettra de gérer les propriétaires de la plateforme.",
+                "Propriétaire",
+            ),
+        }
+        for path, (pageTitle, pageSubtitle, activeLabel) in expectedPages.items():
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                page = response.get_data(as_text=True)
+                self.assertIn('<section class="hero is-primary">', page)
+                self.assertIn("Paramètres", page)
+                self.assertIn("bulma@1.0.2/css/bulma.min.css", page)
+                self.assertIn("/static/css/base.css", page)
+                self.assertIn(f'<h1 class="title">{pageTitle}</h1>', page)
+                self.assertIn(f'<p class="subtitle">{pageSubtitle}</p>', page)
+                for label in ("Accueil", "Bien", "Propriétaire"):
+                    self.assertIn(f">{label}</a></li>", page)
+                self.assertEqual(page.count("is-active"), 1)
+                self.assertIsNotNone(re.search(
+                    rf'<li class="is-active"><a href="[^"]*">{activeLabel}</a></li>',
+                    page,
+                ))
 
     def test_property_crud_api(self):
         emptyResponse = self.client.get("/api/properties")

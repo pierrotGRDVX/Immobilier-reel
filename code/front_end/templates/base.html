@@ -4,22 +4,45 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Immobilier-reel{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
     {% block styles %}{% endblock %}
 </head>
 <body>
-    <header class="site-header">
-        <a class="site-brand" href="{{ url_for('accueil') }}">Immobilier-reel</a>
-        <nav class="site-nav" aria-label="Navigation principale">
-            <a href="{{ url_for('accueil') }}">Accueil</a>
-        </nav>
-    </header>
+    <section class="hero is-primary">
+        <div class="hero-head">
+            <div class="container is-flex is-justify-content-space-between is-align-items-center py-4">
+                <a class="has-text-white has-text-weight-bold is-size-4" href="{{ url_for('page.accueil') }}">Immobilier-reel</a>
+                <a class="has-text-white" href="#">Paramètres</a>
+            </div>
+        </div>
+        <div class="hero-body">
+            <div class="container">
+                <h1 class="title">{{ pageTitle }}</h1>
+                <p class="subtitle">{{ pageSubtitle }}</p>
+            </div>
+        </div>
+        <div class="hero-foot">
+            <nav class="tabs is-boxed is-fullwidth" aria-label="Navigation principale">
+                <div class="container">
+                    <ul>
+                        <li class="{{ 'is-active' if activeTab | default('') == 'accueil' else '' }}"><a href="{{ url_for('page.accueil') }}">Accueil</a></li>
+                        <li class="{{ 'is-active' if activeTab | default('') == 'bien' else '' }}"><a href="{{ url_for('page.bien') }}">Bien</a></li>
+                        <li class="{{ 'is-active' if activeTab | default('') == 'proprietaire' else '' }}"><a href="{{ url_for('page.proprio') }}">Propriétaire</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </section>
 
     <main class="site-content">
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
-        <p>Plateforme de gestion de biens immobiliers.</p>
+    <footer class="footer py-4">
+        <div class="content has-text-centered">
+            <p>Plateforme de gestion de biens immobiliers.</p>
+        </div>
     </footer>
 
     {% block scripts %}{% endblock %}

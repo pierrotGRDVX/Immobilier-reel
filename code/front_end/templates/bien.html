@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set activeTab = "bien" %}
+
+{% block title %}Bien | Immobilier-reel{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bien.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="columns">
+        <aside class="column is-one-quarter">
+            <nav class="menu" aria-label="Navigation des biens">
+                <p class="menu-label">Gestion des biens</p>
+                <a class="button is-primary is-fullwidth" href="{{ url_for('page.ajouterbien') }}">Ajouter bien</a>
+            </nav>
+        </aside>
+        <div class="column">
+            <section class="bloc" aria-labelledby="biens-title">
+                <h2 id="biens-title">Biens enregistrés</h2>
+                <p id="page-status" class="status" role="status" aria-live="polite"></p>
+                <noscript>JavaScript est nécessaire pour afficher cette page.</noscript>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bien.js') }}" defer></script>
+{% endblock %}

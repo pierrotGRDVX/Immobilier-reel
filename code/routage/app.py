@@ -1,9 +1,11 @@
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify
 
 from base_de_donnees.dao.property_dao import PropertyDAO
-from base_de_donnees.dto.property_dto import PropertyDTO
+from routage.bien_routes import bienBlueprint
+from routage.page_routes import pageBlueprint
+from routage.proprio_routes import proprioBlueprint
 
 CODE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = CODE_DIR / "front_end"
@@ -21,37 +23,9 @@ def create_app(storageDir: str | Path | None = None) -> Flask:
     propertyDAO = PropertyDAO(storageDir if storageDir is not None else DEFAULT_STORAGE_DIR)
     app.extensions["property_dao"] = propertyDAO
 
-    @app.get("/")
-    @app.get("/accueil.html")
-    def accueil():
-        return render_template("accueil.html")
-
-    @app.get("/api/properties")
-    def list_properties():
-        properties = propertyDAO.get_all()
-        return jsonify([propertyDTO.to_dict() for propertyDTO in properties])
-
-    @app.post("/api/properties")
-    def create_property():
-        propertyDTO = PropertyDTO.from_dict(request.get_json(silent=True))
-        createdProperty = propertyDAO.create(propertyDTO)
-        return jsonify(createdProperty.to_dict()), 201
-
-    @app.get("/api/properties/<propertyId>")
-    def get_property(propertyId: str):
-        propertyDTO = propertyDAO.get_by_id(propertyId)
-        return jsonify(propertyDTO.to_dict())
-
-    @app.put("/api/properties/<propertyId>")
-    def update_property(propertyId: str):
-        propertyDTO = PropertyDTO.from_dict(request.get_json(silent=True))
-        updatedProperty = propertyDAO.update(propertyId, propertyDTO)
-        return jsonify(updatedProperty.to_dict())
-
-    @app.delete("/api/properties/<propertyId>")
-    def delete_property(propertyId: str):
-        propertyDAO.delete(propertyId)
-        return "", 204
+    app.register_blueprint(pageBlueprint)
+    app.register_blueprint(proprioBlueprint)
+    app.register_blueprint(bienBlueprint)
 
     @app.errorhandler(ValueError)
     def handle_value_error(error: ValueError):
