@@ -40,6 +40,14 @@ class AppTest(unittest.TestCase):
             )
         return curseur.lastrowid
 
+    def create_locataire(self, nom="Dupont", prenom="Jean", sexe="M", telephone="0612345678", email="jean.dupont@example.com"):
+        with self.app.extensions["locataire_dao"].connect() as connection:
+            curseur = connection.execute(
+                "INSERT INTO locataire (nom, prenom, sexe, telephone, email) VALUES (?, ?, ?, ?, ?)",
+                (nom, prenom, sexe, telephone, email),
+            )
+        return curseur.lastrowid
+
     def test_accueil_links_matching_javascript(self):
         for path in ("/", "/accueil.html"):
             with self.subTest(path=path):
@@ -278,6 +286,60 @@ class AppTest(unittest.TestCase):
                 {"id": martinId, "nom": "Martin", "prenom": "Bob"},
             ],
         )
+
+    def test_locataire_creation_api(self):
+        locataireData = {
+            "nom": "Dupont",
+            "prenom": "Jean",
+            "sexe": "M",
+            "telephone": "0612345678",
+            "email": "jean.dupont@example.com",
+        }
+
+        response = self.client.post("/api/locataires", json=locataireData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "nom": "Dupont",
+                "prenom": "Jean",
+                "sexe": "M",
+                "telephone": "0612345678",
+                "email": "jean.dupont@example.com",
+            },
+        )
+        with self.app.extensions["locataire_dao"].connect() as connection:
+            nombreLocataires = connection.execute(
+                "SELECT COUNT(*) FROM locataire"
+            ).fetchone()[0]
+        self.assertEqual(nombreLocataires, 1)
+
+    def test_locataire_list_api(self):
+        emptyResponse = self.client.get("/api/locataires")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        martinId = self.create_locataire("Martin", "Bob", "M", "0611111111", "bob.martin@example.com")
+        durandId = self.create_locataire("Durand", "Alice", "F", "0622222222", "alice.durand@example.com")
+
+        response = self.client.get("/api/locataires")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {"id": durandId, "nom": "Durand", "prenom": "Alice", "sexe": "F", "telephone": "0622222222", "email": "alice.durand@example.com"},
+                {"id": martinId, "nom": "Martin", "prenom": "Bob", "sexe": "M", "telephone": "0611111111", "email": "bob.martin@example.com"},
+            ],
+        )
+
+    def test_missing_locataire_payload_returns_400(self):
+        response = self.client.post("/api/locataires", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("nom", response.get_json()["error"])
 
     def test_assurance_creation_api(self):
         personneId = self.create_proprio()

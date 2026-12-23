@@ -48,6 +48,15 @@ class SqliteDAO:
                     prenom TEXT NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS locataire (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    prenom TEXT NOT NULL,
+                    sexe TEXT NOT NULL,
+                    telephone TEXT NOT NULL,
+                    email TEXT NOT NULL
+                );
+
                 CREATE TABLE IF NOT EXISTS assurancesProprietaireNonOccupant (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     numeroAssure TEXT NOT NULL,
