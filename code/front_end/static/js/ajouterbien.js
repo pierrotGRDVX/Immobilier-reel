@@ -7,6 +7,8 @@ const propertyForm = document.querySelector("#property-form");
 const formStatus = document.querySelector("#form-status");
 const adresseBienSelect = document.querySelector("#adresseBienId");
 const adresseBienStatus = document.querySelector("#adresseBienStatus");
+const hasGarage = document.querySelector("#hasGarage");
+const hasGarageFerme = document.querySelector("#hasGarageFerme");
 const typesBienFieldset = document.querySelector("#types-bien-fieldset");
 const typesBienList = document.querySelector("#types-bien-list");
 const typesBienStatus = document.querySelector("#types-bien-status");
@@ -47,6 +49,13 @@ function fermerModale() {
     document.documentElement.classList.remove("is-clipped");
     ouvrirAdresseModalButton.focus();
     adresseModal.setAttribute("aria-hidden", "true");
+}
+
+function mettreAJourGarageFerme() {
+    hasGarageFerme.disabled = !hasGarage.checked;
+    if (hasGarageFerme.disabled) {
+        hasGarageFerme.checked = false;
+    }
 }
 
 async function chargerAdressesBien() {
@@ -251,6 +260,7 @@ async function handleFormSubmit(event) {
         });
         await readResponse(response);
         propertyForm.reset();
+        mettreAJourGarageFerme();
         formStatus.textContent = "Le bien a été enregistré.";
     } catch (error) {
         formStatus.textContent = error instanceof Error ? error.message : "Impossible d’enregistrer le bien.";
@@ -261,6 +271,7 @@ async function handleFormSubmit(event) {
 
 propertyForm.addEventListener("submit", handleFormSubmit);
 adresseForm.addEventListener("submit", enregistrerAdresse);
+hasGarage.addEventListener("change", mettreAJourGarageFerme);
 ouvrirAdresseModalButton.addEventListener("click", ouvrirModale);
 villeSelect.addEventListener("change", () => {
     adresseSubmitButton.disabled = villeSelect.value === "";
@@ -271,6 +282,7 @@ document.addEventListener("keydown", (event) => {
         fermerModale();
     }
 });
+mettreAJourGarageFerme();
 chargerAdressesBien();
 chargerTypesBien();
 chargerTypesUtilisation();

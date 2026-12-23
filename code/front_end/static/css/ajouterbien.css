@@ -56,6 +56,39 @@
     outline-offset: 2px;
 }
 
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 0.45rem;
+}
+
+.check-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.check-option input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #315efb;
+}
+
+.check-option input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgb(49 94 251 / 25%);
+    outline-offset: 2px;
+}
+
+.check-option input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
 #property-form {
     display: grid;
     gap: 1rem;
@@ -72,7 +105,7 @@ label {
     font-weight: 650;
 }
 
-#property-form input:not([type="radio"]),
+#property-form input:not([type="radio"]):not([type="checkbox"]),
 #property-form textarea,
 #adresse-form input {
     width: 100%;
@@ -83,7 +116,7 @@ label {
     border-radius: 0.5rem;
 }
 
-#property-form input:not([type="radio"]):focus,
+#property-form input:not([type="radio"]):not([type="checkbox"]):focus,
 #property-form textarea:focus,
 #adresse-form input:focus,
 #villeId:focus,
@@ -163,7 +196,8 @@ button:focus-visible {
 }
 
 @media (max-width: 760px) {
-    .field-row {
+    .field-row,
+    .check-grid {
         grid-template-columns: 1fr;
     }
 }

@@ -68,6 +68,26 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"adresseBienId\"", response.data)
         self.assertIn(b"id=\"adresseBienStatus\"", response.data)
         self.assertNotIn(b"id=\"address\"", response.data)
+        self.assertIn(b"id=\"caracteristiques-title\"", response.data)
+        self.assertEqual(response.data.count(b"<section class=\"bloc"), 3)
+        self.assertIn("Caractéristiques du bien".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"surfaceM2\"", response.data)
+        self.assertIn(b"id=\"nombreChambres\"", response.data)
+        self.assertIn(b"id=\"nombreSanitaires\"", response.data)
+        self.assertIn(b"id=\"nombreSallesDeBain\"", response.data)
+        self.assertIn(b"id=\"hasGarage\"", response.data)
+        self.assertIn(b"id=\"hasGarageFerme\"", response.data)
+        self.assertIn(b"id=\"hasGrenier\"", response.data)
+        self.assertIn(b"id=\"hasCave\"", response.data)
+        self.assertIn(b"id=\"hasJardin\"", response.data)
+        self.assertLess(
+            response.data.index(b"id=\"form-title\""),
+            response.data.index(b"id=\"caracteristiques-title\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"caracteristiques-title\""),
+            response.data.index(b"id=\"surfaceM2\""),
+        )
         self.assertIn(b"id=\"type-bien-title\"", response.data)
         self.assertIn(b"Type de bien", response.data)
         self.assertIn(b"id=\"types-bien-fieldset\"", response.data)
@@ -97,6 +117,7 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
             self.assertIn(b"chargerAdressesBien", scriptResponse.data)
+            self.assertIn(b"mettreAJourGarageFerme", scriptResponse.data)
             self.assertIn(b"chargerTypesBien", scriptResponse.data)
             self.assertIn(b"/api/types-bien", scriptResponse.data)
             self.assertIn(b"chargerTypesUtilisation", scriptResponse.data)

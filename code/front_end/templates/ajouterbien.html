@@ -66,19 +66,59 @@
                     </div>
                     <p id="adresseBienStatus" class="status" role="status" aria-live="polite">Chargement des adresses…</p>
 
-                    <div class="field-row">
-                        <div>
-                            <label for="priceEur">Prix (€)</label>
-                            <input id="priceEur" name="priceEur" type="number" min="0" step="0.01" inputmode="decimal" required>
-                        </div>
-                        <div>
-                            <label for="surfaceM2">Surface (m²)</label>
-                            <input id="surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
-                        </div>
-                    </div>
+                    <label for="priceEur">Prix (€)</label>
+                    <input id="priceEur" name="priceEur" type="number" min="0" step="0.01" inputmode="decimal" required>
 
                     <label for="description">Description</label>
                     <textarea id="description" name="description" rows="4" maxlength="1000"></textarea>
+                </section>
+
+                <section class="bloc property-fields" aria-labelledby="caracteristiques-title">
+                    <h2 id="caracteristiques-title">Caractéristiques du bien</h2>
+                    <div class="field-row">
+                        <div>
+                            <label for="surfaceM2">Superficie totale (m²)</label>
+                            <input id="surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                        </div>
+                        <div>
+                            <label for="nombreChambres">Nombre de chambres</label>
+                            <input id="nombreChambres" name="nombreChambres" type="number" min="0" step="1" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="nombreSanitaires">Nombre de sanitaires</label>
+                            <input id="nombreSanitaires" name="nombreSanitaires" type="number" min="0" step="1" inputmode="numeric">
+                        </div>
+                        <div>
+                            <label for="nombreSallesDeBain">Nombre de salles de bain</label>
+                            <input id="nombreSallesDeBain" name="nombreSallesDeBain" type="number" min="0" step="1" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="check-grid" role="group" aria-label="Équipements du bien">
+                        <label class="check-option" for="hasGarage">
+                            <input id="hasGarage" name="hasGarage" type="checkbox">
+                            Garage
+                        </label>
+                        <label class="check-option" for="hasGrenier">
+                            <input id="hasGrenier" name="hasGrenier" type="checkbox">
+                            Grenier
+                        </label>
+                        <label class="check-option" for="hasCave">
+                            <input id="hasCave" name="hasCave" type="checkbox">
+                            Cave
+                        </label>
+                        <label class="check-option" for="hasGarageFerme">
+                            <input id="hasGarageFerme" name="hasGarageFerme" type="checkbox" disabled>
+                            Garage fermé
+                        </label>
+                        <label class="check-option" for="hasJardin">
+                            <input id="hasJardin" name="hasJardin" type="checkbox">
+                            Jardin
+                        </label>
+                    </div>
 
                     <button type="submit">Enregistrer le bien</button>
                     <p id="form-status" class="status" role="status" aria-live="polite"></p>
