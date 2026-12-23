@@ -29,15 +29,10 @@ class PropertyDTOTest(unittest.TestCase):
         self.assertEqual(propertyDTO.to_dict()["surfaceM2"], 75.0)
         self.assertEqual(propertyDTO.to_dict()["id"], "property-id")
 
-    def test_locataire_id_is_serialized_and_validated(self):
+    def test_locataire_id_is_not_persisted_in_property(self):
         propertyDTO = PropertyDTO.from_dict({**self.propertyData, "locataireId": 3})
 
-        self.assertEqual(propertyDTO.to_dict()["locataireId"], 3)
-
-        for value in (0, -1, True, 1.5, "1"):
-            with self.subTest(value=value):
-                with self.assertRaisesRegex(ValueError, "locataireId"):
-                    PropertyDTO.from_dict({**self.propertyData, "locataireId": value})
+        self.assertNotIn("locataireId", propertyDTO.to_dict())
 
     def test_missing_required_field_is_rejected(self):
         del self.propertyData["name"]

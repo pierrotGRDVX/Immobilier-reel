@@ -43,6 +43,15 @@ def ajouterbien():
     )
 
 
+@pageBlueprint.get("/nouvelleintervention.html")
+def nouvelleintervention():
+    return render_template(
+        "nouvelleintervention.html",
+        pageTitle="Nouvelle Intervention",
+        pageSubtitle="Sélectionnez le bien concerné et le type d’intervention effectuée.",
+    )
+
+
 @pageBlueprint.get("/proprio.html")
 def proprio():
     return render_template(

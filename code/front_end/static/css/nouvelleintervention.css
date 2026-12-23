@@ -1,0 +1,38 @@
+.intervention-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.intervention-form section {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.intervention-form label {
+    font-weight: 650;
+}
+
+.intervention-form .select,
+.intervention-form select {
+    width: 100%;
+}
+
+.intervention-form select:focus {
+    outline: 3px solid rgb(49 94 251 / 25%);
+    outline-offset: 2px;
+    border-color: #315efb;
+}
+
+.back-link {
+    margin-top: 1rem;
+}
+
+.back-link a {
+    color: #315efb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
