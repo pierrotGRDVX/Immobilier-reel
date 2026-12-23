@@ -12,6 +12,9 @@ class SqliteDAO:
             tableTypesBienExistante = connection.execute(
                 "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'typesBien'"
             ).fetchone()
+            tableTypesUtilisationExistante = connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'typesUtilisation'"
+            ).fetchone()
             connection.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS villes (
@@ -22,6 +25,11 @@ class SqliteDAO:
                 );
 
                 CREATE TABLE IF NOT EXISTS typesBien (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL UNIQUE
+                );
+
+                CREATE TABLE IF NOT EXISTS typesUtilisation (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nom TEXT NOT NULL UNIQUE
                 );
@@ -44,6 +52,16 @@ class SqliteDAO:
                         ("Maison",),
                         ("Terrain",),
                         ("Local commercial",),
+                    ],
+                )
+            if tableTypesUtilisationExistante is None:
+                connection.executemany(
+                    "INSERT INTO typesUtilisation (nom) VALUES (?)",
+                    [
+                        ("Location nue",),
+                        ("Location meublée",),
+                        ("Logement principal",),
+                        ("Maison secondaire",),
                     ],
                 )
 

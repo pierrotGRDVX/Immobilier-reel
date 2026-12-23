@@ -1,5 +1,6 @@
 const API_URL = "/api/properties";
 const TYPES_BIEN_API_URL = "/api/types-bien";
+const TYPES_UTILISATION_API_URL = "/api/types-utilisation";
 const VILLES_API_URL = "/api/villes";
 const ADRESSES_API_URL = "/api/adresses";
 const propertyForm = document.querySelector("#property-form");
@@ -7,6 +8,9 @@ const formStatus = document.querySelector("#form-status");
 const typesBienFieldset = document.querySelector("#types-bien-fieldset");
 const typesBienList = document.querySelector("#types-bien-list");
 const typesBienStatus = document.querySelector("#types-bien-status");
+const typesUtilisationFieldset = document.querySelector("#types-utilisation-fieldset");
+const typesUtilisationList = document.querySelector("#types-utilisation-list");
+const typesUtilisationStatus = document.querySelector("#types-utilisation-status");
 const adresseModal = document.querySelector("#adresse-modal");
 const adresseForm = document.querySelector("#adresse-form");
 const villeSelect = document.querySelector("#villeId");
@@ -54,7 +58,7 @@ async function chargerTypesBien() {
         typesBien.forEach((typeBien) => {
             const radioId = `type-bien-${typeBien.id}`;
             const label = document.createElement("label");
-            label.className = "type-bien-option";
+            label.className = "radio-option";
             label.htmlFor = radioId;
 
             const radio = document.createElement("input");
@@ -76,6 +80,42 @@ async function chargerTypesBien() {
         typesBienStatus.textContent = error instanceof Error
             ? error.message
             : "Impossible de charger les types de bien.";
+    }
+}
+
+async function chargerTypesUtilisation() {
+    typesUtilisationFieldset.disabled = true;
+    typesUtilisationStatus.textContent = "Chargement des types d’utilisation…";
+
+    try {
+        const reponse = await fetch(TYPES_UTILISATION_API_URL);
+        const typesUtilisation = await readResponse(reponse);
+        typesUtilisationList.replaceChildren();
+        typesUtilisation.forEach((typeUtilisation) => {
+            const radioId = `type-utilisation-${typeUtilisation.id}`;
+            const label = document.createElement("label");
+            label.className = "radio-option";
+            label.htmlFor = radioId;
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "typeUtilisationId";
+            radio.id = radioId;
+            radio.value = typeUtilisation.id;
+            label.append(radio, document.createTextNode(typeUtilisation.nom));
+            typesUtilisationList.appendChild(label);
+        });
+
+        typesUtilisationFieldset.disabled = typesUtilisation.length === 0;
+        typesUtilisationStatus.textContent = typesUtilisation.length === 0
+            ? "Aucun type d’utilisation enregistré."
+            : "";
+    } catch (error) {
+        typesUtilisationList.replaceChildren();
+        typesUtilisationFieldset.disabled = true;
+        typesUtilisationStatus.textContent = error instanceof Error
+            ? error.message
+            : "Impossible de charger les types d’utilisation.";
     }
 }
 
@@ -196,4 +236,5 @@ document.addEventListener("keydown", (event) => {
     }
 });
 chargerTypesBien();
+chargerTypesUtilisation();
 chargerVilles();

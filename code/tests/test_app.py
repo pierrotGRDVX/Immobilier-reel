@@ -68,8 +68,16 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"Type de bien", response.data)
         self.assertIn(b"id=\"types-bien-fieldset\"", response.data)
         self.assertIn(b"id=\"types-bien-list\"", response.data)
+        self.assertIn(b"id=\"type-utilisation-title\"", response.data)
+        self.assertIn("Type d’utilisation".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"types-utilisation-fieldset\"", response.data)
+        self.assertIn(b"id=\"types-utilisation-list\"", response.data)
         self.assertLess(
             response.data.index(b"id=\"type-bien-title\""),
+            response.data.index(b"id=\"type-utilisation-title\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"type-utilisation-title\""),
             response.data.index(b"id=\"form-title\""),
         )
         self.assertIn(b"id=\"ouvrir-adresse-modal\"", response.data)
@@ -86,6 +94,8 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
             self.assertIn(b"chargerTypesBien", scriptResponse.data)
             self.assertIn(b"/api/types-bien", scriptResponse.data)
+            self.assertIn(b"chargerTypesUtilisation", scriptResponse.data)
+            self.assertIn(b"/api/types-utilisation", scriptResponse.data)
             self.assertIn(b"chargerVilles", scriptResponse.data)
             self.assertIn(b"enregistrerAdresse", scriptResponse.data)
             self.assertIn(b"/api/villes", scriptResponse.data)
@@ -181,6 +191,22 @@ class AppTest(unittest.TestCase):
             ["Appartement", "Local commercial", "Maison", "Terrain"],
         )
         self.assertTrue(all(typeBien["id"] > 0 for typeBien in typesBien))
+
+    def test_utilisation_type_list_api(self):
+        response = self.client.get("/api/types-utilisation")
+
+        self.assertEqual(response.status_code, 200)
+        typesUtilisation = response.get_json()
+        self.assertEqual(
+            [typeUtilisation["nom"] for typeUtilisation in typesUtilisation],
+            [
+                "Location meublée",
+                "Location nue",
+                "Logement principal",
+                "Maison secondaire",
+            ],
+        )
+        self.assertTrue(all(typeUtilisation["id"] > 0 for typeUtilisation in typesUtilisation))
 
     def test_city_list_api(self):
         emptyResponse = self.client.get("/api/villes")

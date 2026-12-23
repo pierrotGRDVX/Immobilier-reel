@@ -12,6 +12,13 @@ def list_types_bien():
     return jsonify([typeBienDTO.to_dict() for typeBienDTO in typesBien])
 
 
+@bienBlueprint.get("/api/types-utilisation")
+def list_types_utilisation():
+    typeUtilisationDAO = current_app.extensions["type_utilisation_dao"]
+    typesUtilisation = typeUtilisationDAO.getAll()
+    return jsonify([typeUtilisationDTO.to_dict() for typeUtilisationDTO in typesUtilisation])
+
+
 @bienBlueprint.get("/api/properties")
 def list_properties():
     propertyDAO = current_app.extensions["property_dao"]

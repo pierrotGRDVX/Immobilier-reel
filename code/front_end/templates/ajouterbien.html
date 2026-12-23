@@ -25,19 +25,32 @@
         </aside>
         <div class="column">
             <form id="property-form">
-                <section class="bloc" aria-labelledby="type-bien-title">
+                <section class="bloc" aria-labelledby="type-bien-title type-utilisation-title">
                     <h2 id="type-bien-title">Type de bien</h2>
                     <fieldset
                         id="types-bien-fieldset"
-                        class="types-bien-fieldset"
+                        class="radio-group-fieldset"
                         aria-labelledby="type-bien-title"
                         aria-describedby="types-bien-status"
                         disabled
                     >
                         <legend class="is-sr-only">Choix du type de bien</legend>
-                        <div id="types-bien-list" class="types-bien-list"></div>
+                        <div id="types-bien-list" class="radio-group-list"></div>
                     </fieldset>
                     <p id="types-bien-status" class="status" role="status" aria-live="polite">Chargement des types de bien…</p>
+
+                    <h3 id="type-utilisation-title" class="radio-group-title">Type d’utilisation</h3>
+                    <fieldset
+                        id="types-utilisation-fieldset"
+                        class="radio-group-fieldset"
+                        aria-labelledby="type-utilisation-title"
+                        aria-describedby="types-utilisation-status"
+                        disabled
+                    >
+                        <legend class="is-sr-only">Choix du type d’utilisation</legend>
+                        <div id="types-utilisation-list" class="radio-group-list"></div>
+                    </fieldset>
+                    <p id="types-utilisation-status" class="status" role="status" aria-live="polite">Chargement des types d’utilisation…</p>
                 </section>
 
                 <section class="bloc property-fields" aria-labelledby="form-title">
@@ -115,7 +128,7 @@
         </footer>
     </form>
 </div>
-<noscript>JavaScript est nécessaire pour charger les types de bien et les villes, et pour ajouter un bien ou une adresse.</noscript>
+<noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation et les villes, et pour ajouter un bien ou une adresse.</noscript>
 {% endblock %}
 
 {% block scripts %}

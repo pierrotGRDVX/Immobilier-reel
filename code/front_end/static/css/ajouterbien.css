@@ -14,23 +14,28 @@
     margin: 1rem 0.75rem;
 }
 
-.types-bien-fieldset {
+.radio-group-fieldset {
     min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
 }
 
-.types-bien-fieldset:disabled {
+.radio-group-fieldset:disabled {
     opacity: 0.65;
 }
 
-.types-bien-list {
+.radio-group-list {
     display: grid;
     gap: 0.75rem;
 }
 
-.type-bien-option {
+.radio-group-title {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.1rem;
+}
+
+.radio-option {
     display: flex;
     align-items: center;
     gap: 0.65rem;
@@ -39,14 +44,14 @@
     cursor: pointer;
 }
 
-.type-bien-option input[type="radio"] {
+.radio-option input[type="radio"] {
     width: 1.1rem;
     height: 1.1rem;
     margin: 0;
     accent-color: #315efb;
 }
 
-.type-bien-option input[type="radio"]:focus-visible {
+.radio-option input[type="radio"]:focus-visible {
     outline: 3px solid rgb(49 94 251 / 25%);
     outline-offset: 2px;
 }

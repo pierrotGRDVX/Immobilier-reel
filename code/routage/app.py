@@ -5,6 +5,7 @@ from flask import Flask, jsonify
 from base_de_donnees.dao.adresse_dao import AdresseDAO
 from base_de_donnees.dao.property_dao import PropertyDAO
 from base_de_donnees.dao.type_bien_dao import TypeBienDAO
+from base_de_donnees.dao.type_utilisation_dao import TypeUtilisationDAO
 from base_de_donnees.dao.ville_dao import VilleDAO
 from routage.adresse_routes import adresseBlueprint
 from routage.bien_routes import bienBlueprint
@@ -33,10 +34,12 @@ def create_app(
     villeDAO = VilleDAO(cheminBaseEffectif)
     adresseDAO = AdresseDAO(cheminBaseEffectif)
     typeBienDAO = TypeBienDAO(cheminBaseEffectif)
+    typeUtilisationDAO = TypeUtilisationDAO(cheminBaseEffectif)
     app.extensions["property_dao"] = propertyDAO
     app.extensions["ville_dao"] = villeDAO
     app.extensions["adresse_dao"] = adresseDAO
     app.extensions["type_bien_dao"] = typeBienDAO
+    app.extensions["type_utilisation_dao"] = typeUtilisationDAO
 
     app.register_blueprint(pageBlueprint)
     app.register_blueprint(proprioBlueprint)
