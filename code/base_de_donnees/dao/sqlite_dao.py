@@ -57,6 +57,12 @@ class SqliteDAO:
                     email TEXT NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS gestionnaireBien (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    adresse TEXT NOT NULL
+                );
+
                 CREATE TABLE IF NOT EXISTS assurancesProprietaireNonOccupant (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     numeroAssure TEXT NOT NULL,

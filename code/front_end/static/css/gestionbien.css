@@ -5,3 +5,11 @@
 .table-container {
     margin-top: 1rem;
 }
+
+#biens-table tbody tr.is-clickable {
+    cursor: pointer;
+}
+
+.menu .button {
+    margin-bottom: 0.5rem;
+}

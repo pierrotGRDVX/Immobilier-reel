@@ -14,7 +14,23 @@
             <nav class="menu" aria-label="Navigation des biens">
                 <p class="menu-label">Gestion des biens</p>
                 <a class="button is-primary is-fullwidth" href="{{ url_for('page.ajouterbien') }}">Ajouter bien</a>
+                <button
+                    id="ouvrir-gestionnaire-modal"
+                    class="button is-primary is-fullwidth"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="gestionnaire-modal"
+                >Ajouter gestionnaire de biens</button>
+                <button
+                    id="ouvrir-locataire-modal"
+                    class="button is-primary is-fullwidth"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="locataire-modal"
+                >Ajouter locataire</button>
             </nav>
+            <p id="gestionnaire-status" class="status" role="status" aria-live="polite"></p>
+            <p id="locataire-status" class="status" role="status" aria-live="polite"></p>
         </aside>
         <div class="column">
             <section class="bloc" aria-labelledby="biens-title">
@@ -37,6 +53,78 @@
         </div>
     </div>
 </div>
+
+<div id="gestionnaire-modal" class="modal" aria-hidden="true">
+    <div class="modal-background js-fermer-modale"></div>
+    <form id="gestionnaire-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="gestionnaire-modal-title">
+        <header class="modal-card-head">
+            <p id="gestionnaire-modal-title" class="modal-card-title">Gestionnaire de biens</p>
+            <button
+                id="fermer-gestionnaire-modal"
+                class="delete js-fermer-modale"
+                type="button"
+                aria-label="Fermer"
+            ></button>
+        </header>
+        <section class="modal-card-body">
+            <label for="gestionnaire-nom">Nom du gestionnaire de biens</label>
+            <input id="gestionnaire-nom" name="nom" type="text" maxlength="120" required>
+
+            <label for="gestionnaire-adresse">Adresse du gestionnaire de biens</label>
+            <input id="gestionnaire-adresse" name="adresse" type="text" maxlength="240" required>
+
+            <p id="gestionnaire-form-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-primary" type="submit">Enregistrer</button>
+            <button class="button js-fermer-modale" type="button">Annuler</button>
+        </footer>
+    </form>
+</div>
+
+<div id="locataire-modal" class="modal" aria-hidden="true">
+    <div class="modal-background js-fermer-modale"></div>
+    <form id="locataire-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="locataire-modal-title">
+        <header class="modal-card-head">
+            <p id="locataire-modal-title" class="modal-card-title">Ajouter un locataire</p>
+            <button
+                id="fermer-locataire-modal"
+                class="delete js-fermer-modale"
+                type="button"
+                aria-label="Fermer"
+            ></button>
+        </header>
+        <section class="modal-card-body">
+            <label for="locataire-nom">Nom</label>
+            <input id="locataire-nom" name="nom" type="text" maxlength="120" required>
+
+            <label for="locataire-prenom">Prénom</label>
+            <input id="locataire-prenom" name="prenom" type="text" maxlength="120" required>
+
+            <label for="locataire-sexe">Sexe</label>
+            <div class="select is-fullwidth">
+                <select id="locataire-sexe" name="sexe" required>
+                    <option value="">Sélectionnez…</option>
+                    <option value="M">Masculin</option>
+                    <option value="F">Féminin</option>
+                </select>
+            </div>
+
+            <label for="locataire-telephone">Numéro de téléphone</label>
+            <input id="locataire-telephone" name="telephone" type="tel" maxlength="20" required>
+
+            <label for="locataire-email">Adresse mail</label>
+            <input id="locataire-email" name="email" type="email" maxlength="240" required>
+
+            <p id="locataire-form-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-primary" type="submit">Enregistrer</button>
+            <button class="button js-fermer-modale" type="button">Annuler</button>
+        </footer>
+    </form>
+</div>
+<noscript>JavaScript est nécessaire pour afficher les biens et pour ajouter un gestionnaire de biens ou un locataire.</noscript>
 {% endblock %}
 
 {% block scripts %}
