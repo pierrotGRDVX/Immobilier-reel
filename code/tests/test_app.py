@@ -53,18 +53,25 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
 
-    def test_bien_page_links_matching_javascript(self):
-        response = self.client.get("/bien.html")
+    def test_gestionbien_page_links_matching_javascript(self):
+        response = self.client.get("/gestionbien.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/bien.js", response.data)
-        self.assertIn(b"/static/css/bien.css", response.data)
+        self.assertIn(b"/static/js/gestionbien.js", response.data)
+        self.assertIn(b"/static/css/gestionbien.css", response.data)
         self.assertIn(b"id=\"page-status\"", response.data)
         self.assertIn(b"Ajouter bien", response.data)
         self.assertIn(b"href=\"/ajouterbien.html\"", response.data)
+        self.assertIn(b"id=\"biens-table\"", response.data)
+        self.assertIn(b"id=\"biens-table-body\"", response.data)
+        self.assertIn(b"Adresse", response.data)
+        self.assertIn(b"Occup\xc3\xa9", response.data)
+        self.assertIn("État".encode("utf-8"), response.data)
 
-        with self.client.get("/static/js/bien.js") as scriptResponse:
+        with self.client.get("/static/js/gestionbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
+            self.assertIn(b"/api/properties", scriptResponse.data)
+            self.assertIn(b"/api/etats-bien", scriptResponse.data)
 
     def test_ajouterbien_page_links_matching_javascript(self):
         response = self.client.get("/ajouterbien.html")
@@ -190,9 +197,9 @@ class AppTest(unittest.TestCase):
                 "Consultez les biens enregistrés et ajoutez un nouveau bien à la plateforme.",
                 "Accueil",
             ),
-            "/bien.html": (
-                "Bien",
-                "Gérez les biens de la plateforme.",
+            "/gestionbien.html": (
+                "Gestion des biens",
+                "Consultez et gérez les biens de la plateforme.",
                 "Bien",
             ),
             "/ajouterbien.html": (
@@ -349,6 +356,17 @@ class AppTest(unittest.TestCase):
             ],
         )
         self.assertTrue(all(typeUtilisation["id"] > 0 for typeUtilisation in typesUtilisation))
+
+    def test_etat_bien_list_api(self):
+        response = self.client.get("/api/etats-bien")
+
+        self.assertEqual(response.status_code, 200)
+        etatsBien = response.get_json()
+        self.assertEqual(
+            [etatBien["nom"] for etatBien in etatsBien],
+            ["Occupée", "Non occupée", "En travaux", "En rénovation"],
+        )
+        self.assertTrue(all(etatBien["id"] > 0 for etatBien in etatsBien))
 
     def test_city_list_api(self):
         emptyResponse = self.client.get("/api/villes")

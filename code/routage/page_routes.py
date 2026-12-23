@@ -13,12 +13,12 @@ def accueil():
     )
 
 
-@pageBlueprint.get("/bien.html")
-def bien():
+@pageBlueprint.get("/gestionbien.html")
+def gestionbien():
     return render_template(
-        "bien.html",
-        pageTitle="Bien",
-        pageSubtitle="Gérez les biens de la plateforme.",
+        "gestionbien.html",
+        pageTitle="Gestion des biens",
+        pageSubtitle="Consultez et gérez les biens de la plateforme.",
     )
 
 

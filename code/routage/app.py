@@ -4,6 +4,7 @@ from flask import Flask, jsonify
 
 from base_de_donnees.dao.adresse_dao import AdresseDAO
 from base_de_donnees.dao.assurance_dao import AssuranceDAO
+from base_de_donnees.dao.etat_bien_dao import EtatBienDAO
 from base_de_donnees.dao.property_dao import PropertyDAO
 from base_de_donnees.dao.proprio_dao import ProprioDAO
 from base_de_donnees.dao.type_bien_dao import TypeBienDAO
@@ -38,6 +39,7 @@ def create_app(
     adresseDAO = AdresseDAO(cheminBaseEffectif)
     typeBienDAO = TypeBienDAO(cheminBaseEffectif)
     typeUtilisationDAO = TypeUtilisationDAO(cheminBaseEffectif)
+    etatBienDAO = EtatBienDAO(cheminBaseEffectif)
     proprioDAO = ProprioDAO(cheminBaseEffectif)
     assuranceDAO = AssuranceDAO(cheminBaseEffectif)
     app.extensions["property_dao"] = propertyDAO
@@ -45,6 +47,7 @@ def create_app(
     app.extensions["adresse_dao"] = adresseDAO
     app.extensions["type_bien_dao"] = typeBienDAO
     app.extensions["type_utilisation_dao"] = typeUtilisationDAO
+    app.extensions["etat_bien_dao"] = etatBienDAO
     app.extensions["proprio_dao"] = proprioDAO
     app.extensions["assurance_dao"] = assuranceDAO
 

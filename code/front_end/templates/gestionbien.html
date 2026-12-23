@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set activeTab = "gestionbien" %}
+
+{% block title %}Gestion des biens | Immobilier-reel{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gestionbien.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <div class="columns">
+        <aside class="column is-one-quarter">
+            <nav class="menu" aria-label="Navigation des biens">
+                <p class="menu-label">Gestion des biens</p>
+                <a class="button is-primary is-fullwidth" href="{{ url_for('page.ajouterbien') }}">Ajouter bien</a>
+            </nav>
+        </aside>
+        <div class="column">
+            <section class="bloc" aria-labelledby="biens-title">
+                <h2 id="biens-title">Biens enregistrés</h2>
+                <p id="page-status" class="status" role="status" aria-live="polite">Chargement des biens…</p>
+                <div class="table-container">
+                    <table id="biens-table" class="table is-fullwidth is-striped is-hoverable" hidden>
+                        <thead>
+                            <tr>
+                                <th>Adresse</th>
+                                <th>Occupé</th>
+                                <th>État</th>
+                            </tr>
+                        </thead>
+                        <tbody id="biens-table-body"></tbody>
+                    </table>
+                </div>
+                <noscript>JavaScript est nécessaire pour afficher cette page.</noscript>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/gestionbien.js') }}" defer></script>
+{% endblock %}
