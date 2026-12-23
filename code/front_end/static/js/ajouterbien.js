@@ -1,6 +1,17 @@
 const API_URL = "/api/properties";
+const VILLES_API_URL = "/api/villes";
+const ADRESSES_API_URL = "/api/adresses";
 const propertyForm = document.querySelector("#property-form");
 const formStatus = document.querySelector("#form-status");
+const adresseModal = document.querySelector("#adresse-modal");
+const adresseForm = document.querySelector("#adresse-form");
+const villeSelect = document.querySelector("#villeId");
+const adresseFormStatus = document.querySelector("#adresse-form-status");
+const adresseStatus = document.querySelector("#adresse-status");
+const ouvrirAdresseModalButton = document.querySelector("#ouvrir-adresse-modal");
+const boutonFermeture = document.querySelector("#fermer-adresse-modal");
+const boutonsFermeture = document.querySelectorAll(".js-fermer-modale");
+const adresseSubmitButton = adresseForm.querySelector("button[type='submit']");
 
 async function readResponse(response) {
     const result = await response.json();
@@ -8,6 +19,95 @@ async function readResponse(response) {
         throw new Error(result.error || "La requête a échoué.");
     }
     return result;
+}
+
+function ouvrirModale() {
+    adresseStatus.textContent = "";
+    adresseModal.classList.add("is-active");
+    adresseModal.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("is-clipped");
+    boutonFermeture.focus();
+}
+
+function fermerModale() {
+    if (!adresseModal.classList.contains("is-active")) {
+        return;
+    }
+    adresseModal.classList.remove("is-active");
+    document.documentElement.classList.remove("is-clipped");
+    ouvrirAdresseModalButton.focus();
+    adresseModal.setAttribute("aria-hidden", "true");
+}
+
+async function chargerVilles() {
+    adresseSubmitButton.disabled = true;
+    villeSelect.disabled = true;
+    adresseFormStatus.textContent = "Chargement des villes…";
+
+    try {
+        const reponse = await fetch(VILLES_API_URL);
+        const villes = await readResponse(reponse);
+        const optionAttente = new Option("Sélectionnez une ville", "");
+        villeSelect.replaceChildren(optionAttente);
+        villes.forEach((ville) => {
+            villeSelect.add(new Option(`${ville.codePostal} — ${ville.nom}`, ville.id));
+        });
+
+        if (villes.length === 0) {
+            optionAttente.textContent = "Aucune ville enregistrée";
+            adresseFormStatus.textContent = "Ajoutez d’abord une ville dans la base de données.";
+        } else {
+            adresseFormStatus.textContent = "";
+        }
+    } catch (error) {
+        villeSelect.replaceChildren(new Option("Villes indisponibles", ""));
+        adresseFormStatus.textContent = error instanceof Error
+            ? error.message
+            : "Impossible de charger les villes.";
+        adresseStatus.textContent = adresseFormStatus.textContent;
+    } finally {
+        villeSelect.disabled = false;
+        adresseSubmitButton.disabled = true;
+    }
+}
+
+async function enregistrerAdresse(event) {
+    event.preventDefault();
+    if (adresseSubmitButton.disabled) {
+        return;
+    }
+
+    const formData = new FormData(adresseForm);
+    const payload = {
+        villeId: Number(formData.get("villeId")),
+        nomRue: formData.get("nomRue"),
+        numeroRue: formData.get("numeroRue"),
+        complement: formData.get("complement")
+    };
+
+    adresseSubmitButton.disabled = true;
+    adresseFormStatus.textContent = "Enregistrement…";
+
+    try {
+        const reponse = await fetch(ADRESSES_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+        await readResponse(reponse);
+        adresseForm.reset();
+        fermerModale();
+        adresseFormStatus.textContent = "";
+        adresseStatus.textContent = "L’adresse a été enregistrée.";
+    } catch (error) {
+        adresseFormStatus.textContent = error instanceof Error
+            ? error.message
+            : "Impossible d’enregistrer l’adresse.";
+    } finally {
+        adresseSubmitButton.disabled = villeSelect.value === "";
+    }
 }
 
 async function handleFormSubmit(event) {
@@ -44,3 +144,15 @@ async function handleFormSubmit(event) {
 }
 
 propertyForm.addEventListener("submit", handleFormSubmit);
+adresseForm.addEventListener("submit", enregistrerAdresse);
+ouvrirAdresseModalButton.addEventListener("click", ouvrirModale);
+villeSelect.addEventListener("change", () => {
+    adresseSubmitButton.disabled = villeSelect.value === "";
+});
+boutonsFermeture.forEach((bouton) => bouton.addEventListener("click", fermerModale));
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        fermerModale();
+    }
+});
+chargerVilles();

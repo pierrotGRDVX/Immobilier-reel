@@ -2,7 +2,10 @@ from pathlib import Path
 
 from flask import Flask, jsonify
 
+from base_de_donnees.dao.adresse_dao import AdresseDAO
 from base_de_donnees.dao.property_dao import PropertyDAO
+from base_de_donnees.dao.ville_dao import VilleDAO
+from routage.adresse_routes import adresseBlueprint
 from routage.bien_routes import bienBlueprint
 from routage.page_routes import pageBlueprint
 from routage.proprio_routes import proprioBlueprint
@@ -12,7 +15,10 @@ FRONTEND_DIR = CODE_DIR / "front_end"
 DEFAULT_STORAGE_DIR = CODE_DIR.parent / "biens"
 
 
-def create_app(storageDir: str | Path | None = None) -> Flask:
+def create_app(
+    storageDir: str | Path | None = None,
+    cheminBase: str | Path | None = None,
+) -> Flask:
     app = Flask(
         __name__,
         template_folder=str(FRONTEND_DIR / "templates"),
@@ -21,11 +27,18 @@ def create_app(storageDir: str | Path | None = None) -> Flask:
     )
     app.json.ensure_ascii = False
     propertyDAO = PropertyDAO(storageDir if storageDir is not None else DEFAULT_STORAGE_DIR)
+    cheminBaseDefaut = CODE_DIR / "base_de_donnees" / "bdd_imo.db"
+    cheminBaseEffectif = cheminBase if cheminBase is not None else cheminBaseDefaut
+    villeDAO = VilleDAO(cheminBaseEffectif)
+    adresseDAO = AdresseDAO(cheminBaseEffectif)
     app.extensions["property_dao"] = propertyDAO
+    app.extensions["ville_dao"] = villeDAO
+    app.extensions["adresse_dao"] = adresseDAO
 
     app.register_blueprint(pageBlueprint)
     app.register_blueprint(proprioBlueprint)
     app.register_blueprint(bienBlueprint)
+    app.register_blueprint(adresseBlueprint)
 
     @app.errorhandler(ValueError)
     def handle_value_error(error: ValueError):

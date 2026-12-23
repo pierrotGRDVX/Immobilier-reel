@@ -1,0 +1,44 @@
+import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+
+class SqliteDAO:
+    def __init__(self, cheminBase: str | Path) -> None:
+        self.cheminBase = Path(cheminBase)
+        self.cheminBase.parent.mkdir(parents=True, exist_ok=True)
+        with self.connect() as connection:
+            connection.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS villes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    codePostal TEXT NOT NULL,
+                    UNIQUE (nom, codePostal)
+                );
+
+                CREATE TABLE IF NOT EXISTS adresses (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    villeId INTEGER NOT NULL,
+                    nomRue TEXT NOT NULL,
+                    numeroRue TEXT NOT NULL,
+                    complement TEXT NOT NULL DEFAULT '',
+                    FOREIGN KEY (villeId) REFERENCES villes (id)
+                );
+                """
+            )
+
+    @contextmanager
+    def connect(self) -> Iterator[sqlite3.Connection]:
+        connection = sqlite3.connect(self.cheminBase)
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
+        try:
+            yield connection
+            connection.commit()
+        except Exception:
+            connection.rollback()
+            raise
+        finally:
+            connection.close()

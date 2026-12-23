@@ -7,9 +7,12 @@ Plateforme de gestion de biens immobiliers avec Flask, HTML et JavaScript.
 - `code/routage/app.py` : serveur Flask, enregistrement des blueprints et gestion des erreurs.
 - `code/routage/page_routes.py` : routes des pages HTML (accueil, bien, ajouter bien, proprio).
 - `code/routage/bien_routes.py` : routes de l’API CRUD des biens.
+- `code/routage/adresse_routes.py` : routes de liste des villes et de création des adresses.
 - `code/routage/proprio_routes.py` : blueprint réservé aux futures routes des propriétaires.
 - `code/base_de_donnees/dto/property_dto.py` : validation et sérialisation des biens.
+- `code/base_de_donnees/dto/ville_dto.py` et `adresse_dto.py` : validation et sérialisation des villes et adresses.
 - `code/base_de_donnees/dao/property_dao.py` : persistance JSON et accès aux données.
+- `code/base_de_donnees/dao/sqlite_dao.py`, `ville_dao.py` et `adresse_dao.py` : schéma SQLite et persistance des villes et adresses.
 - `code/front_end/templates/base.html` : structure commune des pages (hero Bulma, onglets, pied de page).
 - `code/front_end/static/css/base.css` : styles partagés par toutes les pages.
 - `code/front_end/templates/accueil.html` : interface de la page d’accueil.
@@ -17,7 +20,7 @@ Plateforme de gestion de biens immobiliers avec Flask, HTML et JavaScript.
 - `code/front_end/static/css/accueil.css` : styles de la page d’accueil.
 - `code/front_end/templates/bien.html`, `ajouterbien.html` et `proprio.html` : autres pages, avec leurs scripts et styles associés.
 
-`bien.html` affiche une barre latérale avec un bouton « Ajouter bien » qui ouvre `ajouterbien.html` (formulaire d’ajout et script `ajouterbien.js` qui l’envoie à l’API).
+`bien.html` affiche une barre latérale avec un bouton « Ajouter bien » qui ouvre `ajouterbien.html`. Cette page charge les villes dès son ouverture et affiche une barre latérale avec un bouton « Ajouter adresse ». La pop-up associée envoie une nouvelle adresse à l’API ; le script `ajouterbien.js` gère également le formulaire d’ajout d’un bien.
 - `code/tests/` : tests du DTO, du DAO et des routes Flask.
 
 L’en-tête commun est un hero [Bulma](https://bulma.io) (chargé via CDN) avec un lien « Paramètres » en haut à droite et les onglets Accueil, Bien et Propriétaire en bas. Le titre (`pageTitle`) et le sous-titre (`pageSubtitle`) du hero sont fournis par chaque route de `page_routes.py` via `render_template`. Chaque page enfant définit `{% set activeTab = "..." %}` pour surligner son onglet actif.
@@ -47,8 +50,21 @@ Le serveur écoute uniquement sur `127.0.0.1:5000`. Ouvrir [la page d’accueil]
 | `GET` | `/api/properties/<id>` | Consulter un bien |
 | `PUT` | `/api/properties/<id>` | Modifier un bien |
 | `DELETE` | `/api/properties/<id>` | Supprimer un bien |
+| `GET` | `/api/villes` | Lister les villes et leurs codes postaux |
+| `POST` | `/api/adresses` | Créer une adresse |
 
-Exemple de corps JSON pour `POST` et `PUT` :
+Exemple de corps JSON pour `POST /api/adresses` :
+
+```json
+{
+  "villeId": 1,
+  "nomRue": "rue de Paris",
+  "numeroRue": "10",
+  "complement": "Appartement 4B"
+}
+```
+
+Exemple de corps JSON pour `POST` et `PUT` sur les biens :
 
 ```json
 {

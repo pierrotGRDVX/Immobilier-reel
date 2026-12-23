@@ -1,4 +1,21 @@
-form {
+.page-content {
+    width: min(1120px, calc(100% - 2rem));
+}
+
+.columns {
+    align-items: flex-start;
+}
+
+.menu .button {
+    white-space: normal;
+}
+
+#adresse-status {
+    margin: 1rem 0.75rem;
+}
+
+#property-form,
+#adresse-form .modal-card-body {
     display: grid;
     gap: 0.65rem;
 }
@@ -8,8 +25,9 @@ label {
     font-weight: 650;
 }
 
-input,
-textarea {
+#property-form input,
+#property-form textarea,
+#adresse-form input {
     width: 100%;
     padding: 0.75rem;
     color: inherit;
@@ -18,16 +36,23 @@ textarea {
     border-radius: 0.5rem;
 }
 
-input:focus,
-textarea:focus,
+#property-form input:focus,
+#property-form textarea:focus,
+#adresse-form input:focus,
+#villeId:focus,
 button:focus-visible {
     outline: 3px solid rgb(49 94 251 / 25%);
     outline-offset: 2px;
     border-color: #315efb;
 }
 
-textarea {
+#property-form textarea {
     resize: vertical;
+}
+
+.select,
+.select select {
+    width: 100%;
 }
 
 .field-row {
@@ -41,7 +66,8 @@ textarea {
     gap: 0.65rem;
 }
 
-button {
+#property-form button[type="submit"],
+#adresse-form button[type="submit"] {
     margin-top: 0.75rem;
     padding: 0.8rem 1rem;
     color: #ffffff;
@@ -52,13 +78,27 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+#adresse-form button[type="submit"] {
+    margin-top: 0;
+}
+
+#property-form button[type="submit"]:hover,
+#adresse-form button[type="submit"]:hover {
     background: #2449d8;
 }
 
-button:disabled {
+#property-form button[type="submit"]:disabled,
+#adresse-form button[type="submit"]:disabled {
     cursor: wait;
     opacity: 0.65;
+}
+
+.modal-card {
+    width: min(560px, calc(100% - 2rem));
+}
+
+.modal-card-foot {
+    gap: 0.75rem;
 }
 
 .back-link {

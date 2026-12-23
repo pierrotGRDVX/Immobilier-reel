@@ -10,7 +10,7 @@ class AppTest(unittest.TestCase):
     def setUp(self):
         self.tempDir = tempfile.TemporaryDirectory()
         self.storageDir = Path(self.tempDir.name)
-        self.app = create_app(self.storageDir)
+        self.app = create_app(self.storageDir, self.storageDir / "bdd_test.db")
         self.app.config.update(TESTING=True)
         self.client = self.app.test_client()
         self.propertyData = {
@@ -23,6 +23,14 @@ class AppTest(unittest.TestCase):
 
     def tearDown(self):
         self.tempDir.cleanup()
+
+    def create_city(self, nom, codePostal):
+        with self.app.extensions["ville_dao"].connect() as connection:
+            curseur = connection.execute(
+                "INSERT INTO villes (nom, codePostal) VALUES (?, ?)",
+                (nom, codePostal),
+            )
+        return curseur.lastrowid
 
     def test_accueil_links_matching_javascript(self):
         for path in ("/", "/accueil.html"):
@@ -56,10 +64,22 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"/static/js/ajouterbien.js", response.data)
         self.assertIn(b"/static/css/ajouterbien.css", response.data)
         self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b"id=\"ouvrir-adresse-modal\"", response.data)
+        self.assertIn(b"Ajouter adresse", response.data)
+        self.assertIn(b"id=\"adresse-modal\"", response.data)
+        self.assertIn(b"id=\"adresse-form\"", response.data)
+        self.assertIn(b"id=\"villeId\"", response.data)
+        self.assertIn(b"id=\"nomRue\"", response.data)
+        self.assertIn(b"id=\"numeroRue\"", response.data)
+        self.assertIn(b"id=\"complement\"", response.data)
 
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"chargerVilles", scriptResponse.data)
+            self.assertIn(b"enregistrerAdresse", scriptResponse.data)
+            self.assertIn(b"/api/villes", scriptResponse.data)
+            self.assertIn(b"/api/adresses", scriptResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")
@@ -140,6 +160,73 @@ class AppTest(unittest.TestCase):
         self.assertEqual(deleteResponse.status_code, 204)
         self.assertEqual(self.client.get(f"/api/properties/{propertyId}").status_code, 404)
         self.assertEqual(self.client.get("/api/properties").get_json(), [])
+
+    def test_city_list_api(self):
+        emptyResponse = self.client.get("/api/villes")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        parisId = self.create_city("Paris", "75001")
+        lyonId = self.create_city("Lyon", "69000")
+
+        response = self.client.get("/api/villes")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {"id": lyonId, "nom": "Lyon", "codePostal": "69000"},
+                {"id": parisId, "nom": "Paris", "codePostal": "75001"},
+            ],
+        )
+
+    def test_address_creation_api(self):
+        villeId = self.create_city("Paris", "75001")
+        adresseData = {
+            "villeId": villeId,
+            "nomRue": "rue de Paris",
+            "numeroRue": "10",
+            "complement": " Appartement 4B ",
+        }
+
+        response = self.client.post("/api/adresses", json=adresseData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "villeId": villeId,
+                "nomRue": "rue de Paris",
+                "numeroRue": "10",
+                "complement": "Appartement 4B",
+            },
+        )
+        with self.app.extensions["adresse_dao"].connect() as connection:
+            nombreAdresses = connection.execute(
+                "SELECT COUNT(*) FROM adresses"
+            ).fetchone()[0]
+        self.assertEqual(nombreAdresses, 1)
+
+    def test_address_with_unknown_city_returns_400(self):
+        response = self.client.post(
+            "/api/adresses",
+            json={
+                "villeId": 999,
+                "nomRue": "rue de Paris",
+                "numeroRue": "10",
+                "complement": "",
+            },
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("ville", response.get_json()["error"])
+
+    def test_missing_address_payload_returns_400(self):
+        response = self.client.post("/api/adresses", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("villeId", response.get_json()["error"])
 
     def test_invalid_payload_returns_400(self):
         invalidData = {**self.propertyData, "priceEur": -10}

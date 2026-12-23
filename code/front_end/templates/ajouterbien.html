@@ -9,36 +9,98 @@
 
 {% block content %}
 <div class="page-content">
-    <section class="bloc" aria-labelledby="form-title">
-        <h2 id="form-title">Ajouter un bien</h2>
-        <form id="property-form">
-            <label for="name">Nom du bien</label>
-            <input id="name" name="name" type="text" maxlength="120" required>
+    <div class="columns">
+        <aside class="column is-one-quarter">
+            <nav class="menu" aria-label="Navigation des biens">
+                <p class="menu-label">Gestion des biens</p>
+                <button
+                    id="ouvrir-adresse-modal"
+                    class="button is-primary is-fullwidth"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="adresse-modal"
+                >Ajouter adresse</button>
+            </nav>
+            <p id="adresse-status" class="status" role="status" aria-live="polite"></p>
+        </aside>
+        <div class="column">
+            <section class="bloc" aria-labelledby="form-title">
+                <h2 id="form-title">Ajouter un bien</h2>
+                <form id="property-form">
+                    <label for="name">Nom du bien</label>
+                    <input id="name" name="name" type="text" maxlength="120" required>
 
-            <label for="address">Adresse</label>
-            <input id="address" name="address" type="text" maxlength="240" autocomplete="street-address" required>
+                    <label for="address">Adresse</label>
+                    <input id="address" name="address" type="text" maxlength="240" autocomplete="street-address" required>
 
-            <div class="field-row">
-                <div>
-                    <label for="priceEur">Prix (€)</label>
-                    <input id="priceEur" name="priceEur" type="number" min="0" step="0.01" inputmode="decimal" required>
-                </div>
-                <div>
-                    <label for="surfaceM2">Surface (m²)</label>
-                    <input id="surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
-                </div>
+                    <div class="field-row">
+                        <div>
+                            <label for="priceEur">Prix (€)</label>
+                            <input id="priceEur" name="priceEur" type="number" min="0" step="0.01" inputmode="decimal" required>
+                        </div>
+                        <div>
+                            <label for="surfaceM2">Surface (m²)</label>
+                            <input id="surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                        </div>
+                    </div>
+
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" maxlength="1000"></textarea>
+
+                    <button type="submit">Enregistrer le bien</button>
+                    <p id="form-status" class="status" role="status" aria-live="polite"></p>
+                </form>
+                <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div id="adresse-modal" class="modal" aria-hidden="true">
+    <div class="modal-background js-fermer-modale"></div>
+    <form id="adresse-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adresse-modal-title">
+        <header class="modal-card-head">
+            <p id="adresse-modal-title" class="modal-card-title">Ajouter une adresse</p>
+            <button
+                id="fermer-adresse-modal"
+                class="delete js-fermer-modale"
+                type="button"
+                aria-label="Fermer"
+            ></button>
+        </header>
+        <section class="modal-card-body">
+            <label for="villeId">Ville et code postal</label>
+            <div class="select is-fullwidth">
+                <select id="villeId" name="villeId" required disabled>
+                    <option value="">Chargement des villes…</option>
+                </select>
             </div>
 
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4" maxlength="1000"></textarea>
+            <label for="nomRue">Nom de la rue</label>
+            <input id="nomRue" name="nomRue" type="text" maxlength="160" autocomplete="address-line1" required>
 
-            <button type="submit">Enregistrer le bien</button>
-            <p id="form-status" class="status" role="status" aria-live="polite"></p>
-        </form>
-        <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
-    </section>
+            <label for="numeroRue">Numéro de la rue</label>
+            <input id="numeroRue" name="numeroRue" type="text" maxlength="20" required>
+
+            <label for="complement">Complément d’adresse</label>
+            <input
+                id="complement"
+                name="complement"
+                type="text"
+                maxlength="240"
+                autocomplete="address-line2"
+                placeholder="Appartement, bis, terre, etc."
+            >
+
+            <p id="adresse-form-status" class="status" role="status" aria-live="polite">Chargement des villes…</p>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-primary" type="submit" disabled>Enregistrer</button>
+            <button class="button js-fermer-modale" type="button">Annuler</button>
+        </footer>
+    </form>
 </div>
-<noscript>JavaScript est nécessaire pour ajouter un bien.</noscript>
+<noscript>JavaScript est nécessaire pour charger les villes et ajouter un bien ou une adresse.</noscript>
 {% endblock %}
 
 {% block scripts %}
