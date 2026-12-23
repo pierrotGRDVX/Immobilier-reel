@@ -4,7 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 from uuid import uuid4
 
-from dto.property_dto import PropertyDTO
+from base_de_donnees.dto.property_dto import PropertyDTO
 
 PROPERTY_FILE_NAME = "property.json"
 PROPERTY_ID_PATTERN = re.compile(r"^[0-9a-f]{32}$")

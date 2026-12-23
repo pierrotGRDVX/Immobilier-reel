@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from app import create_app
+from routage.app import create_app
 
 
 class AppTest(unittest.TestCase):

@@ -2,14 +2,21 @@ from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 
-from dao.property_dao import PropertyDAO
-from dto.property_dto import PropertyDTO
+from base_de_donnees.dao.property_dao import PropertyDAO
+from base_de_donnees.dto.property_dto import PropertyDTO
 
-DEFAULT_STORAGE_DIR = Path(__file__).resolve().parent.parent / "biens"
+CODE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = CODE_DIR / "front_end"
+DEFAULT_STORAGE_DIR = CODE_DIR.parent / "biens"
 
 
 def create_app(storageDir: str | Path | None = None) -> Flask:
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder=str(FRONTEND_DIR / "templates"),
+        static_folder=str(FRONTEND_DIR / "static"),
+        static_url_path="/static",
+    )
     app.json.ensure_ascii = False
     propertyDAO = PropertyDAO(storageDir if storageDir is not None else DEFAULT_STORAGE_DIR)
     app.extensions["property_dao"] = propertyDAO

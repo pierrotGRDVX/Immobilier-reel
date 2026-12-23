@@ -1,6 +1,6 @@
 import unittest
 
-from dto.property_dto import PropertyDTO
+from base_de_donnees.dto.property_dto import PropertyDTO
 
 
 class PropertyDTOTest(unittest.TestCase):

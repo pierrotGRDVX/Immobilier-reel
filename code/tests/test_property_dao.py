@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from dao.property_dao import PropertyDAO
-from dto.property_dto import PropertyDTO
+from base_de_donnees.dao.property_dao import PropertyDAO
+from base_de_donnees.dto.property_dto import PropertyDTO
 
 
 class PropertyDAOTest(unittest.TestCase):
