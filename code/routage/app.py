@@ -3,9 +3,9 @@ from pathlib import Path
 from flask import Flask, jsonify
 
 from base_de_donnees.dao.property_dao import PropertyDAO
-from routage.bien_dao import bienBlueprint
-from routage.page_dao import pageBlueprint
-from routage.proprio_dao import proprioBlueprint
+from routage.bien_routes import bienBlueprint
+from routage.page_routes import pageBlueprint
+from routage.proprio_routes import proprioBlueprint
 
 CODE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = CODE_DIR / "front_end"
