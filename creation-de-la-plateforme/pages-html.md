@@ -12,6 +12,7 @@ La convention de `variables.md` reste applicable à toutes les variables, foncti
 2. **Ne nommer que les éléments dont l’identification est nécessaire** : ne pas attribuer d’`id` ou de nom personnalisé à un élément si son identification n’est pas nécessaire. Un `id` est notamment justifié lorsqu’il est requis par un `label`, un script, une ancre ou un test ; les classes Bulma requises pour le formatage ne sont pas concernées.
 3. **Utiliser des noms compréhensibles par un utilisateur français** : les identifiants, les classes personnalisées et les variables doivent employer des termes français ou des termes techniques usuels immédiatement compréhensibles, en respectant `variables.md`.
 4. **Préfixer les identifiants des éléments utilisés par les scripts selon leur type** : les `box` Bulma doivent commencer par `box`, les `input` par `IPT`, les `select` par `SLT`, les `textarea` par `TXT` et les boutons radio (`input type="radio"`) par `RDO`. Le reste de l’identifiant doit respecter les règles de nécessité et de compréhensibilité définies ci-dessus.
+5. **Identifier les titres de box pour leur formatage CSS** : lorsqu’une `box` Bulma contient un titre décrivant son contenu, ce titre doit être nommé « titre box » et porter la classe `titre-box`, afin que le CSS associé puisse lui appliquer un formatage spécial.
 
 ## Emplacement et nommage
 
@@ -109,6 +110,7 @@ python3 -m unittest discover -s code/tests -t code -v
 - [ ] Aucun identifiant ou nom personnalisé n’est ajouté sans nécessité d’identification.
 - [ ] Tous les noms choisis sont compréhensibles par un utilisateur français.
 - [ ] Les identifiants des éléments utilisés par les scripts commencent par `box`, `IPT`, `SLT`, `TXT` ou `RDO` selon leur type.
+- [ ] Tout titre décrivant le contenu d’une box porte la classe `titre-box` pour son formatage CSS spécifique.
 - [ ] Le template, le script et les styles respectent les emplacements et les règles de nommage.
 - [ ] Toute nouvelle variable a été validée et respecte `variables.md`.
 - [ ] La route Flask rend le bon template et les liens internes utilisent `url_for`.
