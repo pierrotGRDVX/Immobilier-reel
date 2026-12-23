@@ -32,6 +32,14 @@ class AppTest(unittest.TestCase):
             )
         return curseur.lastrowid
 
+    def create_proprio(self, nom="Durand", prenom="Alice"):
+        with self.app.extensions["proprio_dao"].connect() as connection:
+            curseur = connection.execute(
+                "INSERT INTO proprio (nom, prenom) VALUES (?, ?)",
+                (nom, prenom),
+            )
+        return curseur.lastrowid
+
     def test_accueil_links_matching_javascript(self):
         for path in ("/", "/accueil.html"):
             with self.subTest(path=path):
@@ -69,7 +77,7 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"adresseBienStatus\"", response.data)
         self.assertNotIn(b"id=\"address\"", response.data)
         self.assertIn(b"id=\"caracteristiques-title\"", response.data)
-        self.assertEqual(response.data.count(b"<section class=\"bloc"), 3)
+        self.assertEqual(response.data.count(b"<section class=\"bloc"), 4)
         self.assertIn("Caractéristiques du bien".encode("utf-8"), response.data)
         self.assertIn(b"id=\"surfaceM2\"", response.data)
         self.assertIn(b"id=\"nombreChambres\"", response.data)
@@ -89,6 +97,20 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"hasGrenier\"", response.data)
         self.assertIn(b"id=\"hasCave\"", response.data)
         self.assertIn(b"id=\"hasJardin\"", response.data)
+        self.assertIn(b"id=\"assurance-title\"", response.data)
+        self.assertIn(b">Assurance</h2>", response.data)
+        self.assertIn(b"id=\"assurance-form\"", response.data)
+        self.assertIn(b"id=\"numeroAssure\"", response.data)
+        self.assertIn(b"id=\"numeroContrat\"", response.data)
+        self.assertIn(b"id=\"nomAgence\"", response.data)
+        self.assertIn(b"id=\"adresseAgence\"", response.data)
+        self.assertIn(b"id=\"personneId\"", response.data)
+        self.assertIn(b"id=\"proprioStatus\"", response.data)
+        self.assertIn(b"id=\"assuranceFormStatus\"", response.data)
+        self.assertLess(
+            response.data.index(b"id=\"caracteristiques-title\""),
+            response.data.index(b"id=\"assurance-title\""),
+        )
         self.assertLess(
             response.data.index(b"id=\"form-title\""),
             response.data.index(b"id=\"caracteristiques-title\""),
@@ -135,6 +157,10 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"enregistrerAdresse", scriptResponse.data)
             self.assertIn(b"/api/villes", scriptResponse.data)
             self.assertIn(b"/api/adresses", scriptResponse.data)
+            self.assertIn(b"chargerProprios", scriptResponse.data)
+            self.assertIn(b"/api/proprios", scriptResponse.data)
+            self.assertIn(b"enregistrerAssurance", scriptResponse.data)
+            self.assertIn(b"/api/assurances", scriptResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")
@@ -215,6 +241,76 @@ class AppTest(unittest.TestCase):
         self.assertEqual(deleteResponse.status_code, 204)
         self.assertEqual(self.client.get(f"/api/properties/{propertyId}").status_code, 404)
         self.assertEqual(self.client.get("/api/properties").get_json(), [])
+
+    def test_proprio_list_api(self):
+        emptyResponse = self.client.get("/api/proprios")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        martinId = self.create_proprio("Martin", "Bob")
+        durandId = self.create_proprio("Durand", "Alice")
+
+        response = self.client.get("/api/proprios")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {"id": durandId, "nom": "Durand", "prenom": "Alice"},
+                {"id": martinId, "nom": "Martin", "prenom": "Bob"},
+            ],
+        )
+
+    def test_assurance_creation_api(self):
+        personneId = self.create_proprio()
+        assuranceData = {
+            "numeroAssure": "ASS-001",
+            "numeroContrat": "CT-2025-01",
+            "nomAgence": " Agence Centre ",
+            "adresseAgence": "12 rue des Agences, 75001 Paris",
+            "personneId": personneId,
+        }
+
+        response = self.client.post("/api/assurances", json=assuranceData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "numeroAssure": "ASS-001",
+                "numeroContrat": "CT-2025-01",
+                "nomAgence": "Agence Centre",
+                "adresseAgence": "12 rue des Agences, 75001 Paris",
+                "personneId": personneId,
+            },
+        )
+        with self.app.extensions["assurance_dao"].connect() as connection:
+            nombreAssurances = connection.execute(
+                "SELECT COUNT(*) FROM assurancesProprietaireNonOccupant"
+            ).fetchone()[0]
+        self.assertEqual(nombreAssurances, 1)
+
+    def test_assurance_with_unknown_proprio_returns_400(self):
+        response = self.client.post(
+            "/api/assurances",
+            json={
+                "numeroAssure": "ASS-001",
+                "numeroContrat": "CT-2025-01",
+                "nomAgence": "Agence Centre",
+                "adresseAgence": "12 rue des Agences, 75001 Paris",
+                "personneId": 999,
+            },
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("propriétaire", response.get_json()["error"])
+
+    def test_missing_assurance_payload_returns_400(self):
+        response = self.client.post("/api/assurances", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("numeroAssure", response.get_json()["error"])
 
     def test_property_type_list_api(self):
         response = self.client.get("/api/types-bien")

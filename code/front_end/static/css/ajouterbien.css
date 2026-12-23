@@ -14,6 +14,10 @@
     margin: 1rem 0.75rem;
 }
 
+.assurance-bloc {
+    margin-top: 1rem;
+}
+
 .radio-group-fieldset {
     min-width: 0;
     margin: 0;
@@ -95,6 +99,7 @@
 }
 
 #property-form .property-fields,
+#assurance-form,
 #adresse-form .modal-card-body {
     display: grid;
     gap: 0.65rem;
@@ -107,6 +112,7 @@ label {
 
 #property-form input:not([type="radio"]):not([type="checkbox"]),
 #property-form textarea,
+#assurance-form input,
 #adresse-form input {
     width: 100%;
     padding: 0.75rem;
@@ -118,8 +124,10 @@ label {
 
 #property-form input:not([type="radio"]):not([type="checkbox"]):focus,
 #property-form textarea:focus,
+#assurance-form input:focus,
 #adresse-form input:focus,
 #villeId:focus,
+#personneId:focus,
 button:focus-visible {
     outline: 3px solid rgb(49 94 251 / 25%);
     outline-offset: 2px;
@@ -147,6 +155,7 @@ button:focus-visible {
 }
 
 #property-form button[type="submit"],
+#assurance-form button[type="submit"],
 #adresse-form button[type="submit"] {
     margin-top: 0.75rem;
     padding: 0.8rem 1rem;
@@ -163,11 +172,13 @@ button:focus-visible {
 }
 
 #property-form button[type="submit"]:hover,
+#assurance-form button[type="submit"]:hover,
 #adresse-form button[type="submit"]:hover {
     background: #2449d8;
 }
 
 #property-form button[type="submit"]:disabled,
+#assurance-form button[type="submit"]:disabled,
 #adresse-form button[type="submit"]:disabled {
     cursor: wait;
     opacity: 0.65;

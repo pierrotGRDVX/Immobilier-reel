@@ -141,6 +141,39 @@
                     <p id="form-status" class="status" role="status" aria-live="polite"></p>
                 </section>
             </form>
+
+            <section class="bloc assurance-bloc" aria-labelledby="assurance-title">
+                <h2 id="assurance-title">Assurance</h2>
+                <form id="assurance-form">
+                    <div class="field-row">
+                        <div>
+                            <label for="numeroAssure">Numéro d’assuré</label>
+                            <input id="numeroAssure" name="numeroAssure" type="text" maxlength="80" required>
+                        </div>
+                        <div>
+                            <label for="numeroContrat">Numéro du contrat</label>
+                            <input id="numeroContrat" name="numeroContrat" type="text" maxlength="80" required>
+                        </div>
+                    </div>
+
+                    <label for="nomAgence">Nom de l’agence</label>
+                    <input id="nomAgence" name="nomAgence" type="text" maxlength="120" required>
+
+                    <label for="adresseAgence">Adresse de l’agence</label>
+                    <input id="adresseAgence" name="adresseAgence" type="text" maxlength="240" required>
+
+                    <label for="personneId">Personne liée</label>
+                    <div class="select is-fullwidth">
+                        <select id="personneId" name="personneId" required disabled>
+                            <option value="">Chargement des propriétaires…</option>
+                        </select>
+                    </div>
+                    <p id="proprioStatus" class="status" role="status" aria-live="polite">Chargement des propriétaires…</p>
+
+                    <button type="submit" disabled>Enregistrer l’assurance</button>
+                    <p id="assuranceFormStatus" class="status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
             <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
         </div>
     </div>
@@ -190,7 +223,7 @@
         </footer>
     </form>
 </div>
-<noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation, les adresses et les villes, et pour ajouter un bien ou une adresse.</noscript>
+<noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation, les adresses, les villes et les propriétaires, et pour ajouter un bien, une adresse ou une assurance.</noscript>
 {% endblock %}
 
 {% block scripts %}

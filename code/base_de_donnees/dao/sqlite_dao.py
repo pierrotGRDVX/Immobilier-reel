@@ -34,6 +34,22 @@ class SqliteDAO:
                     nom TEXT NOT NULL UNIQUE
                 );
 
+                CREATE TABLE IF NOT EXISTS proprio (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    prenom TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS assurancesProprietaireNonOccupant (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    numeroAssure TEXT NOT NULL,
+                    numeroContrat TEXT NOT NULL,
+                    nomAgence TEXT NOT NULL,
+                    adresseAgence TEXT NOT NULL,
+                    personneId INTEGER NOT NULL,
+                    FOREIGN KEY (personneId) REFERENCES proprio (id)
+                );
+
                 CREATE TABLE IF NOT EXISTS adresses (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     villeId INTEGER NOT NULL,
