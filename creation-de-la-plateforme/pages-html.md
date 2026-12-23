@@ -6,6 +6,12 @@ Ce document définit les règles obligatoires de création et de modification de
 
 La convention de `variables.md` reste applicable à toutes les variables, fonctions, classes et constantes introduites par une page. Le nom et l’usage de chaque nouvelle variable doivent notamment être validés par l’utilisateur avant son insertion dans le code.
 
+## Règles générales de formatage et de nommage
+
+1. **Utiliser Bulma pour formater les pages** : la plateforme utilise Bulma comme bibliothèque de référence pour la mise en forme. Les classes et les composants Bulma doivent être privilégiés ; les styles personnalisés sont réservés aux besoins qu’ils ne couvrent pas.
+2. **Ne nommer que les éléments dont l’identification est nécessaire** : ne pas attribuer d’`id` ou de nom personnalisé à un élément si son identification n’est pas nécessaire. Un `id` est notamment justifié lorsqu’il est requis par un `label`, un script, une ancre ou un test ; les classes Bulma requises pour le formatage ne sont pas concernées.
+3. **Utiliser des noms compréhensibles par un utilisateur français** : les identifiants, les classes personnalisées et les variables doivent employer des termes français ou des termes techniques usuels immédiatement compréhensibles, en respectant `variables.md`.
+
 ## Emplacement et nommage
 
 | Élément | Emplacement | Règle |
@@ -57,7 +63,7 @@ Le template enfant ne doit pas dupliquer le `<!doctype html>`, l’élément `<h
 - Limiter les sélecteurs propres à une page à son périmètre afin d’éviter de modifier involontairement les autres pages.
 - Prévoir les états `hover`, `focus`, `focus-visible` et `disabled` lorsqu’ils s’appliquent aux composants interactifs.
 - Vérifier le rendu sur mobile et sur ordinateur, sans largeur fixe provoquant un défilement horizontal.
-- Ne pas ajouter de bibliothèque, de framework ou de ressource externe sans validation préalable.
+- Ne pas ajouter d’autre bibliothèque, framework ou ressource externe que Bulma sans validation préalable.
 
 ## Formulaires et échanges avec l’API
 
@@ -98,6 +104,9 @@ python3 -m unittest discover -s code/tests -t code -v
 
 ## Checklist systématique
 
+- [ ] Bulma est utilisé en priorité pour le formatage et les styles personnalisés sont justifiés.
+- [ ] Aucun identifiant ou nom personnalisé n’est ajouté sans nécessité d’identification.
+- [ ] Tous les noms choisis sont compréhensibles par un utilisateur français.
 - [ ] Le template, le script et les styles respectent les emplacements et les règles de nommage.
 - [ ] Toute nouvelle variable a été validée et respecte `variables.md`.
 - [ ] La route Flask rend le bon template et les liens internes utilisent `url_for`.
