@@ -9,36 +9,219 @@
 
 {% block content %}
 <div class="page-content">
-    <section class="bloc" aria-labelledby="form-title">
-        <h2 id="form-title">Ajouter un bien</h2>
-        <form id="property-form">
-            <label for="name">Nom du bien</label>
-            <input id="name" name="name" type="text" maxlength="120" required>
+    <div class="columns">
+        <aside class="column is-one-quarter">
+            <nav class="menu" aria-label="Navigation des biens">
+                <p class="menu-label">Gestion des biens</p>
+                <button
+                    id="ouvrir-adresse-modal"
+                    class="button is-primary is-fullwidth"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="adresse-modal"
+                >Ajouter adresse</button>
+            </nav>
+            <p id="adresse-status" class="status" role="status" aria-live="polite"></p>
+        </aside>
+        <div class="column">
+            <form id="property-form">
+                <section class="bloc" aria-labelledby="type-bien-title type-utilisation-title">
+                    <h2 id="type-bien-title">Type de bien</h2>
+                    <fieldset
+                        id="types-bien-fieldset"
+                        class="radio-group-fieldset"
+                        aria-labelledby="type-bien-title"
+                        aria-describedby="types-bien-status"
+                        disabled
+                    >
+                        <legend class="is-sr-only">Choix du type de bien</legend>
+                        <div id="types-bien-list" class="radio-group-list"></div>
+                    </fieldset>
+                    <p id="types-bien-status" class="status" role="status" aria-live="polite">Chargement des types de bien…</p>
 
-            <label for="address">Adresse</label>
-            <input id="address" name="address" type="text" maxlength="240" autocomplete="street-address" required>
+                    <h3 id="type-utilisation-title" class="radio-group-title">Type d’utilisation</h3>
+                    <fieldset
+                        id="types-utilisation-fieldset"
+                        class="radio-group-fieldset"
+                        aria-labelledby="type-utilisation-title"
+                        aria-describedby="types-utilisation-status"
+                        disabled
+                    >
+                        <legend class="is-sr-only">Choix du type d’utilisation</legend>
+                        <div id="types-utilisation-list" class="radio-group-list"></div>
+                    </fieldset>
+                    <p id="types-utilisation-status" class="status" role="status" aria-live="polite">Chargement des types d’utilisation…</p>
+                </section>
 
-            <div class="field-row">
-                <div>
+                <section class="bloc property-fields" aria-labelledby="form-title">
+                    <h2 id="form-title">Adresse</h2>
+                    <label for="name">Nom du bien</label>
+                    <input id="name" name="name" type="text" maxlength="120" required>
+
+                    <label for="adresseBienId">Adresse du bien</label>
+                    <div class="select is-fullwidth">
+                        <select id="adresseBienId" name="adresseBienId" required disabled>
+                            <option value="">Chargement des adresses…</option>
+                        </select>
+                    </div>
+                    <p id="adresseBienStatus" class="status" role="status" aria-live="polite">Chargement des adresses…</p>
+
                     <label for="priceEur">Prix (€)</label>
                     <input id="priceEur" name="priceEur" type="number" min="0" step="0.01" inputmode="decimal" required>
-                </div>
-                <div>
-                    <label for="surfaceM2">Surface (m²)</label>
-                    <input id="surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
-                </div>
+
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="4" maxlength="1000"></textarea>
+                </section>
+
+                <section class="bloc property-fields" aria-labelledby="caracteristiques-title">
+                    <h2 id="caracteristiques-title">Caractéristiques du bien</h2>
+                    <div class="field-row">
+                        <div>
+                            <label for="surfaceM2">Superficie totale (m²)</label>
+                            <input id="surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                        </div>
+                        <div>
+                            <label for="nombreChambres">Nombre de chambres</label>
+                            <input id="nombreChambres" name="nombreChambres" type="number" min="0" step="1" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="nombreSanitaires">Nombre de sanitaires</label>
+                            <input id="nombreSanitaires" name="nombreSanitaires" type="number" min="0" step="1" inputmode="numeric">
+                        </div>
+                        <div>
+                            <label for="nombreSallesDeBain">Nombre de salles de bain</label>
+                            <input id="nombreSallesDeBain" name="nombreSallesDeBain" type="number" min="0" step="1" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="etageParticulier">Étage du bien</label>
+                            <input id="etageParticulier" name="etageParticulier" type="text" maxlength="20" placeholder="RDC, 2, 3 bis…">
+                        </div>
+                        <div>
+                            <label for="typeEtage">Type d’étage du bien</label>
+                            <div class="select is-fullwidth">
+                                <select id="typeEtage" name="typeEtage">
+                                    <option value="">Sélectionnez…</option>
+                                    <option value="plain-pied">Plain-pied</option>
+                                    <option value="plusieurs-etages">Plusieurs étages</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="check-grid" role="group" aria-label="Équipements du bien">
+                        <label class="check-option" for="hasGarage">
+                            <input id="hasGarage" name="hasGarage" type="checkbox">
+                            Garage
+                        </label>
+                        <label class="check-option" for="hasGrenier">
+                            <input id="hasGrenier" name="hasGrenier" type="checkbox">
+                            Grenier
+                        </label>
+                        <label class="check-option" for="hasCave">
+                            <input id="hasCave" name="hasCave" type="checkbox">
+                            Cave
+                        </label>
+                        <label class="check-option" for="hasGarageFerme">
+                            <input id="hasGarageFerme" name="hasGarageFerme" type="checkbox" disabled>
+                            Garage fermé
+                        </label>
+                        <label class="check-option" for="hasJardin">
+                            <input id="hasJardin" name="hasJardin" type="checkbox">
+                            Jardin
+                        </label>
+                    </div>
+
+                </section>
+            </form>
+
+            <section class="bloc assurance-bloc" aria-labelledby="assurance-title">
+                <h2 id="assurance-title">Assurance</h2>
+                <form id="assurance-form">
+                    <div class="field-row">
+                        <div>
+                            <label for="numeroAssure">Numéro d’assuré</label>
+                            <input id="numeroAssure" name="numeroAssure" type="text" maxlength="80" required>
+                        </div>
+                        <div>
+                            <label for="numeroContrat">Numéro du contrat</label>
+                            <input id="numeroContrat" name="numeroContrat" type="text" maxlength="80" required>
+                        </div>
+                    </div>
+
+                    <label for="nomAgence">Nom de l’agence</label>
+                    <input id="nomAgence" name="nomAgence" type="text" maxlength="120" required>
+
+                    <label for="adresseAgence">Adresse de l’agence</label>
+                    <input id="adresseAgence" name="adresseAgence" type="text" maxlength="240" required>
+
+                    <label for="personneId">Personne liée</label>
+                    <div class="select is-fullwidth">
+                        <select id="personneId" name="personneId" required disabled>
+                            <option value="">Chargement des propriétaires…</option>
+                        </select>
+                    </div>
+                    <p id="proprioStatus" class="status" role="status" aria-live="polite">Chargement des propriétaires…</p>
+
+                </form>
+            </section>
+            <button id="enregistrement-global" type="button" disabled>Enregistrer</button>
+            <p id="enregistrementGlobalStatus" class="status" role="status" aria-live="polite"></p>
+            <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
+        </div>
+    </div>
+</div>
+
+<div id="adresse-modal" class="modal" aria-hidden="true">
+    <div class="modal-background js-fermer-modale"></div>
+    <form id="adresse-form" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="adresse-modal-title">
+        <header class="modal-card-head">
+            <p id="adresse-modal-title" class="modal-card-title">Ajouter une adresse</p>
+            <button
+                id="fermer-adresse-modal"
+                class="delete js-fermer-modale"
+                type="button"
+                aria-label="Fermer"
+            ></button>
+        </header>
+        <section class="modal-card-body">
+            <label for="villeId">Ville et code postal</label>
+            <div class="select is-fullwidth">
+                <select id="villeId" name="villeId" required disabled>
+                    <option value="">Chargement des villes…</option>
+                </select>
             </div>
 
-            <label for="description">Description</label>
-            <textarea id="description" name="description" rows="4" maxlength="1000"></textarea>
+            <label for="nomRue">Nom de la rue</label>
+            <input id="nomRue" name="nomRue" type="text" maxlength="160" autocomplete="address-line1" required>
 
-            <button type="submit">Enregistrer le bien</button>
-            <p id="form-status" class="status" role="status" aria-live="polite"></p>
-        </form>
-        <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
-    </section>
+            <label for="numeroRue">Numéro de la rue</label>
+            <input id="numeroRue" name="numeroRue" type="text" maxlength="20" required>
+
+            <label for="complement">Complément d’adresse</label>
+            <input
+                id="complement"
+                name="complement"
+                type="text"
+                maxlength="240"
+                autocomplete="address-line2"
+                placeholder="Appartement, bis, terre, etc."
+            >
+
+            <p id="adresse-form-status" class="status" role="status" aria-live="polite">Chargement des villes…</p>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-primary" type="submit" disabled>Enregistrer</button>
+            <button class="button js-fermer-modale" type="button">Annuler</button>
+        </footer>
+    </form>
 </div>
-<noscript>JavaScript est nécessaire pour ajouter un bien.</noscript>
+<noscript>JavaScript est nécessaire pour charger les types de bien, les types d’utilisation, les adresses, les villes et les propriétaires, et pour ajouter un bien, une adresse ou une assurance.</noscript>
 {% endblock %}
 
 {% block scripts %}

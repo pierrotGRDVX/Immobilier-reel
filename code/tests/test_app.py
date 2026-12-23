@@ -10,7 +10,7 @@ class AppTest(unittest.TestCase):
     def setUp(self):
         self.tempDir = tempfile.TemporaryDirectory()
         self.storageDir = Path(self.tempDir.name)
-        self.app = create_app(self.storageDir)
+        self.app = create_app(self.storageDir, self.storageDir / "bdd_test.db")
         self.app.config.update(TESTING=True)
         self.client = self.app.test_client()
         self.propertyData = {
@@ -23,6 +23,22 @@ class AppTest(unittest.TestCase):
 
     def tearDown(self):
         self.tempDir.cleanup()
+
+    def create_city(self, nom, codePostal):
+        with self.app.extensions["ville_dao"].connect() as connection:
+            curseur = connection.execute(
+                "INSERT INTO villes (nom, codePostal) VALUES (?, ?)",
+                (nom, codePostal),
+            )
+        return curseur.lastrowid
+
+    def create_proprio(self, nom="Durand", prenom="Alice"):
+        with self.app.extensions["proprio_dao"].connect() as connection:
+            curseur = connection.execute(
+                "INSERT INTO proprio (nom, prenom) VALUES (?, ?)",
+                (nom, prenom),
+            )
+        return curseur.lastrowid
 
     def test_accueil_links_matching_javascript(self):
         for path in ("/", "/accueil.html"):
@@ -56,10 +72,106 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"/static/js/ajouterbien.js", response.data)
         self.assertIn(b"/static/css/ajouterbien.css", response.data)
         self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b">Adresse</h2>", response.data)
+        self.assertIn(b"id=\"adresseBienId\"", response.data)
+        self.assertIn(b"id=\"adresseBienStatus\"", response.data)
+        self.assertNotIn(b"id=\"address\"", response.data)
+        self.assertIn(b"id=\"caracteristiques-title\"", response.data)
+        self.assertEqual(response.data.count(b"<section class=\"bloc"), 4)
+        self.assertIn("Caractéristiques du bien".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"surfaceM2\"", response.data)
+        self.assertIn(b"id=\"nombreChambres\"", response.data)
+        self.assertIn(b"id=\"nombreSanitaires\"", response.data)
+        self.assertIn(b"id=\"nombreSallesDeBain\"", response.data)
+        self.assertIn(b"id=\"etageParticulier\"", response.data)
+        self.assertIn(b"id=\"typeEtage\"", response.data)
+        self.assertIn(b"value=\"plain-pied\"", response.data)
+        self.assertIn(b"value=\"plusieurs-etages\"", response.data)
+        self.assertIn("Plusieurs étages".encode("utf-8"), response.data)
+        self.assertLess(
+            response.data.index(b"id=\"typeEtage\""),
+            response.data.index(b"class=\"check-grid\""),
+        )
+        self.assertIn(b"id=\"hasGarage\"", response.data)
+        self.assertIn(b"id=\"hasGarageFerme\"", response.data)
+        self.assertIn(b"id=\"hasGrenier\"", response.data)
+        self.assertIn(b"id=\"hasCave\"", response.data)
+        self.assertIn(b"id=\"hasJardin\"", response.data)
+        self.assertIn(b"id=\"assurance-title\"", response.data)
+        self.assertIn(b">Assurance</h2>", response.data)
+        self.assertIn(b"id=\"assurance-form\"", response.data)
+        self.assertIn(b"id=\"numeroAssure\"", response.data)
+        self.assertIn(b"id=\"numeroContrat\"", response.data)
+        self.assertIn(b"id=\"nomAgence\"", response.data)
+        self.assertIn(b"id=\"adresseAgence\"", response.data)
+        self.assertIn(b"id=\"personneId\"", response.data)
+        self.assertIn(b"id=\"proprioStatus\"", response.data)
+        self.assertIn(b"id=\"enregistrement-global\"", response.data)
+        self.assertIn(b"id=\"enregistrementGlobalStatus\"", response.data)
+        self.assertIn(b">Enregistrer</button>", response.data)
+        self.assertNotIn(b"Enregistrer le bien", response.data)
+        self.assertNotIn("Enregistrer l’assurance".encode("utf-8"), response.data)
+        self.assertLess(
+            response.data.index(b"id=\"caracteristiques-title\""),
+            response.data.index(b"id=\"assurance-title\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"assurance-title\""),
+            response.data.index(b"id=\"enregistrement-global\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"form-title\""),
+            response.data.index(b"id=\"caracteristiques-title\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"caracteristiques-title\""),
+            response.data.index(b"id=\"surfaceM2\""),
+        )
+        self.assertIn(b"id=\"type-bien-title\"", response.data)
+        self.assertIn(b"Type de bien", response.data)
+        self.assertIn(b"id=\"types-bien-fieldset\"", response.data)
+        self.assertIn(b"id=\"types-bien-list\"", response.data)
+        self.assertIn(b"id=\"type-utilisation-title\"", response.data)
+        self.assertIn("Type d’utilisation".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"types-utilisation-fieldset\"", response.data)
+        self.assertIn(b"id=\"types-utilisation-list\"", response.data)
+        self.assertLess(
+            response.data.index(b"id=\"type-bien-title\""),
+            response.data.index(b"id=\"type-utilisation-title\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"type-utilisation-title\""),
+            response.data.index(b"id=\"form-title\""),
+        )
+        self.assertIn(b"id=\"ouvrir-adresse-modal\"", response.data)
+        self.assertIn(b"Ajouter adresse", response.data)
+        self.assertIn(b"id=\"adresse-modal\"", response.data)
+        self.assertIn(b"id=\"adresse-form\"", response.data)
+        self.assertIn(b"id=\"villeId\"", response.data)
+        self.assertIn(b"id=\"nomRue\"", response.data)
+        self.assertIn(b"id=\"numeroRue\"", response.data)
+        self.assertIn(b"id=\"complement\"", response.data)
 
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
-            self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"enregistrerGlobal", scriptResponse.data)
+            self.assertIn(b"envoyerBien", scriptResponse.data)
+            self.assertIn(b"envoyerAssurance", scriptResponse.data)
+            self.assertIn(b"chargerAdressesBien", scriptResponse.data)
+            self.assertIn(b"mettreAJourGarageFerme", scriptResponse.data)
+            self.assertIn(b"chargerTypesBien", scriptResponse.data)
+            self.assertIn(b"/api/types-bien", scriptResponse.data)
+            self.assertIn(b"chargerTypesUtilisation", scriptResponse.data)
+            self.assertIn(b"/api/types-utilisation", scriptResponse.data)
+            self.assertIn(b"chargerVilles", scriptResponse.data)
+            self.assertIn(b"enregistrerAdresse", scriptResponse.data)
+            self.assertIn(b"/api/villes", scriptResponse.data)
+            self.assertIn(b"/api/adresses", scriptResponse.data)
+            self.assertIn(b"chargerProprios", scriptResponse.data)
+            self.assertIn(b"/api/proprios", scriptResponse.data)
+            self.assertIn(b"supprimerBien", scriptResponse.data)
+            self.assertIn(b"reportValidity", scriptResponse.data)
+            self.assertIn(b"/api/assurances", scriptResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")
@@ -140,6 +252,200 @@ class AppTest(unittest.TestCase):
         self.assertEqual(deleteResponse.status_code, 204)
         self.assertEqual(self.client.get(f"/api/properties/{propertyId}").status_code, 404)
         self.assertEqual(self.client.get("/api/properties").get_json(), [])
+
+    def test_proprio_list_api(self):
+        emptyResponse = self.client.get("/api/proprios")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        martinId = self.create_proprio("Martin", "Bob")
+        durandId = self.create_proprio("Durand", "Alice")
+
+        response = self.client.get("/api/proprios")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {"id": durandId, "nom": "Durand", "prenom": "Alice"},
+                {"id": martinId, "nom": "Martin", "prenom": "Bob"},
+            ],
+        )
+
+    def test_assurance_creation_api(self):
+        personneId = self.create_proprio()
+        assuranceData = {
+            "numeroAssure": "ASS-001",
+            "numeroContrat": "CT-2025-01",
+            "nomAgence": " Agence Centre ",
+            "adresseAgence": "12 rue des Agences, 75001 Paris",
+            "personneId": personneId,
+        }
+
+        response = self.client.post("/api/assurances", json=assuranceData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "numeroAssure": "ASS-001",
+                "numeroContrat": "CT-2025-01",
+                "nomAgence": "Agence Centre",
+                "adresseAgence": "12 rue des Agences, 75001 Paris",
+                "personneId": personneId,
+            },
+        )
+        with self.app.extensions["assurance_dao"].connect() as connection:
+            nombreAssurances = connection.execute(
+                "SELECT COUNT(*) FROM assurancesProprietaireNonOccupant"
+            ).fetchone()[0]
+        self.assertEqual(nombreAssurances, 1)
+
+    def test_assurance_with_unknown_proprio_returns_400(self):
+        response = self.client.post(
+            "/api/assurances",
+            json={
+                "numeroAssure": "ASS-001",
+                "numeroContrat": "CT-2025-01",
+                "nomAgence": "Agence Centre",
+                "adresseAgence": "12 rue des Agences, 75001 Paris",
+                "personneId": 999,
+            },
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("propriétaire", response.get_json()["error"])
+
+    def test_missing_assurance_payload_returns_400(self):
+        response = self.client.post("/api/assurances", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("numeroAssure", response.get_json()["error"])
+
+    def test_property_type_list_api(self):
+        response = self.client.get("/api/types-bien")
+
+        self.assertEqual(response.status_code, 200)
+        typesBien = response.get_json()
+        self.assertEqual(
+            [typeBien["nom"] for typeBien in typesBien],
+            ["Appartement", "Local commercial", "Maison", "Terrain"],
+        )
+        self.assertTrue(all(typeBien["id"] > 0 for typeBien in typesBien))
+
+    def test_utilisation_type_list_api(self):
+        response = self.client.get("/api/types-utilisation")
+
+        self.assertEqual(response.status_code, 200)
+        typesUtilisation = response.get_json()
+        self.assertEqual(
+            [typeUtilisation["nom"] for typeUtilisation in typesUtilisation],
+            [
+                "Location meublée",
+                "Location nue",
+                "Logement principal",
+                "Maison secondaire",
+            ],
+        )
+        self.assertTrue(all(typeUtilisation["id"] > 0 for typeUtilisation in typesUtilisation))
+
+    def test_city_list_api(self):
+        emptyResponse = self.client.get("/api/villes")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        parisId = self.create_city("Paris", "75001")
+        lyonId = self.create_city("Lyon", "69000")
+
+        response = self.client.get("/api/villes")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {"id": lyonId, "nom": "Lyon", "codePostal": "69000"},
+                {"id": parisId, "nom": "Paris", "codePostal": "75001"},
+            ],
+        )
+
+    def test_address_creation_api(self):
+        villeId = self.create_city("Paris", "75001")
+        adresseData = {
+            "villeId": villeId,
+            "nomRue": "rue de Paris",
+            "numeroRue": "10",
+            "complement": " Appartement 4B ",
+        }
+
+        response = self.client.post("/api/adresses", json=adresseData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "villeId": villeId,
+                "nomRue": "rue de Paris",
+                "numeroRue": "10",
+                "complement": "Appartement 4B",
+            },
+        )
+        with self.app.extensions["adresse_dao"].connect() as connection:
+            nombreAdresses = connection.execute(
+                "SELECT COUNT(*) FROM adresses"
+            ).fetchone()[0]
+        self.assertEqual(nombreAdresses, 1)
+
+    def test_formatted_address_list_api(self):
+        emptyResponse = self.client.get("/api/adresses")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        villeId = self.create_city("Paris", "75001")
+        createResponse = self.client.post(
+            "/api/adresses",
+            json={
+                "villeId": villeId,
+                "nomRue": "rue de Paris",
+                "numeroRue": "10",
+                "complement": "Appartement 4B",
+            },
+        )
+        self.assertEqual(createResponse.status_code, 201)
+
+        response = self.client.get("/api/adresses")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {
+                    "id": 1,
+                    "libelle": "10 rue de Paris, Appartement 4B, 75001 Paris",
+                }
+            ],
+        )
+
+    def test_address_with_unknown_city_returns_400(self):
+        response = self.client.post(
+            "/api/adresses",
+            json={
+                "villeId": 999,
+                "nomRue": "rue de Paris",
+                "numeroRue": "10",
+                "complement": "",
+            },
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("ville", response.get_json()["error"])
+
+    def test_missing_address_payload_returns_400(self):
+        response = self.client.post("/api/adresses", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("villeId", response.get_json()["error"])
 
     def test_invalid_payload_returns_400(self):
         invalidData = {**self.propertyData, "priceEur": -10}
