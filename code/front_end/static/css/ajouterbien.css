@@ -154,8 +154,7 @@ button:focus-visible {
     gap: 0.65rem;
 }
 
-#property-form button[type="submit"],
-#assurance-form button[type="submit"],
+#enregistrement-global,
 #adresse-form button[type="submit"] {
     margin-top: 0.75rem;
     padding: 0.8rem 1rem;
@@ -171,17 +170,19 @@ button:focus-visible {
     margin-top: 0;
 }
 
-#property-form button[type="submit"]:hover,
-#assurance-form button[type="submit"]:hover,
+#enregistrement-global:hover,
 #adresse-form button[type="submit"]:hover {
     background: #2449d8;
 }
 
-#property-form button[type="submit"]:disabled,
-#assurance-form button[type="submit"]:disabled,
+#enregistrement-global:disabled,
 #adresse-form button[type="submit"]:disabled {
     cursor: wait;
     opacity: 0.65;
+}
+
+#enregistrement-global {
+    margin: 1rem 0 0.75rem;
 }
 
 .modal-card {

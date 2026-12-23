@@ -106,10 +106,18 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"adresseAgence\"", response.data)
         self.assertIn(b"id=\"personneId\"", response.data)
         self.assertIn(b"id=\"proprioStatus\"", response.data)
-        self.assertIn(b"id=\"assuranceFormStatus\"", response.data)
+        self.assertIn(b"id=\"enregistrement-global\"", response.data)
+        self.assertIn(b"id=\"enregistrementGlobalStatus\"", response.data)
+        self.assertIn(b">Enregistrer</button>", response.data)
+        self.assertNotIn(b"Enregistrer le bien", response.data)
+        self.assertNotIn("Enregistrer l’assurance".encode("utf-8"), response.data)
         self.assertLess(
             response.data.index(b"id=\"caracteristiques-title\""),
             response.data.index(b"id=\"assurance-title\""),
+        )
+        self.assertLess(
+            response.data.index(b"id=\"assurance-title\""),
+            response.data.index(b"id=\"enregistrement-global\""),
         )
         self.assertLess(
             response.data.index(b"id=\"form-title\""),
@@ -146,7 +154,9 @@ class AppTest(unittest.TestCase):
 
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
-            self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"enregistrerGlobal", scriptResponse.data)
+            self.assertIn(b"envoyerBien", scriptResponse.data)
+            self.assertIn(b"envoyerAssurance", scriptResponse.data)
             self.assertIn(b"chargerAdressesBien", scriptResponse.data)
             self.assertIn(b"mettreAJourGarageFerme", scriptResponse.data)
             self.assertIn(b"chargerTypesBien", scriptResponse.data)
@@ -159,7 +169,8 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"/api/adresses", scriptResponse.data)
             self.assertIn(b"chargerProprios", scriptResponse.data)
             self.assertIn(b"/api/proprios", scriptResponse.data)
-            self.assertIn(b"enregistrerAssurance", scriptResponse.data)
+            self.assertIn(b"supprimerBien", scriptResponse.data)
+            self.assertIn(b"reportValidity", scriptResponse.data)
             self.assertIn(b"/api/assurances", scriptResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):

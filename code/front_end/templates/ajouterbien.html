@@ -137,8 +137,6 @@
                         </label>
                     </div>
 
-                    <button type="submit">Enregistrer le bien</button>
-                    <p id="form-status" class="status" role="status" aria-live="polite"></p>
                 </section>
             </form>
 
@@ -170,10 +168,10 @@
                     </div>
                     <p id="proprioStatus" class="status" role="status" aria-live="polite">Chargement des propriétaires…</p>
 
-                    <button type="submit" disabled>Enregistrer l’assurance</button>
-                    <p id="assuranceFormStatus" class="status" role="status" aria-live="polite"></p>
                 </form>
             </section>
+            <button id="enregistrement-global" type="button" disabled>Enregistrer</button>
+            <p id="enregistrementGlobalStatus" class="status" role="status" aria-live="polite"></p>
             <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
         </div>
     </div>

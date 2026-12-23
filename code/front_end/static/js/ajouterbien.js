@@ -6,7 +6,8 @@ const ADRESSES_API_URL = "/api/adresses";
 const PROPRIOS_API_URL = "/api/proprios";
 const ASSURANCES_API_URL = "/api/assurances";
 const propertyForm = document.querySelector("#property-form");
-const formStatus = document.querySelector("#form-status");
+const boutonEnregistrementGlobal = document.querySelector("#enregistrement-global");
+const enregistrementGlobalStatus = document.querySelector("#enregistrementGlobalStatus");
 const adresseBienSelect = document.querySelector("#adresseBienId");
 const adresseBienStatus = document.querySelector("#adresseBienStatus");
 const hasGarage = document.querySelector("#hasGarage");
@@ -26,7 +27,6 @@ const ouvrirAdresseModalButton = document.querySelector("#ouvrir-adresse-modal")
 const boutonFermeture = document.querySelector("#fermer-adresse-modal");
 const boutonsFermeture = document.querySelectorAll(".js-fermer-modale");
 const assuranceForm = document.querySelector("#assurance-form");
-const assuranceFormStatus = document.querySelector("#assuranceFormStatus");
 const proprioSelect = document.querySelector("#personneId");
 const proprioStatus = document.querySelector("#proprioStatus");
 const adresseSubmitButton = adresseForm.querySelector("button[type='submit']");
@@ -198,8 +198,6 @@ async function chargerVilles() {
 }
 
 async function chargerProprios() {
-    const submitButton = assuranceForm.querySelector("button[type='submit']");
-    submitButton.disabled = true;
     proprioSelect.disabled = true;
     proprioStatus.textContent = "Chargement des propriétaires…";
 
@@ -225,7 +223,6 @@ async function chargerProprios() {
             : "Impossible de charger les propriétaires.";
     } finally {
         proprioSelect.disabled = false;
-        submitButton.disabled = false;
     }
 }
 
@@ -270,48 +267,7 @@ async function enregistrerAdresse(event) {
     }
 }
 
-async function enregistrerAssurance(event) {
-    event.preventDefault();
-    const submitButton = assuranceForm.querySelector("button[type='submit']");
-    if (submitButton.disabled) {
-        return;
-    }
-
-    const formData = new FormData(assuranceForm);
-    const payload = {
-        numeroAssure: formData.get("numeroAssure"),
-        numeroContrat: formData.get("numeroContrat"),
-        nomAgence: formData.get("nomAgence"),
-        adresseAgence: formData.get("adresseAgence"),
-        personneId: Number(formData.get("personneId"))
-    };
-
-    submitButton.disabled = true;
-    assuranceFormStatus.textContent = "Enregistrement…";
-
-    try {
-        const reponse = await fetch(ASSURANCES_API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
-        });
-        await readResponse(reponse);
-        assuranceForm.reset();
-        assuranceFormStatus.textContent = "L’assurance a été enregistrée.";
-    } catch (error) {
-        assuranceFormStatus.textContent = error instanceof Error
-            ? error.message
-            : "Impossible d’enregistrer l’assurance.";
-    } finally {
-        submitButton.disabled = false;
-    }
-}
-
-async function handleFormSubmit(event) {
-    event.preventDefault();
-    const submitButton = propertyForm.querySelector("button[type='submit']");
+async function envoyerBien() {
     const formData = new FormData(propertyForm);
     const adresseSelectionnee = adresseBienSelect.selectedOptions[0];
     const payload = {
@@ -323,32 +279,94 @@ async function handleFormSubmit(event) {
         surfaceM2: Number(formData.get("surfaceM2")),
         description: formData.get("description")
     };
+    const reponse = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+    return readResponse(reponse);
+}
 
-    submitButton.disabled = true;
-    formStatus.textContent = "Enregistrement…";
+async function envoyerAssurance() {
+    const formData = new FormData(assuranceForm);
+    const payload = {
+        numeroAssure: formData.get("numeroAssure"),
+        numeroContrat: formData.get("numeroContrat"),
+        nomAgence: formData.get("nomAgence"),
+        adresseAgence: formData.get("adresseAgence"),
+        personneId: Number(formData.get("personneId"))
+    };
+    const reponse = await fetch(ASSURANCES_API_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+    return readResponse(reponse);
+}
 
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
-        });
-        await readResponse(response);
-        propertyForm.reset();
-        mettreAJourGarageFerme();
-        formStatus.textContent = "Le bien a été enregistré.";
-    } catch (error) {
-        formStatus.textContent = error instanceof Error ? error.message : "Impossible d’enregistrer le bien.";
-    } finally {
-        submitButton.disabled = false;
+async function supprimerBien(bienId) {
+    const reponse = await fetch(`${API_URL}/${bienId}`, {
+        method: "DELETE"
+    });
+    if (!reponse.ok) {
+        throw new Error("Impossible d’annuler le bien créé.");
     }
 }
 
-propertyForm.addEventListener("submit", handleFormSubmit);
+async function enregistrerGlobal(event) {
+    event.preventDefault();
+    if (boutonEnregistrementGlobal.disabled) {
+        return;
+    }
+
+    const estBienValide = propertyForm.reportValidity() && adresseBienSelect.value !== "";
+    const estAssuranceValide = assuranceForm.reportValidity() && proprioSelect.value !== "";
+    if (!estBienValide || !estAssuranceValide) {
+        enregistrementGlobalStatus.textContent = "Veuillez remplir tous les champs obligatoires.";
+        return;
+    }
+
+    boutonEnregistrementGlobal.disabled = true;
+    enregistrementGlobalStatus.textContent = "Enregistrement…";
+    let bienCree = null;
+
+    try {
+        bienCree = await envoyerBien();
+        await envoyerAssurance();
+    } catch (error) {
+        const messageErreur = error instanceof Error
+            ? error.message
+            : "L’enregistrement a échoué.";
+        if (bienCree === null) {
+            enregistrementGlobalStatus.textContent = messageErreur;
+            return;
+        }
+
+        try {
+            await supprimerBien(bienCree.id);
+            enregistrementGlobalStatus.textContent = `${messageErreur} Le bien n’a pas été enregistré.`;
+        } catch {
+            enregistrementGlobalStatus.textContent = `${messageErreur} Le bien ${bienCree.id} a été enregistré et n’a pas pu être annulé.`;
+        }
+        return;
+    } finally {
+        boutonEnregistrementGlobal.disabled = false;
+    }
+
+    propertyForm.reset();
+    assuranceForm.reset();
+    mettreAJourGarageFerme();
+    enregistrementGlobalStatus.textContent = "Le bien et l’assurance ont été enregistrés.";
+}
+
+propertyForm.addEventListener("submit", enregistrerGlobal);
 adresseForm.addEventListener("submit", enregistrerAdresse);
-assuranceForm.addEventListener("submit", enregistrerAssurance);
+assuranceForm.addEventListener("submit", enregistrerGlobal);
+boutonEnregistrementGlobal.addEventListener("click", enregistrerGlobal);
 hasGarage.addEventListener("change", mettreAJourGarageFerme);
 ouvrirAdresseModalButton.addEventListener("click", ouvrirModale);
 villeSelect.addEventListener("change", () => {
@@ -361,8 +379,9 @@ document.addEventListener("keydown", (event) => {
     }
 });
 mettreAJourGarageFerme();
-chargerAdressesBien();
 chargerTypesBien();
 chargerTypesUtilisation();
 chargerVilles();
-chargerProprios();
+Promise.all([chargerAdressesBien(), chargerProprios()]).finally(() => {
+    boutonEnregistrementGlobal.disabled = false;
+});
