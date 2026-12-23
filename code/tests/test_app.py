@@ -1,3 +1,4 @@
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -46,6 +47,39 @@ class AppTest(unittest.TestCase):
         with self.client.get("/static/js/ajout_bien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+
+    def test_proprietaires_page_links_matching_javascript(self):
+        response = self.client.get("/proprietaires.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/proprietaires.js", response.data)
+        self.assertIn(b"id=\"page-status\"", response.data)
+
+        with self.client.get("/static/js/proprietaires.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"pageStatus", scriptResponse.data)
+
+    def test_base_hero_and_tabs(self):
+        expectedActiveTab = {
+            "/": "Accueil",
+            "/ajout_bien.html": "Bien",
+            "/proprietaires.html": "Propriétaire",
+        }
+        for path, activeLabel in expectedActiveTab.items():
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                page = response.get_data(as_text=True)
+                self.assertIn('<section class="hero is-primary">', page)
+                self.assertIn("Paramètres", page)
+                self.assertIn("bulma@1.0.2/css/bulma.min.css", page)
+                self.assertIn("/static/css/base.css", page)
+                for label in ("Accueil", "Bien", "Propriétaire"):
+                    self.assertIn(f">{label}</a></li>", page)
+                self.assertEqual(page.count("is-active"), 1)
+                self.assertIsNotNone(re.search(
+                    rf'<li class="is-active"><a href="[^"]*">{activeLabel}</a></li>',
+                    page,
+                ))
 
     def test_property_crud_api(self):
         emptyResponse = self.client.get("/api/properties")

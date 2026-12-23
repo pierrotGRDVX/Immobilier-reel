@@ -12,3 +12,8 @@ def accueil():
 @pageBlueprint.get("/ajout_bien.html")
 def ajout_bien():
     return render_template("ajout_bien.html")
+
+
+@pageBlueprint.get("/proprietaires.html")
+def proprietaires():
+    return render_template("proprietaires.html")

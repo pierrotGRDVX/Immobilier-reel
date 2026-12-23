@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set activeTab = "proprietaire" %}
+
+{% block title %}Propriétaires | Immobilier-reel{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <header class="page-header">
+        <p class="eyebrow">Gestion immobilière</p>
+        <h1>Propriétaires</h1>
+        <p>Cette page permettra de gérer les propriétaires de la plateforme.</p>
+    </header>
+
+    <section class="bloc" aria-labelledby="proprietaires-title">
+        <h2 id="proprietaires-title">Propriétaires enregistrés</h2>
+        <p id="page-status" class="status" role="status" aria-live="polite"></p>
+        <noscript>JavaScript est nécessaire pour afficher cette page.</noscript>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/proprietaires.js') }}" defer></script>
+{% endblock %}
