@@ -1,0 +1,78 @@
+# Convention des variables
+
+## Objectif et portée
+
+Ce document définit les règles obligatoires de création, de nommage et d’utilisation des variables dans le projet. Il s’applique à chaque ajout, modification ou renommage d’une variable, quel que soit son emplacement dans `code/`.
+
+Le serveur utilise Python avec Flask et l’interface utilise JavaScript. Les exemples conservent une syntaxe proche de JavaScript ; en Python, les noms de variables et d’attributs restent en `camelCase` conformément à cette convention.
+
+## Règles de création
+
+1. **Donner un rôle précis** : une variable doit représenter une seule notion métier ou technique.
+2. **Utiliser un nom explicite** : le nom doit permettre de comprendre la valeur portée sans lire tout le contexte.
+3. **Limiter la portée** : déclarer la variable au plus près de son utilisation et dans le bloc le plus restreint possible.
+4. **Privilégier l’immutabilité** : utiliser une constante lorsque la valeur ne doit pas être réassignée.
+5. **Initialiser explicitement** : ne pas laisser une variable dans un état indéfini lorsque le langage l’autorise.
+6. **Typer ou documenter la valeur** : utiliser le système de types du langage ou une documentation claire lorsque le typage est dynamique.
+7. **Éviter les valeurs magiques** : extraire les valeurs métier ou techniques répétées dans des constantes nommées.
+8. **Ne pas réutiliser une variable pour un autre concept** : créer une nouvelle variable lorsque le sens ou le type change.
+9. **Éviter les variables globales** : passer les dépendances et les valeurs par des paramètres ou des objets explicitement définis.
+10. **Vérifier la convention à chaque revue** : tout ajout ou renommage doit respecter la checklist de ce document.
+
+## Règles de nommage
+
+| Élément | Convention | Exemple |
+| --- | --- | --- |
+| Variable locale ou membre | `camelCase` | `orderTotal` |
+| Constante globale ou valeur de configuration | `UPPER_SNAKE_CASE` | `MAX_RETRY_COUNT` |
+| Classe, type ou interface | `PascalCase` | `RealEstateProperty` |
+| Booléen | Préfixe `is`, `has`, `can` ou `should` | `isPropertyPublished` |
+| Collection | Nom au pluriel | `properties` |
+| Identifiant de collection | Nom explicite suffixé par `Ids` | `propertyIds` |
+| Durée | Unité dans le nom | `timeoutMs` |
+| Montant | Devise dans le nom | `priceEur` |
+
+Les identifiants doivent utiliser l’alphabet latin sans accents, sans espaces et sans caractères spéciaux. L’anglais est la langue de référence pour les noms de variables. Les abréviations sont interdites sauf si elles sont universellement comprises, comme `id` ou `URL`.
+
+Les noms comme `data`, `value`, `temp`, `flag` ou `object` sont interdits lorsqu’ils ne précisent pas la nature de la donnée. Les noms d’une seule lettre sont réservés aux index ou compteurs de boucle à portée très limitée.
+
+## Exemples
+
+| À éviter | À privilégier | Raison |
+| --- | --- | --- |
+| `x` | `propertyCount` | Le rôle de la valeur est explicite. |
+| `data` | `propertyList` | Le nom précise la donnée transportée. |
+| `flag` | `isPropertyPublished` | Le nom décrit l’état représenté. |
+| `user` | `users` | Le pluriel indique une collection. |
+| `timeout` | `timeoutMs` | L’unité lève toute ambiguïté. |
+| `price` | `priceEur` | La devise est explicite. |
+| `strName` | `propertyName` | Le nom décrit le métier plutôt que le type. |
+| `MAX_RETRYCOUNT` | `MAX_RETRY_COUNT` | Les mots de la constante sont séparés. |
+
+```text
+const MAX_RETRY_COUNT = 3
+const TAX_RATE = 0.20
+
+let orderTotal = 0
+const isPropertyPublished = true
+const propertyIds = []
+const timeoutMs = 5000
+const priceEur = 250000
+```
+
+## Checklist systématique
+
+Avant de valider toute création ou modification d’une variable :
+
+- [ ] Son rôle métier ou technique est clairement identifié.
+- [ ] Son nom est explicite et respecte la convention du tableau.
+- [ ] Sa portée est aussi réduite que possible.
+- [ ] Elle est immuable sauf si une réassignation est nécessaire.
+- [ ] Sa valeur initiale est valide et explicite.
+- [ ] Son type est défini ou clairement documenté.
+- [ ] Les unités, devises et formats ambigus sont indiqués dans le nom ou le type.
+- [ ] Elle ne contient pas de valeur magique qui devrait être une constante.
+- [ ] Elle n’est pas réutilisée pour représenter un autre concept.
+- [ ] Les tests et la documentation concernés ont été mis à jour.
+
+Tous les points applicables doivent être validés lors de la revue de code.
