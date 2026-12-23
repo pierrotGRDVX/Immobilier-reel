@@ -75,6 +75,15 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"nombreChambres\"", response.data)
         self.assertIn(b"id=\"nombreSanitaires\"", response.data)
         self.assertIn(b"id=\"nombreSallesDeBain\"", response.data)
+        self.assertIn(b"id=\"etageParticulier\"", response.data)
+        self.assertIn(b"id=\"typeEtage\"", response.data)
+        self.assertIn(b"value=\"plain-pied\"", response.data)
+        self.assertIn(b"value=\"plusieurs-etages\"", response.data)
+        self.assertIn("Plusieurs étages".encode("utf-8"), response.data)
+        self.assertLess(
+            response.data.index(b"id=\"typeEtage\""),
+            response.data.index(b"class=\"check-grid\""),
+        )
         self.assertIn(b"id=\"hasGarage\"", response.data)
         self.assertIn(b"id=\"hasGarageFerme\"", response.data)
         self.assertIn(b"id=\"hasGrenier\"", response.data)
