@@ -13,19 +13,19 @@ def accueil():
     )
 
 
-@pageBlueprint.get("/ajout_bien.html")
-def ajout_bien():
+@pageBlueprint.get("/bien.html")
+def bien():
     return render_template(
-        "ajout_bien.html",
-        pageTitle="Ajout bien",
+        "bien.html",
+        pageTitle="Bien",
         pageSubtitle="Renseignez les informations du bien à ajouter à la plateforme.",
     )
 
 
-@pageBlueprint.get("/proprietaires.html")
-def proprietaires():
+@pageBlueprint.get("/proprio.html")
+def proprio():
     return render_template(
-        "proprietaires.html",
+        "proprio.html",
         pageTitle="Propriétaires",
         pageSubtitle="Cette page permettra de gérer les propriétaires de la plateforme.",
     )

@@ -37,24 +37,24 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
 
-    def test_ajout_bien_page_links_matching_javascript(self):
-        response = self.client.get("/ajout_bien.html")
+    def test_bien_page_links_matching_javascript(self):
+        response = self.client.get("/bien.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/ajout_bien.js", response.data)
-        self.assertIn(b"/static/css/ajout_bien.css", response.data)
+        self.assertIn(b"/static/js/bien.js", response.data)
+        self.assertIn(b"/static/css/bien.css", response.data)
         self.assertIn(b"id=\"property-form\"", response.data)
 
-        with self.client.get("/static/js/ajout_bien.js") as scriptResponse:
+        with self.client.get("/static/js/bien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
 
-    def test_proprietaires_page_links_matching_javascript(self):
-        response = self.client.get("/proprietaires.html")
+    def test_proprio_page_links_matching_javascript(self):
+        response = self.client.get("/proprio.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/proprietaires.js", response.data)
+        self.assertIn(b"/static/js/proprio.js", response.data)
         self.assertIn(b"id=\"page-status\"", response.data)
 
-        with self.client.get("/static/js/proprietaires.js") as scriptResponse:
+        with self.client.get("/static/js/proprio.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
 
@@ -65,12 +65,12 @@ class AppTest(unittest.TestCase):
                 "Consultez les biens enregistrés et ajoutez un nouveau bien à la plateforme.",
                 "Accueil",
             ),
-            "/ajout_bien.html": (
-                "Ajout bien",
+            "/bien.html": (
+                "Bien",
                 "Renseignez les informations du bien à ajouter à la plateforme.",
                 "Bien",
             ),
-            "/proprietaires.html": (
+            "/proprio.html": (
                 "Propriétaires",
                 "Cette page permettra de gérer les propriétaires de la plateforme.",
                 "Propriétaire",

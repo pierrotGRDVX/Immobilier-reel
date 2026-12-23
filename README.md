@@ -5,7 +5,7 @@ Plateforme de gestion de biens immobiliers avec Flask, HTML et JavaScript.
 ## Architecture
 
 - `code/routage/app.py` : serveur Flask, enregistrement des blueprints et gestion des erreurs.
-- `code/routage/page_routes.py` : routes des pages HTML (accueil, ajout bien, propriétaires).
+- `code/routage/page_routes.py` : routes des pages HTML (accueil, bien, proprio).
 - `code/routage/bien_routes.py` : routes de l’API CRUD des biens.
 - `code/routage/proprio_routes.py` : blueprint réservé aux futures routes des propriétaires.
 - `code/base_de_donnees/dto/property_dto.py` : validation et sérialisation des biens.
@@ -15,7 +15,7 @@ Plateforme de gestion de biens immobiliers avec Flask, HTML et JavaScript.
 - `code/front_end/templates/accueil.html` : interface de la page d’accueil.
 - `code/front_end/static/js/accueil.js` : script associé à `accueil.html`.
 - `code/front_end/static/css/accueil.css` : styles de la page d’accueil.
-- `code/front_end/templates/ajout_bien.html` et `proprietaires.html` : autres pages, avec leurs scripts et styles associés.
+- `code/front_end/templates/bien.html` et `proprio.html` : autres pages, avec leurs scripts et styles associés.
 - `code/tests/` : tests du DTO, du DAO et des routes Flask.
 
 L’en-tête commun est un hero [Bulma](https://bulma.io) (chargé via CDN) avec un lien « Paramètres » en haut à droite et les onglets Accueil, Bien et Propriétaire en bas. Le titre (`pageTitle`) et le sous-titre (`pageSubtitle`) du hero sont fournis par chaque route de `page_routes.py` via `render_template`. Chaque page enfant définit `{% set activeTab = "..." %}` pour surligner son onglet actif.

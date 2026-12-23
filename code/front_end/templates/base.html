@@ -27,8 +27,8 @@
                 <div class="container">
                     <ul>
                         <li class="{{ 'is-active' if activeTab | default('') == 'accueil' else '' }}"><a href="{{ url_for('page.accueil') }}">Accueil</a></li>
-                        <li class="{{ 'is-active' if activeTab | default('') == 'bien' else '' }}"><a href="{{ url_for('page.ajout_bien') }}">Bien</a></li>
-                        <li class="{{ 'is-active' if activeTab | default('') == 'proprietaire' else '' }}"><a href="{{ url_for('page.proprietaires') }}">Propriétaire</a></li>
+                        <li class="{{ 'is-active' if activeTab | default('') == 'bien' else '' }}"><a href="{{ url_for('page.bien') }}">Bien</a></li>
+                        <li class="{{ 'is-active' if activeTab | default('') == 'proprietaire' else '' }}"><a href="{{ url_for('page.proprio') }}">Propriétaire</a></li>
                     </ul>
                 </div>
             </nav>

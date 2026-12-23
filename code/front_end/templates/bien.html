@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% set activeTab = "bien" %}
 
-{% block title %}Ajout bien | Immobilier-reel{% endblock %}
+{% block title %}Bien | Immobilier-reel{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/ajout_bien.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bien.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -42,5 +42,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/ajout_bien.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/bien.js') }}" defer></script>
 {% endblock %}
