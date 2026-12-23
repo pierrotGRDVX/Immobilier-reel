@@ -26,6 +26,10 @@ def create_app(storageDir: str | Path | None = None) -> Flask:
     def accueil():
         return render_template("accueil.html")
 
+    @app.get("/ajout_bien.html")
+    def ajout_bien():
+        return render_template("ajout_bien.html")
+
     @app.get("/api/properties")
     def list_properties():
         properties = propertyDAO.get_all()

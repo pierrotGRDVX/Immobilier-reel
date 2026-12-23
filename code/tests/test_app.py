@@ -36,6 +36,17 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
 
+    def test_ajout_bien_page_links_matching_javascript(self):
+        response = self.client.get("/ajout_bien.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/ajout_bien.js", response.data)
+        self.assertIn(b"/static/css/ajout_bien.css", response.data)
+        self.assertIn(b"id=\"property-form\"", response.data)
+
+        with self.client.get("/static/js/ajout_bien.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"handleFormSubmit", scriptResponse.data)
+
     def test_property_crud_api(self):
         emptyResponse = self.client.get("/api/properties")
         self.assertEqual(emptyResponse.status_code, 200)
