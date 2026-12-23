@@ -77,6 +77,13 @@ def list_types_utilisation():
     return jsonify([typeUtilisationDTO.to_dict() for typeUtilisationDTO in typesUtilisation])
 
 
+@bienBlueprint.get("/api/types-intervention")
+def list_types_intervention():
+    typeInterventionDAO = current_app.extensions["type_intervention_dao"]
+    typesIntervention = typeInterventionDAO.getAll()
+    return jsonify([typeInterventionDTO.to_dict() for typeInterventionDTO in typesIntervention])
+
+
 @bienBlueprint.get("/api/etats-bien")
 def list_etats_bien():
     etatBienDAO = current_app.extensions["etat_bien_dao"]

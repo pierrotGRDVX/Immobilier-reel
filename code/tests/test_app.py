@@ -69,6 +69,8 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"page-status\"", response.data)
         self.assertIn(b"Ajouter bien", response.data)
         self.assertIn(b"href=\"/ajouterbien.html\"", response.data)
+        self.assertIn(b"href=\"/nouvelleintervention.html\"", response.data)
+        self.assertIn("Nouvelle intervention".encode("utf-8"), response.data)
         self.assertIn(b"id=\"biens-table\"", response.data)
         self.assertIn(b"id=\"biens-table-body\"", response.data)
         self.assertIn(b"Adresse", response.data)
@@ -217,6 +219,39 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"popupVille", scriptResponse.data)
             self.assertIn(b"showModal", scriptResponse.data)
 
+    def test_nouvelle_intervention_page_links_matching_javascript(self):
+        response = self.client.get("/nouvelleintervention.html")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/nouvelleintervention.js", response.data)
+        self.assertIn(b"/static/css/nouvelleintervention.css", response.data)
+        self.assertEqual(response.data.count(b"<section class=\"bloc\""), 2)
+        self.assertIn(b"id=\"bien-title\"", response.data)
+        self.assertIn(b">Bien</h2>", response.data)
+        self.assertIn(b"id=\"bienId\"", response.data)
+        self.assertIn(b"name=\"bienId\"", response.data)
+        self.assertIn(b"id=\"bien-status\"", response.data)
+        self.assertIn(b"id=\"intervention-title\"", response.data)
+        self.assertIn(b">Intervention</h2>", response.data)
+        self.assertIn(b"id=\"typeIntervention\"", response.data)
+        self.assertIn(b"name=\"typeIntervention\"", response.data)
+        self.assertIn(b"id=\"intervention-status\"", response.data)
+        self.assertIn(b"href=\"/gestionbien.html\"", response.data)
+
+        with self.client.get("/static/js/nouvelleintervention.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"chargerBiens", scriptResponse.data)
+            self.assertIn(b"chargerTypesIntervention", scriptResponse.data)
+            self.assertIn(b"/api/properties", scriptResponse.data)
+            self.assertIn(b"/api/types-intervention", scriptResponse.data)
+            self.assertIn(b"property.name", scriptResponse.data)
+            self.assertIn(b"property.address", scriptResponse.data)
+            self.assertIn(b"typeIntervention.nom", scriptResponse.data)
+
+        with self.client.get("/static/css/nouvelleintervention.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
+            self.assertIn(b".intervention-form", styleResponse.data)
+
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")
         self.assertEqual(response.status_code, 200)
@@ -242,6 +277,11 @@ class AppTest(unittest.TestCase):
             "/ajouterbien.html": (
                 "Ajouter bien",
                 "Renseignez les informations du bien à ajouter à la plateforme.",
+                "Bien",
+            ),
+            "/nouvelleintervention.html": (
+                "Nouvelle Intervention",
+                "Sélectionnez le bien concerné et le type d’intervention effectuée.",
                 "Bien",
             ),
             "/proprio.html": (
@@ -696,6 +736,25 @@ class AppTest(unittest.TestCase):
             ["Appartement", "Local commercial", "Maison", "Terrain"],
         )
         self.assertTrue(all(typeBien["id"] > 0 for typeBien in typesBien))
+
+    def test_intervention_type_list_api(self):
+        response = self.client.get("/api/types-intervention")
+
+        self.assertEqual(response.status_code, 200)
+        typesIntervention = response.get_json()
+        self.assertEqual(
+            [typeIntervention["nom"] for typeIntervention in typesIntervention],
+            [
+                "Autres",
+                "Chauffage",
+                "Nettoyage",
+                "Peinture",
+                "Plomberie",
+                "Serrurerie",
+                "Électricité",
+            ],
+        )
+        self.assertTrue(all(typeIntervention["id"] > 0 for typeIntervention in typesIntervention))
 
     def test_utilisation_type_list_api(self):
         response = self.client.get("/api/types-utilisation")

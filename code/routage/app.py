@@ -13,6 +13,7 @@ from base_de_donnees.dao.locataire_dao import LocataireDAO
 from base_de_donnees.dao.property_dao import PropertyDAO
 from base_de_donnees.dao.proprio_dao import ProprioDAO
 from base_de_donnees.dao.type_bien_dao import TypeBienDAO
+from base_de_donnees.dao.type_intervention_dao import TypeInterventionDAO
 from base_de_donnees.dao.type_utilisation_dao import TypeUtilisationDAO
 from base_de_donnees.dao.ville_dao import VilleDAO
 from routage.adresse_routes import adresseBlueprint
@@ -49,6 +50,7 @@ def create_app(
     villeDAO = VilleDAO(cheminBaseEffectif)
     adresseDAO = AdresseDAO(cheminBaseEffectif)
     typeBienDAO = TypeBienDAO(cheminBaseEffectif)
+    typeInterventionDAO = TypeInterventionDAO(cheminBaseEffectif)
     typeUtilisationDAO = TypeUtilisationDAO(cheminBaseEffectif)
     etatBienDAO = EtatBienDAO(cheminBaseEffectif)
     proprioDAO = ProprioDAO(cheminBaseEffectif)
@@ -62,6 +64,7 @@ def create_app(
     app.extensions["ville_dao"] = villeDAO
     app.extensions["adresse_dao"] = adresseDAO
     app.extensions["type_bien_dao"] = typeBienDAO
+    app.extensions["type_intervention_dao"] = typeInterventionDAO
     app.extensions["type_utilisation_dao"] = typeUtilisationDAO
     app.extensions["etat_bien_dao"] = etatBienDAO
     app.extensions["proprio_dao"] = proprioDAO
