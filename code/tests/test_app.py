@@ -297,6 +297,41 @@ class AppTest(unittest.TestCase):
         self.assertEqual(self.client.get(f"/api/properties/{propertyId}").status_code, 404)
         self.assertEqual(self.client.get("/api/properties").get_json(), [])
 
+    def test_property_locataire_assignment_api(self):
+        createResponse = self.client.post("/api/properties", json=self.propertyData)
+        propertyId = createResponse.get_json()["id"]
+        locataireId = self.create_locataire()
+
+        updateResponse = self.client.put(
+            f"/api/properties/{propertyId}",
+            json={**self.propertyData, "locataireId": locataireId},
+        )
+
+        self.assertEqual(updateResponse.status_code, 200)
+        self.assertEqual(updateResponse.get_json()["locataireId"], locataireId)
+        getResponse = self.client.get(f"/api/properties/{propertyId}")
+        self.assertEqual(getResponse.get_json()["locataireId"], locataireId)
+
+        invalidResponse = self.client.put(
+            f"/api/properties/{propertyId}",
+            json={**self.propertyData, "locataireId": 999},
+        )
+        self.assertEqual(invalidResponse.status_code, 400)
+        self.assertIn("locataire", invalidResponse.get_json()["error"])
+        self.assertEqual(
+            self.client.get(f"/api/properties/{propertyId}").get_json()["locataireId"],
+            locataireId,
+        )
+
+    def test_property_creation_rejects_unknown_locataire(self):
+        response = self.client.post(
+            "/api/properties",
+            json={**self.propertyData, "locataireId": 999},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("locataire", response.get_json()["error"])
+
     def test_proprio_list_api(self):
         emptyResponse = self.client.get("/api/proprios")
         self.assertEqual(emptyResponse.status_code, 200)
@@ -382,13 +417,36 @@ class AppTest(unittest.TestCase):
         self.assertIn('<h1 class="title">5 place du Marché, 33000 Bordeaux</h1>', page)
         self.assertIn('<p class="subtitle">5 place du Marché</p>', page)
         self.assertIn("/static/js/infobien.js", page)
+        self.assertIn("/static/css/infobien.css", page)
         self.assertIn('id="page-status"', page)
         self.assertIn('id="infos-bien"', page)
+        self.assertEqual(page.count('<section class="bloc info-box"'), 5)
+        for title in (
+            "État du bien",
+            "Propriétaire",
+            "Locataire",
+            "Gestionnaire de biens",
+            "Caractéristiques techniques",
+        ):
+            self.assertIn(f">{title}</h2>", page)
         self.assertIn('id="info-nom"', page)
         self.assertIn('id="info-prix"', page)
         self.assertIn('id="info-surface"', page)
         self.assertIn('id="info-description"', page)
         self.assertIn('id="info-etat"', page)
+        self.assertIn('id="info-proprietaire"', page)
+        self.assertIn('id="info-locataire-nom"', page)
+        self.assertIn('id="info-locataire-sexe"', page)
+        self.assertIn('id="info-locataire-telephone"', page)
+        self.assertIn('id="info-locataire-email"', page)
+        self.assertIn('id="info-gestionnaire"', page)
+        self.assertIn('id="info-numero-contrat"', page)
+        self.assertIn('id="ouvrir-locataire-modal"', page)
+        self.assertIn("Ajouter locataire", page)
+        self.assertIn('id="locataire-modal"', page)
+        self.assertIn("Ajouter un locataire", page)
+        self.assertIn('id="locataire-select"', page)
+        self.assertIn('id="enregistrer-locataire"', page)
         self.assertIn("Retour à la gestion des biens", page)
         self.assertEqual(page.count("is-active"), 1)
 
@@ -396,6 +454,11 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
             self.assertIn(b"/api/etats-bien", scriptResponse.data)
+            self.assertIn(b"/api/locataires", scriptResponse.data)
+            self.assertIn(b"afficherRelations", scriptResponse.data)
+            self.assertIn(b"enregistrerLocataire", scriptResponse.data)
+            self.assertIn(b"locataireId", scriptResponse.data)
+            self.assertIn(b"PUT", scriptResponse.data)
 
     def test_infobien_with_unknown_property_returns_404(self):
         response = self.client.get(f"/infobien.html?id={'0' * 32}")

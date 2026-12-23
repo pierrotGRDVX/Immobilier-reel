@@ -5,6 +5,16 @@ from base_de_donnees.dto.property_dto import PropertyDTO
 bienBlueprint = Blueprint("bien", __name__)
 
 
+def _validerLocataire(propertyDTO: PropertyDTO) -> None:
+    if propertyDTO.locataireId is None:
+        return
+    locataireDAO = current_app.extensions["locataire_dao"]
+    try:
+        locataireDAO.get_by_id(propertyDTO.locataireId)
+    except KeyError as error:
+        raise ValueError("Le locataire sélectionné est introuvable.") from error
+
+
 @bienBlueprint.get("/api/types-bien")
 def list_types_bien():
     typeBienDAO = current_app.extensions["type_bien_dao"]
@@ -37,6 +47,7 @@ def list_properties():
 def create_property():
     propertyDAO = current_app.extensions["property_dao"]
     propertyDTO = PropertyDTO.from_dict(request.get_json(silent=True))
+    _validerLocataire(propertyDTO)
     createdProperty = propertyDAO.create(propertyDTO)
     return jsonify(createdProperty.to_dict()), 201
 
@@ -52,6 +63,7 @@ def get_property(propertyId: str):
 def update_property(propertyId: str):
     propertyDAO = current_app.extensions["property_dao"]
     propertyDTO = PropertyDTO.from_dict(request.get_json(silent=True))
+    _validerLocataire(propertyDTO)
     updatedProperty = propertyDAO.update(propertyId, propertyDTO)
     return jsonify(updatedProperty.to_dict())
 

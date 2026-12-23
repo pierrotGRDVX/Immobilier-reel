@@ -27,6 +27,7 @@ class LocataireDAOTest(unittest.TestCase):
         locataireCree = self.locataireDAO.create(locataireDTO)
 
         self.assertIsNotNone(locataireCree.id)
+        self.assertEqual(self.locataireDAO.get_by_id(locataireCree.id), locataireCree)
         with self.locataireDAO.connect() as connection:
             ligne = connection.execute(
                 "SELECT nom, prenom, sexe, telephone, email FROM locataire"
@@ -35,6 +36,10 @@ class LocataireDAOTest(unittest.TestCase):
             tuple(ligne),
             ("Dupont", "Jean", "M", "0612345678", "jean.dupont@example.com"),
         )
+
+    def test_get_by_id_rejects_unknown_locataire(self):
+        with self.assertRaises(KeyError):
+            self.locataireDAO.get_by_id(999)
 
     def test_get_all_returns_locataires_sorted_by_name(self):
         with self.locataireDAO.connect() as connection:
