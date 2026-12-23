@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set activeTab = "gestionbien" %}
+
+{% block title %}{{ pageTitle }} | Immobilier-reel{% endblock %}
+
+{% block content %}
+<div class="page-content">
+    <section class="bloc" aria-labelledby="infos-title">
+        <h2 id="infos-title">Informations du bien</h2>
+        <p id="page-status" class="status" role="status" aria-live="polite">Chargement des informations…</p>
+        <dl id="infos-bien" hidden>
+            <dt>Nom</dt>
+            <dd id="info-nom"></dd>
+            <dt>Prix (€)</dt>
+            <dd id="info-prix"></dd>
+            <dt>Superficie (m²)</dt>
+            <dd id="info-surface"></dd>
+            <dt>Description</dt>
+            <dd id="info-description"></dd>
+            <dt>État</dt>
+            <dd id="info-etat"></dd>
+        </dl>
+        <p class="back-link"><a href="{{ url_for('page.gestionbien') }}">Retour à la gestion des biens</a></p>
+        <noscript>JavaScript est nécessaire pour afficher les informations du bien.</noscript>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/infobien.js') }}" defer></script>
+{% endblock %}

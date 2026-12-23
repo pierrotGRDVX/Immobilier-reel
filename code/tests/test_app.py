@@ -40,6 +40,14 @@ class AppTest(unittest.TestCase):
             )
         return curseur.lastrowid
 
+    def create_locataire(self, nom="Dupont", prenom="Jean", sexe="M", telephone="0612345678", email="jean.dupont@example.com"):
+        with self.app.extensions["locataire_dao"].connect() as connection:
+            curseur = connection.execute(
+                "INSERT INTO locataire (nom, prenom, sexe, telephone, email) VALUES (?, ?, ?, ?, ?)",
+                (nom, prenom, sexe, telephone, email),
+            )
+        return curseur.lastrowid
+
     def test_accueil_links_matching_javascript(self):
         for path in ("/", "/accueil.html"):
             with self.subTest(path=path):
@@ -53,18 +61,46 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
 
-    def test_bien_page_links_matching_javascript(self):
-        response = self.client.get("/bien.html")
+    def test_gestionbien_page_links_matching_javascript(self):
+        response = self.client.get("/gestionbien.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/bien.js", response.data)
-        self.assertIn(b"/static/css/bien.css", response.data)
+        self.assertIn(b"/static/js/gestionbien.js", response.data)
+        self.assertIn(b"/static/css/gestionbien.css", response.data)
         self.assertIn(b"id=\"page-status\"", response.data)
         self.assertIn(b"Ajouter bien", response.data)
         self.assertIn(b"href=\"/ajouterbien.html\"", response.data)
+        self.assertIn(b"id=\"biens-table\"", response.data)
+        self.assertIn(b"id=\"biens-table-body\"", response.data)
+        self.assertIn(b"Adresse", response.data)
+        self.assertIn(b"Occup\xc3\xa9", response.data)
+        self.assertIn("État".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"ouvrir-gestionnaire-modal\"", response.data)
+        self.assertIn("Ajouter gestionnaire de biens".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"ouvrir-locataire-modal\"", response.data)
+        self.assertIn("Ajouter locataire".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"gestionnaire-modal\"", response.data)
+        self.assertIn("Gestionnaire de biens".encode("utf-8"), response.data)
+        self.assertIn(b"id=\"gestionnaire-form\"", response.data)
+        self.assertIn(b"id=\"gestionnaire-nom\"", response.data)
+        self.assertIn(b"id=\"gestionnaire-adresse\"", response.data)
+        self.assertIn(b"id=\"locataire-modal\"", response.data)
+        self.assertIn(b"id=\"locataire-form\"", response.data)
+        self.assertIn(b"id=\"locataire-nom\"", response.data)
+        self.assertIn(b"id=\"locataire-prenom\"", response.data)
+        self.assertIn(b"id=\"locataire-sexe\"", response.data)
+        self.assertIn(b"id=\"locataire-telephone\"", response.data)
+        self.assertIn(b"id=\"locataire-email\"", response.data)
 
-        with self.client.get("/static/js/bien.js") as scriptResponse:
+        with self.client.get("/static/js/gestionbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
+            self.assertIn(b"/api/properties", scriptResponse.data)
+            self.assertIn(b"/api/etats-bien", scriptResponse.data)
+            self.assertIn(b"/api/gestionnaires-bien", scriptResponse.data)
+            self.assertIn(b"/api/locataires", scriptResponse.data)
+            self.assertIn(b"/infobien.html?id=", scriptResponse.data)
+            self.assertIn(b"enregistrerGestionnaire", scriptResponse.data)
+            self.assertIn(b"enregistrerLocataire", scriptResponse.data)
 
     def test_ajouterbien_page_links_matching_javascript(self):
         response = self.client.get("/ajouterbien.html")
@@ -190,9 +226,9 @@ class AppTest(unittest.TestCase):
                 "Consultez les biens enregistrés et ajoutez un nouveau bien à la plateforme.",
                 "Accueil",
             ),
-            "/bien.html": (
-                "Bien",
-                "Gérez les biens de la plateforme.",
+            "/gestionbien.html": (
+                "Gestion des biens",
+                "Consultez et gérez les biens de la plateforme.",
                 "Bien",
             ),
             "/ajouterbien.html": (
@@ -272,6 +308,156 @@ class AppTest(unittest.TestCase):
             ],
         )
 
+    def test_locataire_creation_api(self):
+        locataireData = {
+            "nom": "Dupont",
+            "prenom": "Jean",
+            "sexe": "M",
+            "telephone": "0612345678",
+            "email": "jean.dupont@example.com",
+        }
+
+        response = self.client.post("/api/locataires", json=locataireData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "nom": "Dupont",
+                "prenom": "Jean",
+                "sexe": "M",
+                "telephone": "0612345678",
+                "email": "jean.dupont@example.com",
+            },
+        )
+        with self.app.extensions["locataire_dao"].connect() as connection:
+            nombreLocataires = connection.execute(
+                "SELECT COUNT(*) FROM locataire"
+            ).fetchone()[0]
+        self.assertEqual(nombreLocataires, 1)
+
+    def test_locataire_list_api(self):
+        emptyResponse = self.client.get("/api/locataires")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        martinId = self.create_locataire("Martin", "Bob", "M", "0611111111", "bob.martin@example.com")
+        durandId = self.create_locataire("Durand", "Alice", "F", "0622222222", "alice.durand@example.com")
+
+        response = self.client.get("/api/locataires")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            [
+                {"id": durandId, "nom": "Durand", "prenom": "Alice", "sexe": "F", "telephone": "0622222222", "email": "alice.durand@example.com"},
+                {"id": martinId, "nom": "Martin", "prenom": "Bob", "sexe": "M", "telephone": "0611111111", "email": "bob.martin@example.com"},
+            ],
+        )
+
+    def test_missing_locataire_payload_returns_400(self):
+        response = self.client.post("/api/locataires", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("nom", response.get_json()["error"])
+
+    def test_infobien_page_shows_address_and_street(self):
+        createResponse = self.client.post("/api/properties", json=self.propertyData)
+        self.assertEqual(createResponse.status_code, 201)
+        propertyId = createResponse.get_json()["id"]
+
+        response = self.client.get(f"/infobien.html?id={propertyId}")
+
+        self.assertEqual(response.status_code, 200)
+        page = response.get_data(as_text=True)
+        self.assertIn('<h1 class="title">5 place du Marché, 33000 Bordeaux</h1>', page)
+        self.assertIn('<p class="subtitle">5 place du Marché</p>', page)
+        self.assertIn("/static/js/infobien.js", page)
+        self.assertIn('id="page-status"', page)
+        self.assertIn('id="infos-bien"', page)
+        self.assertIn('id="info-nom"', page)
+        self.assertIn('id="info-prix"', page)
+        self.assertIn('id="info-surface"', page)
+        self.assertIn('id="info-description"', page)
+        self.assertIn('id="info-etat"', page)
+        self.assertIn("Retour à la gestion des biens", page)
+        self.assertEqual(page.count("is-active"), 1)
+
+        with self.client.get("/static/js/infobien.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"pageStatus", scriptResponse.data)
+            self.assertIn(b"/api/etats-bien", scriptResponse.data)
+
+    def test_infobien_with_unknown_property_returns_404(self):
+        response = self.client.get(f"/infobien.html?id={'0' * 32}")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.get_json(), {"error": "Bien introuvable."})
+
+    def test_infobien_with_invalid_identifier_returns_400(self):
+        response = self.client.get("/infobien.html?id=invalid-id")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Identifiant", response.get_json()["error"])
+
+    def test_infobien_without_identifier_returns_400(self):
+        response = self.client.get("/infobien.html")
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Identifiant", response.get_json()["error"])
+
+    def test_gestionnaire_bien_creation_api(self):
+        gestionnaireData = {
+            "nom": "Dupont",
+            "adresse": "12 rue des Agences, 75001 Paris",
+        }
+
+        response = self.client.post("/api/gestionnaires-bien", json=gestionnaireData)
+
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": 1,
+                "nom": "Dupont",
+                "adresse": "12 rue des Agences, 75001 Paris",
+            },
+        )
+        with self.app.extensions["gestionnaire_bien_dao"].connect() as connection:
+            nombreGestionnaires = connection.execute(
+                "SELECT COUNT(*) FROM gestionnaireBien"
+            ).fetchone()[0]
+        self.assertEqual(nombreGestionnaires, 1)
+
+    def test_gestionnaire_bien_list_api(self):
+        emptyResponse = self.client.get("/api/gestionnaires-bien")
+        self.assertEqual(emptyResponse.status_code, 200)
+        self.assertEqual(emptyResponse.get_json(), [])
+
+        self.client.post(
+            "/api/gestionnaires-bien",
+            json={"nom": "Martin", "adresse": "5 rue de Paris, 75001 Paris"},
+        )
+        self.client.post(
+            "/api/gestionnaires-bien",
+            json={"nom": "Durand", "adresse": "12 rue des Agences, 75001 Paris"},
+        )
+
+        response = self.client.get("/api/gestionnaires-bien")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            [gestionnaire["nom"] for gestionnaire in response.get_json()],
+            ["Durand", "Martin"],
+        )
+
+    def test_missing_gestionnaire_payload_returns_400(self):
+        response = self.client.post("/api/gestionnaires-bien", json={})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("nom", response.get_json()["error"])
+
     def test_assurance_creation_api(self):
         personneId = self.create_proprio()
         assuranceData = {
@@ -349,6 +535,17 @@ class AppTest(unittest.TestCase):
             ],
         )
         self.assertTrue(all(typeUtilisation["id"] > 0 for typeUtilisation in typesUtilisation))
+
+    def test_etat_bien_list_api(self):
+        response = self.client.get("/api/etats-bien")
+
+        self.assertEqual(response.status_code, 200)
+        etatsBien = response.get_json()
+        self.assertEqual(
+            [etatBien["nom"] for etatBien in etatsBien],
+            ["Occupée", "Non occupée", "En travaux", "En rénovation"],
+        )
+        self.assertTrue(all(etatBien["id"] > 0 for etatBien in etatsBien))
 
     def test_city_list_api(self):
         emptyResponse = self.client.get("/api/villes")

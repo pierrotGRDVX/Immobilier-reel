@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set activeTab = "bien" %}
+{% set activeTab = "gestionbien" %}
 
 {% block title %}Ajouter bien | Immobilier-reel{% endblock %}
 
@@ -172,7 +172,7 @@
             </section>
             <button id="enregistrement-global" type="button" disabled>Enregistrer</button>
             <p id="enregistrementGlobalStatus" class="status" role="status" aria-live="polite"></p>
-            <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
+            <p class="back-link"><a href="{{ url_for('page.gestionbien') }}">Retour à la gestion des biens</a></p>
         </div>
     </div>
 </div>

@@ -11,11 +11,18 @@ class PropertyDTO:
     priceEur: float
     surfaceM2: float
     description: str = ""
+    etatBienId: int | None = None
     id: str | None = None
 
     def __post_init__(self) -> None:
         if self.id is not None:
             object.__setattr__(self, "id", self._required_string(self.id, "id"))
+        if self.etatBienId is not None and (
+            isinstance(self.etatBienId, bool)
+            or not isinstance(self.etatBienId, int)
+            or self.etatBienId <= 0
+        ):
+            raise ValueError("etatBienId doit être un entier strictement positif.")
         object.__setattr__(self, "name", self._required_string(self.name, "name"))
         object.__setattr__(self, "address", self._required_string(self.address, "address"))
         object.__setattr__(self, "description", self._optional_string(self.description, "description"))
@@ -43,6 +50,7 @@ class PropertyDTO:
                 priceEur=data["priceEur"],
                 surfaceM2=data["surfaceM2"],
                 description=data.get("description", ""),
+                etatBienId=data.get("etatBienId"),
             )
         except KeyError as error:
             raise ValueError(f"Champ obligatoire manquant : {error.args[0]}.") from error

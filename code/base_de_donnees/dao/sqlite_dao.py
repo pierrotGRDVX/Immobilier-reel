@@ -15,6 +15,9 @@ class SqliteDAO:
             tableTypesUtilisationExistante = connection.execute(
                 "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'typesUtilisation'"
             ).fetchone()
+            tableEtatsBienExistante = connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'etatsBien'"
+            ).fetchone()
             connection.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS villes (
@@ -34,10 +37,30 @@ class SqliteDAO:
                     nom TEXT NOT NULL UNIQUE
                 );
 
+                CREATE TABLE IF NOT EXISTS etatsBien (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL UNIQUE
+                );
+
                 CREATE TABLE IF NOT EXISTS proprio (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nom TEXT NOT NULL,
                     prenom TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS locataire (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    prenom TEXT NOT NULL,
+                    sexe TEXT NOT NULL,
+                    telephone TEXT NOT NULL,
+                    email TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS gestionnaireBien (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    adresse TEXT NOT NULL
                 );
 
                 CREATE TABLE IF NOT EXISTS assurancesProprietaireNonOccupant (
@@ -78,6 +101,16 @@ class SqliteDAO:
                         ("Location meublée",),
                         ("Logement principal",),
                         ("Maison secondaire",),
+                    ],
+                )
+            if tableEtatsBienExistante is None:
+                connection.executemany(
+                    "INSERT INTO etatsBien (nom) VALUES (?)",
+                    [
+                        ("Occupée",),
+                        ("Non occupée",),
+                        ("En travaux",),
+                        ("En rénovation",),
                     ],
                 )
 
