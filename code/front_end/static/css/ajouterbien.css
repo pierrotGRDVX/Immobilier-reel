@@ -75,6 +75,33 @@ button:disabled {
     text-decoration: underline;
 }
 
+dialog {
+    width: min(480px, calc(100% - 2rem));
+    padding: 1.5rem;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #dfe5ef;
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px rgb(23 32 51 / 20%);
+}
+
+dialog::backdrop {
+    background: rgb(23 32 51 / 55%);
+}
+
+dialog h2 {
+    margin-top: 0;
+}
+
+dialog button[value="annuler"] {
+    color: #172033;
+    background: #e2e8f0;
+}
+
+dialog button[value="annuler"]:hover {
+    background: #cbd5e1;
+}
+
 @media (max-width: 760px) {
     .field-row {
         grid-template-columns: 1fr;

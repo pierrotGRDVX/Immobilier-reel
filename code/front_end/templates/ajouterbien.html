@@ -11,6 +11,7 @@
 <div class="page-content">
     <section class="bloc" aria-labelledby="form-title">
         <h2 id="form-title">Ajouter un bien</h2>
+        <button type="button" onclick="document.getElementById('popupVille').showModal()">Ajouter une ville</button>
         <form id="property-form">
             <label for="name">Nom du bien</label>
             <input id="name" name="name" type="text" maxlength="120" required>
@@ -38,6 +39,22 @@
         <p class="back-link"><a href="{{ url_for('page.bien') }}">Retour à la page Bien</a></p>
     </section>
 </div>
+<dialog id="popupVille" aria-label="Ajouter ville">
+    <form id="formulaireVille" method="dialog">
+        <h2>Ajouter ville</h2>
+
+        <label for="ville">Nom de la ville</label>
+        <input id="ville" name="ville" type="text" maxlength="120" autocomplete="address-level2" required>
+
+        <label for="codePostal">Code postal</label>
+        <input id="codePostal" name="codePostal" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required>
+
+        <div class="field-row">
+            <button type="submit" value="annuler" formnovalidate>Annuler</button>
+            <button type="submit" value="ajouter">Ajouter</button>
+        </div>
+    </form>
+</dialog>
 <noscript>JavaScript est nécessaire pour ajouter un bien.</noscript>
 {% endblock %}
 

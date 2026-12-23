@@ -56,10 +56,16 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"/static/js/ajouterbien.js", response.data)
         self.assertIn(b"/static/css/ajouterbien.css", response.data)
         self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b"id=\"popupVille\"", response.data)
+        self.assertIn(b"id=\"formulaireVille\"", response.data)
+        self.assertIn(b"Ajouter ville", response.data)
+        self.assertIn(b"name=\"ville\"", response.data)
+        self.assertIn(b"name=\"codePostal\"", response.data)
 
         with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"popupVille", scriptResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")

@@ -1,6 +1,7 @@
 const API_URL = "/api/properties";
 const propertyForm = document.querySelector("#property-form");
 const formStatus = document.querySelector("#form-status");
+const popupVille = document.querySelector("#popupVille");
 
 async function readResponse(response) {
     const result = await response.json();
@@ -44,3 +45,4 @@ async function handleFormSubmit(event) {
 }
 
 propertyForm.addEventListener("submit", handleFormSubmit);
+popupVille.showModal();
