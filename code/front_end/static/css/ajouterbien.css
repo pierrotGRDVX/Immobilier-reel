@@ -1,4 +1,106 @@
-form {
+.page-content {
+    width: min(1120px, calc(100% - 2rem));
+}
+
+.columns {
+    align-items: flex-start;
+}
+
+.menu .button {
+    white-space: normal;
+}
+
+#adresse-status {
+    margin: 1rem 0.75rem;
+}
+
+.assurance-bloc {
+    margin-top: 1rem;
+}
+
+.radio-group-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.radio-group-fieldset:disabled {
+    opacity: 0.65;
+}
+
+.radio-group-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.radio-group-title {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1.1rem;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.radio-option input[type="radio"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #315efb;
+}
+
+.radio-option input[type="radio"]:focus-visible {
+    outline: 3px solid rgb(49 94 251 / 25%);
+    outline-offset: 2px;
+}
+
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 1rem;
+    margin-top: 0.45rem;
+}
+
+.check-option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.check-option input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #315efb;
+}
+
+.check-option input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgb(49 94 251 / 25%);
+    outline-offset: 2px;
+}
+
+.check-option input[type="checkbox"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+#property-form {
+    display: grid;
+    gap: 1rem;
+}
+
+#property-form .property-fields,
+#assurance-form,
+#adresse-form .modal-card-body {
     display: grid;
     gap: 0.65rem;
 }
@@ -8,8 +110,10 @@ label {
     font-weight: 650;
 }
 
-input,
-textarea {
+#property-form input:not([type="radio"]):not([type="checkbox"]),
+#property-form textarea,
+#assurance-form input,
+#adresse-form input {
     width: 100%;
     padding: 0.75rem;
     color: inherit;
@@ -18,16 +122,25 @@ textarea {
     border-radius: 0.5rem;
 }
 
-input:focus,
-textarea:focus,
+#property-form input:not([type="radio"]):not([type="checkbox"]):focus,
+#property-form textarea:focus,
+#assurance-form input:focus,
+#adresse-form input:focus,
+#villeId:focus,
+#personneId:focus,
 button:focus-visible {
     outline: 3px solid rgb(49 94 251 / 25%);
     outline-offset: 2px;
     border-color: #315efb;
 }
 
-textarea {
+#property-form textarea {
     resize: vertical;
+}
+
+.select,
+.select select {
+    width: 100%;
 }
 
 .field-row {
@@ -41,7 +154,8 @@ textarea {
     gap: 0.65rem;
 }
 
-button {
+#enregistrement-global,
+#adresse-form button[type="submit"] {
     margin-top: 0.75rem;
     padding: 0.8rem 1rem;
     color: #ffffff;
@@ -52,13 +166,31 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+#adresse-form button[type="submit"] {
+    margin-top: 0;
+}
+
+#enregistrement-global:hover,
+#adresse-form button[type="submit"]:hover {
     background: #2449d8;
 }
 
-button:disabled {
+#enregistrement-global:disabled,
+#adresse-form button[type="submit"]:disabled {
     cursor: wait;
     opacity: 0.65;
+}
+
+#enregistrement-global {
+    margin: 1rem 0 0.75rem;
+}
+
+.modal-card {
+    width: min(560px, calc(100% - 2rem));
+}
+
+.modal-card-foot {
+    gap: 0.75rem;
 }
 
 .back-link {
@@ -103,7 +235,8 @@ dialog button[value="annuler"]:hover {
 }
 
 @media (max-width: 760px) {
-    .field-row {
+    .field-row,
+    .check-grid {
         grid-template-columns: 1fr;
     }
 }

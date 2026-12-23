@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, current_app, render_template, request
 
 pageBlueprint = Blueprint("page", __name__)
 
@@ -13,12 +13,24 @@ def accueil():
     )
 
 
-@pageBlueprint.get("/bien.html")
-def bien():
+@pageBlueprint.get("/gestionbien.html")
+def gestionbien():
     return render_template(
-        "bien.html",
-        pageTitle="Bien",
-        pageSubtitle="Gérez les biens de la plateforme.",
+        "gestionbien.html",
+        pageTitle="Gestion des biens",
+        pageSubtitle="Consultez et gérez les biens de la plateforme.",
+    )
+
+
+@pageBlueprint.get("/infobien.html")
+def infobien():
+    propertyId = request.args.get("id")
+    propertyDAO = current_app.extensions["property_dao"]
+    propertyDTO = propertyDAO.get_by_id(propertyId)
+    return render_template(
+        "infobien.html",
+        pageTitle=propertyDTO.address,
+        pageSubtitle=_extraireRue(propertyDTO.address),
     )
 
 
@@ -38,3 +50,7 @@ def proprio():
         pageTitle="Propriétaires",
         pageSubtitle="Cette page permettra de gérer les propriétaires de la plateforme.",
     )
+
+
+def _extraireRue(adresse: str) -> str:
+    return adresse.split(",")[0].strip()

@@ -5,6 +5,27 @@ from base_de_donnees.dto.property_dto import PropertyDTO
 bienBlueprint = Blueprint("bien", __name__)
 
 
+@bienBlueprint.get("/api/types-bien")
+def list_types_bien():
+    typeBienDAO = current_app.extensions["type_bien_dao"]
+    typesBien = typeBienDAO.getAll()
+    return jsonify([typeBienDTO.to_dict() for typeBienDTO in typesBien])
+
+
+@bienBlueprint.get("/api/types-utilisation")
+def list_types_utilisation():
+    typeUtilisationDAO = current_app.extensions["type_utilisation_dao"]
+    typesUtilisation = typeUtilisationDAO.getAll()
+    return jsonify([typeUtilisationDTO.to_dict() for typeUtilisationDTO in typesUtilisation])
+
+
+@bienBlueprint.get("/api/etats-bien")
+def list_etats_bien():
+    etatBienDAO = current_app.extensions["etat_bien_dao"]
+    etatsBien = etatBienDAO.getAll()
+    return jsonify([etatBienDTO.to_dict() for etatBienDTO in etatsBien])
+
+
 @bienBlueprint.get("/api/properties")
 def list_properties():
     propertyDAO = current_app.extensions["property_dao"]
