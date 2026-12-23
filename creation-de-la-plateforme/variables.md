@@ -4,7 +4,7 @@
 
 Ce document définit les règles obligatoires de création, de nommage et d’utilisation des variables dans le projet. Il s’applique à chaque ajout, modification ou renommage d’une variable, quel que soit son emplacement dans `code/`.
 
-Tant qu’un langage n’a pas été choisi, les exemples utilisent un pseudo-code proche de JavaScript. La convention devra être transcrite dans la configuration du linter du langage retenu.
+Le serveur utilise Python avec Flask et l’interface utilise JavaScript. Les exemples conservent une syntaxe proche de JavaScript ; en Python, les noms de variables et d’attributs restent en `camelCase` conformément à cette convention.
 
 ## Règles de création
 
