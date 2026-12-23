@@ -1,0 +1,46 @@
+from base_de_donnees.dao.sqlite_dao import SqliteDAO
+from base_de_donnees.dto.locataire_dto import LocataireDTO
+
+
+class LocataireDAO(SqliteDAO):
+    def create(self, locataireDTO: LocataireDTO) -> LocataireDTO:
+        with self.connect() as connection:
+            curseur = connection.execute(
+                """
+                INSERT INTO locataire (nom, prenom, sexe, telephone, email)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    locataireDTO.nom,
+                    locataireDTO.prenom,
+                    locataireDTO.sexe,
+                    locataireDTO.telephone,
+                    locataireDTO.email,
+                ),
+            )
+
+        return LocataireDTO(
+            id=curseur.lastrowid,
+            nom=locataireDTO.nom,
+            prenom=locataireDTO.prenom,
+            sexe=locataireDTO.sexe,
+            telephone=locataireDTO.telephone,
+            email=locataireDTO.email,
+        )
+
+    def getAll(self) -> list[LocataireDTO]:
+        with self.connect() as connection:
+            lignes = connection.execute(
+                "SELECT id, nom, prenom, sexe, telephone, email FROM locataire ORDER BY nom, prenom, id"
+            ).fetchall()
+        return [
+            LocataireDTO(
+                id=ligne["id"],
+                nom=ligne["nom"],
+                prenom=ligne["prenom"],
+                sexe=ligne["sexe"],
+                telephone=ligne["telephone"],
+                email=ligne["email"],
+            )
+            for ligne in lignes
+        ]

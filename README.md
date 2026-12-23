@@ -10,10 +10,11 @@ Plateforme de gestion de biens immobiliers avec Flask, HTML et JavaScript.
 - `code/routage/adresse_routes.py` : routes de liste des villes et des adresses, et de création des adresses.
 - `code/routage/assurance_routes.py` : route de création des assurances.
 - `code/routage/proprio_routes.py` : route de liste des propriétaires.
+- `code/routage/locataire_routes.py` : routes de création et de liste des locataires.
 - `code/base_de_donnees/dto/property_dto.py` : validation et sérialisation des biens.
-- `code/base_de_donnees/dto/ville_dto.py`, `adresse_dto.py`, `adresse_formatee_dto.py`, `type_bien_dto.py`, `type_utilisation_dto.py`, `proprio_dto.py` et `assurance_dto.py` : validation et sérialisation des données métier.
+- `code/base_de_donnees/dto/ville_dto.py`, `adresse_dto.py`, `adresse_formatee_dto.py`, `type_bien_dto.py`, `type_utilisation_dto.py`, `proprio_dto.py`, `assurance_dto.py` et `locataire_dto.py` : validation et sérialisation des données métier.
 - `code/base_de_donnees/dao/property_dao.py` : persistance JSON et accès aux données.
-- `code/base_de_donnees/dao/sqlite_dao.py`, `ville_dao.py`, `adresse_dao.py`, `type_bien_dao.py`, `type_utilisation_dao.py`, `proprio_dao.py` et `assurance_dao.py` : schéma SQLite et persistance des données métier.
+- `code/base_de_donnees/dao/sqlite_dao.py`, `ville_dao.py`, `adresse_dao.py`, `type_bien_dao.py`, `type_utilisation_dao.py`, `proprio_dao.py`, `assurance_dao.py` et `locataire_dao.py` : schéma SQLite et persistance des données métier.
 - `code/front_end/templates/base.html` : structure commune des pages (hero Bulma, onglets, pied de page).
 - `code/front_end/static/css/base.css` : styles partagés par toutes les pages.
 - `code/front_end/templates/accueil.html` : interface de la page d’accueil.
@@ -58,6 +59,8 @@ Le serveur écoute uniquement sur `127.0.0.1:5000`. Ouvrir [la page d’accueil]
 | `POST` | `/api/adresses` | Créer une adresse |
 | `GET` | `/api/proprios` | Lister les propriétaires |
 | `POST` | `/api/assurances` | Créer une assurance liée à un propriétaire |
+| `GET` | `/api/locataires` | Lister les locataires |
+| `POST` | `/api/locataires` | Créer un locataire |
 
 Exemple de corps JSON pour `POST /api/adresses` :
 
@@ -67,6 +70,18 @@ Exemple de corps JSON pour `POST /api/adresses` :
   "nomRue": "rue de Paris",
   "numeroRue": "10",
   "complement": "Appartement 4B"
+}
+```
+
+Exemple de corps JSON pour `POST /api/locataires` :
+
+```json
+{
+  "nom": "Dupont",
+  "prenom": "Jean",
+  "sexe": "M",
+  "telephone": "0612345678",
+  "email": "jean.dupont@example.com"
 }
 ```
 

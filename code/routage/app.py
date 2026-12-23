@@ -4,6 +4,7 @@ from flask import Flask, jsonify
 
 from base_de_donnees.dao.adresse_dao import AdresseDAO
 from base_de_donnees.dao.assurance_dao import AssuranceDAO
+from base_de_donnees.dao.locataire_dao import LocataireDAO
 from base_de_donnees.dao.property_dao import PropertyDAO
 from base_de_donnees.dao.proprio_dao import ProprioDAO
 from base_de_donnees.dao.type_bien_dao import TypeBienDAO
@@ -12,6 +13,7 @@ from base_de_donnees.dao.ville_dao import VilleDAO
 from routage.adresse_routes import adresseBlueprint
 from routage.assurance_routes import assuranceBlueprint
 from routage.bien_routes import bienBlueprint
+from routage.locataire_routes import locataireBlueprint
 from routage.page_routes import pageBlueprint
 from routage.proprio_routes import proprioBlueprint
 
@@ -40,6 +42,7 @@ def create_app(
     typeUtilisationDAO = TypeUtilisationDAO(cheminBaseEffectif)
     proprioDAO = ProprioDAO(cheminBaseEffectif)
     assuranceDAO = AssuranceDAO(cheminBaseEffectif)
+    locataireDAO = LocataireDAO(cheminBaseEffectif)
     app.extensions["property_dao"] = propertyDAO
     app.extensions["ville_dao"] = villeDAO
     app.extensions["adresse_dao"] = adresseDAO
@@ -47,12 +50,14 @@ def create_app(
     app.extensions["type_utilisation_dao"] = typeUtilisationDAO
     app.extensions["proprio_dao"] = proprioDAO
     app.extensions["assurance_dao"] = assuranceDAO
+    app.extensions["locataire_dao"] = locataireDAO
 
     app.register_blueprint(pageBlueprint)
     app.register_blueprint(proprioBlueprint)
     app.register_blueprint(bienBlueprint)
     app.register_blueprint(adresseBlueprint)
     app.register_blueprint(assuranceBlueprint)
+    app.register_blueprint(locataireBlueprint)
 
     @app.errorhandler(ValueError)
     def handle_value_error(error: ValueError):

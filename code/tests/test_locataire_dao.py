@@ -1,0 +1,59 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from base_de_donnees.dao.locataire_dao import LocataireDAO
+from base_de_donnees.dto.locataire_dto import LocataireDTO
+
+
+class LocataireDAOTest(unittest.TestCase):
+    def setUp(self):
+        self.tempDir = tempfile.TemporaryDirectory()
+        self.cheminBase = Path(self.tempDir.name) / "bdd_test.db"
+        self.locataireDAO = LocataireDAO(self.cheminBase)
+
+    def tearDown(self):
+        self.tempDir.cleanup()
+
+    def test_create_locataire_persists_all_fields(self):
+        locataireDTO = LocataireDTO(
+            nom="Dupont",
+            prenom="Jean",
+            sexe="M",
+            telephone="0612345678",
+            email="jean.dupont@example.com",
+        )
+
+        locataireCree = self.locataireDAO.create(locataireDTO)
+
+        self.assertIsNotNone(locataireCree.id)
+        with self.locataireDAO.connect() as connection:
+            ligne = connection.execute(
+                "SELECT nom, prenom, sexe, telephone, email FROM locataire"
+            ).fetchone()
+        self.assertEqual(
+            tuple(ligne),
+            ("Dupont", "Jean", "M", "0612345678", "jean.dupont@example.com"),
+        )
+
+    def test_get_all_returns_locataires_sorted_by_name(self):
+        with self.locataireDAO.connect() as connection:
+            connection.execute(
+                "INSERT INTO locataire (nom, prenom, sexe, telephone, email) VALUES (?, ?, ?, ?, ?)",
+                ("Martin", "Bob", "M", "0611111111", "bob.martin@example.com"),
+            )
+            connection.execute(
+                "INSERT INTO locataire (nom, prenom, sexe, telephone, email) VALUES (?, ?, ?, ?, ?)",
+                ("Durand", "Alice", "F", "0622222222", "alice.durand@example.com"),
+            )
+
+        locataires = self.locataireDAO.getAll()
+
+        self.assertEqual(
+            [(locataire.nom, locataire.prenom) for locataire in locataires],
+            [("Durand", "Alice"), ("Martin", "Bob")],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
