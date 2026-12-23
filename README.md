@@ -18,7 +18,7 @@ Plateforme de gestion de biens immobiliers avec Flask, HTML et JavaScript.
 - `code/front_end/templates/ajout_bien.html` et `proprietaires.html` : autres pages, avec leurs scripts et styles associés.
 - `code/tests/` : tests du DTO, du DAO et des routes Flask.
 
-L’en-tête commun est un hero [Bulma](https://bulma.io) (chargé via CDN) avec un lien « Paramètres » en haut à droite et les onglets Accueil, Bien et Propriétaire en bas. Chaque page enfant définit `{% set activeTab = "..." %}` pour surligner son onglet actif.
+L’en-tête commun est un hero [Bulma](https://bulma.io) (chargé via CDN) avec un lien « Paramètres » en haut à droite et les onglets Accueil, Bien et Propriétaire en bas. Le titre (`pageTitle`) et le sous-titre (`pageSubtitle`) du hero sont fournis par chaque route de `page_routes.py` via `render_template`. Chaque page enfant définit `{% set activeTab = "..." %}` pour surligner son onglet actif.
 
 Chaque bien est enregistré dans `biens/<identifiant>/property.json`.
 

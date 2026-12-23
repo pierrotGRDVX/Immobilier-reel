@@ -59,12 +59,24 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"pageStatus", scriptResponse.data)
 
     def test_base_hero_and_tabs(self):
-        expectedActiveTab = {
-            "/": "Accueil",
-            "/ajout_bien.html": "Bien",
-            "/proprietaires.html": "Propriétaire",
+        expectedPages = {
+            "/": (
+                "Accueil",
+                "Consultez les biens enregistrés et ajoutez un nouveau bien à la plateforme.",
+                "Accueil",
+            ),
+            "/ajout_bien.html": (
+                "Ajout bien",
+                "Renseignez les informations du bien à ajouter à la plateforme.",
+                "Bien",
+            ),
+            "/proprietaires.html": (
+                "Propriétaires",
+                "Cette page permettra de gérer les propriétaires de la plateforme.",
+                "Propriétaire",
+            ),
         }
-        for path, activeLabel in expectedActiveTab.items():
+        for path, (pageTitle, pageSubtitle, activeLabel) in expectedPages.items():
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
@@ -73,6 +85,8 @@ class AppTest(unittest.TestCase):
                 self.assertIn("Paramètres", page)
                 self.assertIn("bulma@1.0.2/css/bulma.min.css", page)
                 self.assertIn("/static/css/base.css", page)
+                self.assertIn(f'<h1 class="title">{pageTitle}</h1>', page)
+                self.assertIn(f'<p class="subtitle">{pageSubtitle}</p>', page)
                 for label in ("Accueil", "Bien", "Propriétaire"):
                     self.assertIn(f">{label}</a></li>", page)
                 self.assertEqual(page.count("is-active"), 1)
