@@ -42,6 +42,22 @@ class SqliteDAO:
                     nom TEXT NOT NULL UNIQUE
                 );
 
+                CREATE TABLE IF NOT EXISTS biens (
+                    id TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    address TEXT NOT NULL,
+                    priceEur REAL NOT NULL CHECK (priceEur >= 0),
+                    surfaceM2 REAL NOT NULL CHECK (surfaceM2 > 0),
+                    description TEXT NOT NULL DEFAULT '',
+                    etatBienId INTEGER,
+                    FOREIGN KEY (etatBienId) REFERENCES etatsBien (id)
+                );
+
+                CREATE TABLE IF NOT EXISTS appMigrations (
+                    nom TEXT PRIMARY KEY,
+                    appliqueeLe TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                );
+
                 CREATE TABLE IF NOT EXISTS proprio (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nom TEXT NOT NULL,
@@ -62,6 +78,56 @@ class SqliteDAO:
                     nom TEXT NOT NULL,
                     adresse TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS interventions (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    bienId TEXT NOT NULL,
+                    typeIntervention TEXT NOT NULL,
+                    description TEXT NOT NULL DEFAULT '',
+                    dateIntervention TEXT NOT NULL,
+                    cout REAL CHECK (cout IS NULL OR cout >= 0),
+                    statut TEXT NOT NULL,
+                    prestataire TEXT NOT NULL DEFAULT '',
+                    FOREIGN KEY (bienId) REFERENCES biens (id) ON DELETE CASCADE
+                );
+
+                CREATE INDEX IF NOT EXISTS idxInterventionsBienDate
+                    ON interventions (bienId, dateIntervention DESC);
+
+                CREATE TABLE IF NOT EXISTS affectationsLocataires (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    bienId TEXT NOT NULL,
+                    locataireId INTEGER NOT NULL,
+                    dateDebut TEXT NOT NULL,
+                    dateFin TEXT,
+                    FOREIGN KEY (bienId) REFERENCES biens (id) ON DELETE CASCADE,
+                    FOREIGN KEY (locataireId) REFERENCES locataire (id),
+                    CHECK (dateFin IS NULL OR dateFin > dateDebut)
+                );
+
+                CREATE UNIQUE INDEX IF NOT EXISTS idxAffectationLocataireActive
+                    ON affectationsLocataires (bienId) WHERE dateFin IS NULL;
+
+                CREATE INDEX IF NOT EXISTS idxAffectationsLocatairesBienDates
+                    ON affectationsLocataires (bienId, dateDebut, dateFin);
+
+                CREATE TABLE IF NOT EXISTS affectationsGestionnaires (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    bienId TEXT NOT NULL,
+                    gestionnaireId INTEGER NOT NULL,
+                    dateDebut TEXT NOT NULL,
+                    dateFin TEXT,
+                    numeroContrat TEXT NOT NULL DEFAULT '',
+                    FOREIGN KEY (bienId) REFERENCES biens (id) ON DELETE CASCADE,
+                    FOREIGN KEY (gestionnaireId) REFERENCES gestionnaireBien (id),
+                    CHECK (dateFin IS NULL OR dateFin > dateDebut)
+                );
+
+                CREATE UNIQUE INDEX IF NOT EXISTS idxAffectationGestionnaireActive
+                    ON affectationsGestionnaires (bienId) WHERE dateFin IS NULL;
+
+                CREATE INDEX IF NOT EXISTS idxAffectationsGestionnairesBienDates
+                    ON affectationsGestionnaires (bienId, dateDebut, dateFin);
 
                 CREATE TABLE IF NOT EXISTS assurancesProprietaireNonOccupant (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,

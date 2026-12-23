@@ -171,14 +171,21 @@ async function enregistrerLocataire(event) {
     locataireFormStatus.textContent = "Enregistrement…";
 
     try {
-        const response = await fetch(`${PROPERTY_API_URL}/${encodeURIComponent(propertyId)}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ ...propertyCourante, locataireId })
-        });
-        propertyCourante = await readResponse(response);
+        const response = await fetch(
+            `${PROPERTY_API_URL}/${encodeURIComponent(propertyId)}/affectations-locataires`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    locataireId,
+                    dateDebut: new Date().toISOString().slice(0, 10)
+                })
+            }
+        );
+        const affectation = await readResponse(response);
+        propertyCourante = { ...propertyCourante, locataireId: affectation.locataireId };
         afficherRelations(propertyCourante, locatairesCourants);
         locataireForm.reset();
         fermerModale();

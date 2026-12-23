@@ -300,37 +300,142 @@ class AppTest(unittest.TestCase):
     def test_property_locataire_assignment_api(self):
         createResponse = self.client.post("/api/properties", json=self.propertyData)
         propertyId = createResponse.get_json()["id"]
-        locataireId = self.create_locataire()
-
-        updateResponse = self.client.put(
-            f"/api/properties/{propertyId}",
-            json={**self.propertyData, "locataireId": locataireId},
+        firstLocataireId = self.create_locataire()
+        secondLocataireId = self.create_locataire(
+            nom="Martin",
+            prenom="Bob",
+            email="bob.martin@example.com",
         )
+        endpoint = f"/api/properties/{propertyId}/affectations-locataires"
 
-        self.assertEqual(updateResponse.status_code, 200)
-        self.assertEqual(updateResponse.get_json()["locataireId"], locataireId)
+        firstResponse = self.client.post(
+            endpoint,
+            json={"locataireId": firstLocataireId, "dateDebut": "2026-01-01"},
+        )
+        self.assertEqual(firstResponse.status_code, 201)
+        self.assertEqual(firstResponse.get_json()["locataireId"], firstLocataireId)
+        self.assertIsNone(firstResponse.get_json()["dateFin"])
+
+        secondResponse = self.client.post(
+            endpoint,
+            json={"locataireId": secondLocataireId, "dateDebut": "2026-02-01"},
+        )
+        self.assertEqual(secondResponse.status_code, 201)
+
         getResponse = self.client.get(f"/api/properties/{propertyId}")
-        self.assertEqual(getResponse.get_json()["locataireId"], locataireId)
+        self.assertEqual(getResponse.get_json()["locataireId"], secondLocataireId)
+        historyResponse = self.client.get(endpoint)
+        history = historyResponse.get_json()
+        self.assertEqual(len(history), 2)
+        self.assertEqual(history[0]["locataireId"], secondLocataireId)
+        self.assertIsNone(history[0]["dateFin"])
+        self.assertEqual(history[1]["locataireId"], firstLocataireId)
+        self.assertEqual(history[1]["dateFin"], "2026-02-01")
 
-        invalidResponse = self.client.put(
-            f"/api/properties/{propertyId}",
-            json={**self.propertyData, "locataireId": 999},
-        )
-        self.assertEqual(invalidResponse.status_code, 400)
-        self.assertIn("locataire", invalidResponse.get_json()["error"])
-        self.assertEqual(
-            self.client.get(f"/api/properties/{propertyId}").get_json()["locataireId"],
-            locataireId,
-        )
+    def test_property_assignment_rejects_unknown_locataire(self):
+        createResponse = self.client.post("/api/properties", json=self.propertyData)
+        propertyId = createResponse.get_json()["id"]
 
-    def test_property_creation_rejects_unknown_locataire(self):
         response = self.client.post(
-            "/api/properties",
-            json={**self.propertyData, "locataireId": 999},
+            f"/api/properties/{propertyId}/affectations-locataires",
+            json={"locataireId": 999, "dateDebut": "2026-01-01"},
         )
 
         self.assertEqual(response.status_code, 400)
         self.assertIn("locataire", response.get_json()["error"])
+        self.assertIsNone(
+            self.client.get(f"/api/properties/{propertyId}").get_json()["locataireId"]
+        )
+
+    def test_property_update_rejects_legacy_locataire_assignment(self):
+        createResponse = self.client.post("/api/properties", json=self.propertyData)
+        propertyId = createResponse.get_json()["id"]
+
+        response = self.client.put(
+            f"/api/properties/{propertyId}",
+            json={**self.propertyData, "locataireId": 1},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("affectations-locataires", response.get_json()["error"])
+
+    def test_property_gestionnaire_assignment_api(self):
+        createResponse = self.client.post("/api/properties", json=self.propertyData)
+        propertyId = createResponse.get_json()["id"]
+        firstGestionnaire = self.client.post(
+            "/api/gestionnaires-bien",
+            json={"nom": "Agence Centre", "adresse": "1 rue du Centre"},
+        ).get_json()
+        secondGestionnaire = self.client.post(
+            "/api/gestionnaires-bien",
+            json={"nom": "Agence Nord", "adresse": "2 rue du Nord"},
+        ).get_json()
+        endpoint = f"/api/properties/{propertyId}/affectations-gestionnaires"
+
+        firstResponse = self.client.post(
+            endpoint,
+            json={
+                "gestionnaireId": firstGestionnaire["id"],
+                "dateDebut": "2026-01-01",
+                "numeroContrat": "CT-001",
+            },
+        )
+        self.assertEqual(firstResponse.status_code, 201)
+        secondResponse = self.client.post(
+            endpoint,
+            json={
+                "gestionnaireId": secondGestionnaire["id"],
+                "dateDebut": "2026-02-01",
+                "numeroContrat": "CT-002",
+            },
+        )
+        self.assertEqual(secondResponse.status_code, 201)
+
+        propertyResponse = self.client.get(f"/api/properties/{propertyId}")
+        self.assertEqual(
+            propertyResponse.get_json()["gestionnaireBienId"],
+            secondGestionnaire["id"],
+        )
+        history = self.client.get(endpoint).get_json()
+        self.assertEqual(len(history), 2)
+        self.assertEqual(history[0]["numeroContrat"], "CT-002")
+        self.assertIsNone(history[0]["dateFin"])
+        self.assertEqual(history[1]["dateFin"], "2026-02-01")
+
+    def test_property_interventions_api(self):
+        createResponse = self.client.post("/api/properties", json=self.propertyData)
+        propertyId = createResponse.get_json()["id"]
+        endpoint = f"/api/properties/{propertyId}/interventions"
+
+        self.assertEqual(self.client.get(endpoint).get_json(), [])
+        invalidResponse = self.client.post(
+            endpoint,
+            json={"typeIntervention": "Plomberie", "dateIntervention": "01/01/2026"},
+        )
+        self.assertEqual(invalidResponse.status_code, 400)
+
+        createInterventionResponse = self.client.post(
+            endpoint,
+            json={
+                "typeIntervention": "Plomberie",
+                "description": "Remplacement du robinet",
+                "dateIntervention": "2026-01-15",
+                "cout": 120.5,
+                "statut": "terminée",
+                "prestataire": "Martin Plomberie",
+            },
+        )
+        self.assertEqual(createInterventionResponse.status_code, 201)
+        createdIntervention = createInterventionResponse.get_json()
+        self.assertEqual(createdIntervention["bienId"], propertyId)
+        self.assertEqual(createdIntervention["cout"], 120.5)
+        self.assertEqual(self.client.get(endpoint).get_json(), [createdIntervention])
+
+    def test_property_history_with_unknown_property_returns_404(self):
+        response = self.client.get(f"/api/properties/{'0' * 32}/interventions")
+
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.get_json(), {"error": "Bien introuvable."})
 
     def test_proprio_list_api(self):
         emptyResponse = self.client.get("/api/proprios")
@@ -458,7 +563,8 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"afficherRelations", scriptResponse.data)
             self.assertIn(b"enregistrerLocataire", scriptResponse.data)
             self.assertIn(b"locataireId", scriptResponse.data)
-            self.assertIn(b"PUT", scriptResponse.data)
+            self.assertIn(b"affectations-locataires", scriptResponse.data)
+            self.assertIn(b"POST", scriptResponse.data)
 
     def test_infobien_with_unknown_property_returns_404(self):
         response = self.client.get(f"/infobien.html?id={'0' * 32}")
