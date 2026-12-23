@@ -18,6 +18,15 @@ def bien():
     return render_template(
         "bien.html",
         pageTitle="Bien",
+        pageSubtitle="Gérez les biens de la plateforme.",
+    )
+
+
+@pageBlueprint.get("/ajouterbien.html")
+def ajouterbien():
+    return render_template(
+        "ajouterbien.html",
+        pageTitle="Ajouter bien",
         pageSubtitle="Renseignez les informations du bien à ajouter à la plateforme.",
     )
 

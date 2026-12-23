@@ -42,9 +42,22 @@ class AppTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"/static/js/bien.js", response.data)
         self.assertIn(b"/static/css/bien.css", response.data)
-        self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b"id=\"page-status\"", response.data)
+        self.assertIn(b"Ajouter bien", response.data)
+        self.assertIn(b"href=\"/ajouterbien.html\"", response.data)
 
         with self.client.get("/static/js/bien.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"pageStatus", scriptResponse.data)
+
+    def test_ajouterbien_page_links_matching_javascript(self):
+        response = self.client.get("/ajouterbien.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"/static/js/ajouterbien.js", response.data)
+        self.assertIn(b"/static/css/ajouterbien.css", response.data)
+        self.assertIn(b"id=\"property-form\"", response.data)
+
+        with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
 
@@ -67,6 +80,11 @@ class AppTest(unittest.TestCase):
             ),
             "/bien.html": (
                 "Bien",
+                "Gérez les biens de la plateforme.",
+                "Bien",
+            ),
+            "/ajouterbien.html": (
+                "Ajouter bien",
                 "Renseignez les informations du bien à ajouter à la plateforme.",
                 "Bien",
             ),
