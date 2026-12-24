@@ -18,3 +18,13 @@ def list_locataires():
     locataireDAO = current_app.extensions["locataire_dao"]
     locataires = locataireDAO.getAll()
     return jsonify([locataireDTO.to_dict() for locataireDTO in locataires])
+
+
+@locataireBlueprint.get("/api/locataires/<int:locataireId>")
+def get_locataire(locataireId):
+    locataireDAO = current_app.extensions["locataire_dao"]
+    try:
+        locataireDTO = locataireDAO.get_by_id(locataireId)
+    except KeyError:
+        return jsonify({"error": "Locataire introuvable."}), 404
+    return jsonify(locataireDTO.to_dict())

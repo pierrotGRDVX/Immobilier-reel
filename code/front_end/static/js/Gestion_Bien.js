@@ -171,6 +171,7 @@ async function enregistrerLocataire(event) {
     const payload = {
         nom: formData.get("nom"),
         prenom: formData.get("prenom"),
+        dateNaissance: formData.get("dateNaissance") || null,
         sexe: formData.get("sexe"),
         telephone: formData.get("telephone"),
         email: formData.get("email")

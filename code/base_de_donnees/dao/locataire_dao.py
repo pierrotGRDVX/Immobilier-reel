@@ -7,12 +7,14 @@ class LocataireDAO(SqliteDAO):
         with self.connect() as connection:
             curseur = connection.execute(
                 """
-                INSERT INTO locataire (nom, prenom, sexe, telephone, email)
-                VALUES (?, ?, ?, ?, ?)
+                INSERT INTO locataire (
+                    nom, prenom, dateNaissance, sexe, telephone, email
+                ) VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (
                     locataireDTO.nom,
                     locataireDTO.prenom,
+                    locataireDTO.dateNaissance,
                     locataireDTO.sexe,
                     locataireDTO.telephone,
                     locataireDTO.email,
@@ -23,6 +25,7 @@ class LocataireDAO(SqliteDAO):
             id=curseur.lastrowid,
             nom=locataireDTO.nom,
             prenom=locataireDTO.prenom,
+            dateNaissance=locataireDTO.dateNaissance,
             sexe=locataireDTO.sexe,
             telephone=locataireDTO.telephone,
             email=locataireDTO.email,
@@ -31,7 +34,10 @@ class LocataireDAO(SqliteDAO):
     def get_by_id(self, locataireId: int) -> LocataireDTO:
         with self.connect() as connection:
             ligne = connection.execute(
-                "SELECT id, nom, prenom, sexe, telephone, email FROM locataire WHERE id = ?",
+                """
+                SELECT id, nom, prenom, dateNaissance, sexe, telephone, email
+                FROM locataire WHERE id = ?
+                """,
                 (locataireId,),
             ).fetchone()
         if ligne is None:
@@ -40,6 +46,7 @@ class LocataireDAO(SqliteDAO):
             id=ligne["id"],
             nom=ligne["nom"],
             prenom=ligne["prenom"],
+            dateNaissance=ligne["dateNaissance"],
             sexe=ligne["sexe"],
             telephone=ligne["telephone"],
             email=ligne["email"],
@@ -48,13 +55,17 @@ class LocataireDAO(SqliteDAO):
     def getAll(self) -> list[LocataireDTO]:
         with self.connect() as connection:
             lignes = connection.execute(
-                "SELECT id, nom, prenom, sexe, telephone, email FROM locataire ORDER BY nom, prenom, id"
+                """
+                SELECT id, nom, prenom, dateNaissance, sexe, telephone, email
+                FROM locataire ORDER BY nom, prenom, id
+                """
             ).fetchall()
         return [
             LocataireDTO(
                 id=ligne["id"],
                 nom=ligne["nom"],
                 prenom=ligne["prenom"],
+                dateNaissance=ligne["dateNaissance"],
                 sexe=ligne["sexe"],
                 telephone=ligne["telephone"],
                 email=ligne["email"],

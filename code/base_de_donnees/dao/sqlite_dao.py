@@ -76,6 +76,7 @@ class SqliteDAO:
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nom TEXT NOT NULL,
                     prenom TEXT NOT NULL,
+                    dateNaissance TEXT,
                     sexe TEXT NOT NULL,
                     telephone TEXT NOT NULL,
                     email TEXT NOT NULL
@@ -157,6 +158,15 @@ class SqliteDAO:
                 );
                 """
             )
+            colonnesLocataire = connection.execute(
+                "PRAGMA table_info(locataire)"
+            ).fetchall()
+            if not any(
+                ligne["name"] == "dateNaissance" for ligne in colonnesLocataire
+            ):
+                connection.execute(
+                    "ALTER TABLE locataire ADD COLUMN dateNaissance TEXT"
+                )
             if tableTypesBienExistante is None:
                 connection.executemany(
                     "INSERT INTO typesBien (nom) VALUES (?)",

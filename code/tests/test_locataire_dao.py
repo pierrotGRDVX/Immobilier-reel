@@ -1,3 +1,4 @@
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +20,7 @@ class LocataireDAOTest(unittest.TestCase):
         locataireDTO = LocataireDTO(
             nom="Dupont",
             prenom="Jean",
+            dateNaissance="2000-01-31",
             sexe="M",
             telephone="0612345678",
             email="jean.dupont@example.com",
@@ -30,11 +32,14 @@ class LocataireDAOTest(unittest.TestCase):
         self.assertEqual(self.locataireDAO.get_by_id(locataireCree.id), locataireCree)
         with self.locataireDAO.connect() as connection:
             ligne = connection.execute(
-                "SELECT nom, prenom, sexe, telephone, email FROM locataire"
+                """
+                SELECT nom, prenom, dateNaissance, sexe, telephone, email
+                FROM locataire
+                """
             ).fetchone()
         self.assertEqual(
             tuple(ligne),
-            ("Dupont", "Jean", "M", "0612345678", "jean.dupont@example.com"),
+            ("Dupont", "Jean", "2000-01-31", "M", "0612345678", "jean.dupont@example.com"),
         )
 
     def test_get_by_id_rejects_unknown_locataire(self):
@@ -58,6 +63,43 @@ class LocataireDAOTest(unittest.TestCase):
             [(locataire.nom, locataire.prenom) for locataire in locataires],
             [("Durand", "Alice"), ("Martin", "Bob")],
         )
+
+    def test_migration_adds_date_naissance(self):
+        self.cheminBase.unlink()
+        connection = sqlite3.connect(self.cheminBase)
+        with connection:
+            connection.execute(
+                """
+                CREATE TABLE locataire (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom TEXT NOT NULL,
+                    prenom TEXT NOT NULL,
+                    sexe TEXT NOT NULL,
+                    telephone TEXT NOT NULL,
+                    email TEXT NOT NULL
+                )
+                """
+            )
+            connection.execute(
+                "INSERT INTO locataire (nom, prenom, sexe, telephone, email) VALUES (?, ?, ?, ?, ?)",
+                ("Dupont", "Jean", "M", "0612345678", "jean.dupont@example.com"),
+            )
+        connection.close()
+
+        self.locataireDAO = LocataireDAO(self.cheminBase)
+
+        with self.locataireDAO.connect() as connection:
+            colonnesLocataire = connection.execute(
+                "PRAGMA table_info(locataire)"
+            ).fetchall()
+            ligne = connection.execute(
+                "SELECT nom, dateNaissance FROM locataire"
+            ).fetchone()
+
+        self.assertTrue(
+            any(ligne["name"] == "dateNaissance" for ligne in colonnesLocataire)
+        )
+        self.assertEqual(tuple(ligne), ("Dupont", None))
 
 
 if __name__ == "__main__":

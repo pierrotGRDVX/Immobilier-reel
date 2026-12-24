@@ -1,5 +1,7 @@
+import re
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
+from datetime import date
 from typing import Any
 
 
@@ -10,6 +12,7 @@ class LocataireDTO:
     sexe: str
     telephone: str
     email: str
+    dateNaissance: str | None = None
     id: int | None = None
 
     def __post_init__(self) -> None:
@@ -24,6 +27,22 @@ class LocataireDTO:
             self, "telephone", self._required_string(self.telephone, "telephone")
         )
         object.__setattr__(self, "email", self._required_string(self.email, "email"))
+        if self.dateNaissance is not None:
+            object.__setattr__(
+                self,
+                "dateNaissance",
+                self._required_string(self.dateNaissance, "dateNaissance"),
+            )
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", self.dateNaissance) is None:
+                raise ValueError(
+                    "dateNaissance doit être une date valide au format AAAA-MM-JJ."
+                )
+            try:
+                date.fromisoformat(self.dateNaissance)
+            except ValueError as error:
+                raise ValueError(
+                    "dateNaissance doit être une date valide au format AAAA-MM-JJ."
+                ) from error
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "LocataireDTO":
@@ -38,6 +57,7 @@ class LocataireDTO:
                 sexe=data["sexe"],
                 telephone=data["telephone"],
                 email=data["email"],
+                dateNaissance=data.get("dateNaissance"),
             )
         except KeyError as error:
             raise ValueError(f"Champ obligatoire manquant : {error.args[0]}.") from error
