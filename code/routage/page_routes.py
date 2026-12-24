@@ -26,7 +26,7 @@ def gestionbien():
 def gestionLocataires():
     return render_template(
         "gestion-locataires.html",
-        pageTitle="Gestion des locataires",
+        pageTitle="Gestion des Locataires",
         pageSubtitle="Consultez la liste des locataires de la plateforme.",
     )
 

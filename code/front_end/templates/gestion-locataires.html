@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set activeTab = "locataires" %}
 
-{% block title %}Gestion des locataires | Immobilier-reel{% endblock %}
+{% block title %}Gestion des Locataires | Immobilier-reel{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
@@ -34,6 +34,7 @@
         <aside class="column is-one-quarter barre-laterale">
             <nav class="menu" aria-label="Navigation des locataires">
                 <p class="menu-label">Navigation</p>
+                <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('page.gestionbien') }}">Ajouter un Locataire</a>
                 <a class="button is-primary is-fullwidth" href="{{ url_for('page.gestionbien') }}">Gestion des biens</a>
             </nav>
         </aside>

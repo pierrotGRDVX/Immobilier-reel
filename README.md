@@ -159,9 +159,9 @@ Exemple de corps JSON pour `POST /api/properties/<id>/affectations-gestionnaires
 
 La page `/nouvelleintervention.html` présente une box « Bien » alimentée par `/api/properties` et une box « Intervention » alimentée par `/api/types-intervention`. Le référentiel initial contient Plomberie, Électricité, Chauffage, Serrurerie, Peinture, Nettoyage et Autres. Cette étape permet uniquement les deux sélections ; l’enregistrement de la nouvelle intervention n’est pas encore connecté au formulaire.
 
-## Gestion des locataires
+## Gestion des Locataires
 
-La page `/gestion-locataires.html` charge les locataires depuis `GET /api/locataires`. Sa première box centrale, « Liste des locataires », présente un tableau avec l’identifiant de la base de données, le nom, le prénom et le sexe. Le sexe est représenté par une icône Font Awesome : mars pour « M », venus pour « F » et un point d’interrogation pour toute autre valeur. Un libellé réservé aux lecteurs d’écran accompagne chaque icône. La page gère les états de chargement, de liste vide et d’erreur.
+La page `/gestion-locataires.html` charge les locataires depuis `GET /api/locataires`. Sa première box centrale, « Liste des locataires », présente un tableau avec l’identifiant de la base de données, le nom, le prénom et le sexe. Le sexe est représenté par une icône Font Awesome : mars pour « M », venus pour « F » et un point d’interrogation pour toute autre valeur. Un libellé réservé aux lecteurs d’écran accompagne chaque icône. La page gère les états de chargement, de liste vide et d’erreur. Sa barre latérale contient un bouton « Ajouter un Locataire » qui renvoie vers la page de gestion des biens, où le formulaire d’ajout existant peut être ouvert.
 
 ## Convention HTML/JavaScript
 

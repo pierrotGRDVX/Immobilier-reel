@@ -271,6 +271,9 @@ class AppTest(unittest.TestCase):
         self.assertIn('<aside class="column is-one-quarter barre-laterale">', page)
         self.assertIn('<section class="box" aria-labelledby="titre-liste-locataires">', page)
         self.assertIn("Liste des locataires", page)
+        self.assertIn("Gestion des Locataires | Immobilier-reel", page)
+        self.assertIn("Ajouter un Locataire", page)
+        self.assertIn('href="/gestionbien.html"', page)
         self.assertIn('id="statut-locataires"', page)
         self.assertIn('id="table-locataires"', page)
         self.assertIn('id="corps-table-locataires"', page)
@@ -328,7 +331,7 @@ class AppTest(unittest.TestCase):
                 "Propriétaire",
             ),
             "/gestion-locataires.html": (
-                "Gestion des locataires",
+                "Gestion des Locataires",
                 "Consultez la liste des locataires de la plateforme.",
                 "Locataires",
             ),

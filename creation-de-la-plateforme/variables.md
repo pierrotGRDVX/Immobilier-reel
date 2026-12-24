@@ -85,7 +85,7 @@ Avant de valider toute création ou modification d’une variable :
 
 Tous les points applicables doivent être validés lors de la revue de code.
 
-## Noms validés pour la page Gestion des locataires
+## Noms validés pour la page Gestion des Locataires
 
 Ces noms et leurs usages ont été validés par l’utilisateur avant leur insertion dans le code.
 
