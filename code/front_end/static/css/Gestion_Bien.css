@@ -1,0 +1,14 @@
+#biens-table tbody tr.is-clickable {
+    cursor: pointer;
+}
+
+#biens-table tbody tr.is-clickable:focus-visible {
+    outline: 3px solid #315efb;
+    outline-offset: -3px;
+}
+
+#gestionnaire-form .modal-card-body,
+#locataire-form .modal-card-body {
+    display: grid;
+    gap: 0.65rem;
+}

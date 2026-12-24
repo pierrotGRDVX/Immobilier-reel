@@ -94,8 +94,16 @@ async function chargerBiens() {
             const etatNom = property.etatBienId ? etatsById.get(property.etatBienId) : null;
             const row = document.createElement("tr");
             row.classList.add("is-clickable");
+            row.tabIndex = 0;
+            row.setAttribute("role", "link");
             row.addEventListener("click", () => {
-                window.location.href = `/infobien.html?id=${encodeURIComponent(property.id)}`;
+                window.location.href = `${biensTable.dataset.urlInfo}?id=${encodeURIComponent(property.id)}`;
+            });
+            row.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    row.click();
+                }
             });
 
             const addressCell = document.createElement("td");

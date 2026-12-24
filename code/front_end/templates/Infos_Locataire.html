@@ -1,23 +1,23 @@
-{% extends "base.html" %}
+{% extends "Base.html" %}
 {% set activeTab = "locataires" %}
 
 {% block title %}{{ pageTitle }} | Immobilier-reel{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/infos-locataire.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/Infos_Locataire.css') }}">
 {% endblock %}
 
 {% block content %}
 <div class="container py-5">
     <div class="columns">
-        <div class="column contenu-central">
-            <p id="statut-infos-locataire" class="status" role="status" aria-live="polite">Chargement des informations du locataire…</p>
+        <div class="contenu-central column">
+            <p id="statut-infos-locataire" class="help" role="status" aria-live="polite">Chargement des informations du locataire…</p>
             <div id="infos-locataire" class="info-boxes" hidden>
                 <div class="columns">
                     <div class="column is-two-thirds">
                         <section class="box info-box mb-4" aria-labelledby="titre-identite-locataire">
-                            <h2 id="titre-identite-locataire" class="titre-box title is-4">Identité</h2>
+                            <h2 id="titre-identite-locataire" class="titre-box">Identité</h2>
                             <dl class="info-list">
                                 <dt>Nom</dt>
                                 <dd id="info-locataire-nom" class="box">—</dd>
@@ -31,7 +31,7 @@
                         </section>
 
                         <section class="box info-box" aria-labelledby="titre-contact-locataire">
-                            <h2 id="titre-contact-locataire" class="titre-box title is-4">Contact</h2>
+                            <h2 id="titre-contact-locataire" class="titre-box">Contact</h2>
                             <dl class="info-list">
                                 <dt>Numéro de téléphone</dt>
                                 <dd id="info-locataire-telephone" class="box">—</dd>
@@ -42,7 +42,7 @@
                     </div>
                     <div class="column">
                         <section class="box info-box" aria-labelledby="titre-photo-locataire">
-                            <h2 id="titre-photo-locataire" class="titre-box title is-4">Photo</h2>
+                            <h2 id="titre-photo-locataire" class="titre-box">Photo</h2>
                             <div class="photo-locataire has-text-centered has-text-grey">
                                 <i class="fa-solid fa-user fa-3x" aria-hidden="true"></i>
                                 <p>Emplacement réservé à la photo du locataire.<br>Fonctionnalité à venir.</p>
@@ -52,14 +52,14 @@
                 </div>
 
                 <section class="box info-box" aria-labelledby="titre-location-locataire">
-                    <h2 id="titre-location-locataire" class="titre-box title is-4">Location</h2>
+                    <h2 id="titre-location-locataire" class="titre-box">Location</h2>
                     <p>Les biens faisant l’objet d’un bail signé par le locataire seront affichés ici.</p>
                     <p class="has-text-grey">Fonctionnalité à venir.</p>
                 </section>
             </div>
             <noscript>JavaScript est nécessaire pour afficher les informations du locataire.</noscript>
         </div>
-        <aside class="column is-one-quarter barre-laterale">
+        <aside class="barre-laterale column is-one-quarter">
             <nav class="menu" aria-label="Navigation de la fiche locataire">
                 <p class="menu-label">Navigation</p>
                 <a class="button is-primary is-fullwidth" href="{{ url_for('page.gestionLocataires') }}">Retour à la liste des locataires</a>
@@ -70,5 +70,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/infos-locataire.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/Infos_Locataire.js') }}" defer></script>
 {% endblock %}

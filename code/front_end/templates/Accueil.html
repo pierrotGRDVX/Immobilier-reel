@@ -1,0 +1,64 @@
+{% extends "Base.html" %}
+{% set activeTab = "accueil" %}
+
+{% block title %}Accueil | Immobilier-reel{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/Accueil.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="columns">
+        <aside class="barre-laterale column is-one-quarter">
+            <nav class="menu" aria-label="Navigation générale">
+                <p class="menu-label">Navigation</p>
+                <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('page.gestionbien') }}">Gérer les biens</a>
+                <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('page.ajouterbien') }}">Ajouter un bien</a>
+            </nav>
+        </aside>
+        <div class="contenu-central column">
+            <div class="columns">
+                <section class="column box" aria-labelledby="titre-formulaire">
+                    <h2 id="titre-formulaire" class="titre-box">Ajouter un bien</h2>
+                    <form id="formulaire-bien">
+                        <label class="label" for="IPT_nom">Nom du bien</label>
+                        <input class="input" id="IPT_nom" name="name" type="text" maxlength="120" required>
+
+                        <label class="label" for="IPT_adresse">Adresse</label>
+                        <input class="input" id="IPT_adresse" name="address" type="text" maxlength="240" autocomplete="street-address" required>
+
+                        <div class="columns">
+                            <div class="column">
+                                <label class="label" for="IPT_prixEur">Prix (€)</label>
+                                <input class="input" id="IPT_prixEur" name="priceEur" type="number" min="0" step="0.01" inputmode="decimal" required>
+                            </div>
+                            <div class="column">
+                                <label class="label" for="IPT_surfaceM2">Surface (m²)</label>
+                                <input class="input" id="IPT_surfaceM2" name="surfaceM2" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+                            </div>
+                        </div>
+
+                        <label class="label" for="TXT_description">Description</label>
+                        <textarea class="textarea" id="TXT_description" name="description" rows="4" maxlength="1000"></textarea>
+
+                        <button class="button is-primary" type="submit">Enregistrer le bien</button>
+                        <p id="statut-formulaire" class="help" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="column box" aria-labelledby="titre-liste">
+                    <h2 id="titre-liste" class="titre-box">Biens enregistrés</h2>
+                    <p id="statut-liste" class="help" role="status" aria-live="polite">Chargement des biens…</p>
+                    <ul id="liste-biens" class="columns is-multiline"></ul>
+                    <noscript><p class="notification is-warning">JavaScript est nécessaire pour charger et ajouter les biens.</p></noscript>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/Accueil.js') }}" defer></script>
+{% endblock %}

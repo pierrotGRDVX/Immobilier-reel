@@ -1,20 +1,20 @@
-{% extends "base.html" %}
+{% extends "Base.html" %}
 {% set activeTab = "locataires" %}
 
 {% block title %}Gestion des Locataires | Immobilier-reel{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/gestion-locataires.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/Gestion_Locataires.css') }}">
 {% endblock %}
 
 {% block content %}
 <div class="container py-5">
     <div class="columns">
-        <div class="column contenu-central">
+        <div class="contenu-central column">
             <section class="box" aria-labelledby="titre-liste-locataires">
-                <h2 id="titre-liste-locataires" class="titre-box title is-4">Liste des locataires</h2>
-                <p id="statut-locataires" class="status" role="status" aria-live="polite">Chargement des locataires…</p>
+                <h2 id="titre-liste-locataires" class="titre-box">Liste des locataires</h2>
+                <p id="statut-locataires" class="help" role="status" aria-live="polite">Chargement des locataires…</p>
                 <div class="table-container">
                     <table id="table-locataires" class="table is-fullwidth is-striped is-hoverable" data-url-infos-locataire="{{ url_for('page.infosLocataire') }}" hidden>
                         <thead>
@@ -31,7 +31,7 @@
                 <noscript>JavaScript est nécessaire pour afficher la liste des locataires.</noscript>
             </section>
         </div>
-        <aside class="column is-one-quarter barre-laterale">
+        <aside class="barre-laterale column is-one-quarter">
             <nav class="menu" aria-label="Navigation des locataires">
                 <p class="menu-label">Navigation</p>
                 <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('page.gestionbien') }}">Ajouter un Locataire</a>
@@ -43,5 +43,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/gestion-locataires.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/Gestion_Locataires.js') }}" defer></script>
 {% endblock %}

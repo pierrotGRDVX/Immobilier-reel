@@ -7,7 +7,7 @@ pageBlueprint = Blueprint("page", __name__)
 @pageBlueprint.get("/accueil.html")
 def accueil():
     return render_template(
-        "accueil.html",
+        "Accueil.html",
         pageTitle="Accueil",
         pageSubtitle="Consultez les biens enregistrés et ajoutez un nouveau bien à la plateforme.",
     )
@@ -16,7 +16,7 @@ def accueil():
 @pageBlueprint.get("/gestionbien.html")
 def gestionbien():
     return render_template(
-        "gestionbien.html",
+        "Gestion_Bien.html",
         pageTitle="Gestion des biens",
         pageSubtitle="Consultez et gérez les biens de la plateforme.",
     )
@@ -25,7 +25,7 @@ def gestionbien():
 @pageBlueprint.get("/gestion-locataires.html")
 def gestionLocataires():
     return render_template(
-        "gestion-locataires.html",
+        "Gestion_Locataires.html",
         pageTitle="Gestion des Locataires",
         pageSubtitle="Consultez la liste des locataires de la plateforme.",
     )
@@ -34,7 +34,7 @@ def gestionLocataires():
 @pageBlueprint.get("/infos-locataire.html")
 def infosLocataire():
     return render_template(
-        "infos-locataire.html",
+        "Infos_Locataire.html",
         pageTitle="Informations du locataire",
         pageSubtitle="Consultez les informations personnelles et les locations du locataire.",
     )
@@ -46,7 +46,7 @@ def infobien():
     propertyDAO = current_app.extensions["property_dao"]
     propertyDTO = propertyDAO.get_by_id(propertyId)
     return render_template(
-        "infobien.html",
+        "Info_Bien.html",
         pageTitle=propertyDTO.address,
         pageSubtitle=_extraireRue(propertyDTO.address),
     )
@@ -55,7 +55,7 @@ def infobien():
 @pageBlueprint.get("/ajouterbien.html")
 def ajouterbien():
     return render_template(
-        "ajouterbien.html",
+        "Ajouter_Bien.html",
         pageTitle="Ajouter bien",
         pageSubtitle="Renseignez les informations du bien à ajouter à la plateforme.",
     )
@@ -64,7 +64,7 @@ def ajouterbien():
 @pageBlueprint.get("/nouvelleintervention.html")
 def nouvelleintervention():
     return render_template(
-        "nouvelleintervention.html",
+        "Nouvelle_Intervention.html",
         pageTitle="Nouvelle Intervention",
         pageSubtitle="Sélectionnez le bien concerné et le type d’intervention effectuée.",
     )
@@ -73,7 +73,7 @@ def nouvelleintervention():
 @pageBlueprint.get("/proprio.html")
 def proprio():
     return render_template(
-        "proprio.html",
+        "Proprietaire.html",
         pageTitle="Propriétaires",
         pageSubtitle="Cette page permettra de gérer les propriétaires de la plateforme.",
     )

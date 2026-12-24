@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Immobilier-reel{% endblock %}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Base.css') }}">
     {% block styles %}{% endblock %}
 </head>
 <body>
-    <section class="hero is-primary">
+    <header class="hero is-primary">
         <div class="hero-head">
             <div class="container is-flex is-justify-content-space-between is-align-items-center py-4">
                 <a class="has-text-white has-text-weight-bold is-size-4" href="{{ url_for('page.accueil') }}">Immobilier-reel</a>
-                <a class="has-text-white" href="#">Paramètres</a>
+                <button class="button is-small is-light" type="button" disabled>Paramètres</button>
             </div>
         </div>
         <div class="hero-body">
@@ -34,9 +34,9 @@
                 </div>
             </nav>
         </div>
-    </section>
+    </header>
 
-    <main class="site-content">
+    <main class="is-flex-grow-1">
         {% block content %}{% endblock %}
     </main>
 

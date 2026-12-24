@@ -57,6 +57,7 @@ class AdresseDAO(SqliteDAO):
     def _formaterAdresse(ligne: sqlite3.Row) -> str:
         complement = f", {ligne['complement']}" if ligne["complement"] else ""
         return (
-            f"{ligne['numeroRue']} {ligne['nomRue']}{complement}, "
+            f"{ligne['numeroRue'] + ' ' if ligne['numeroRue'] else ''}"
+            f"{ligne['nomRue']}{complement}, "
             f"{ligne['codePostal']} {ligne['nomVille']}"
         )

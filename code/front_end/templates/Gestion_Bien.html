@@ -1,44 +1,44 @@
-{% extends "base.html" %}
+{% extends "Base.html" %}
 {% set activeTab = "gestionbien" %}
 
 {% block title %}Gestion des biens | Immobilier-reel{% endblock %}
 
 {% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/gestionbien.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/Gestion_Bien.css') }}">
 {% endblock %}
 
 {% block content %}
-<div class="page-content">
+<div class="container py-5">
     <div class="columns">
-        <aside class="column is-one-quarter">
+        <aside class="barre-laterale column is-one-quarter">
             <nav class="menu" aria-label="Navigation des biens">
                 <p class="menu-label">Gestion des biens</p>
-                <a class="button is-primary is-fullwidth" href="{{ url_for('page.ajouterbien') }}">Ajouter bien</a>
-                <a class="button is-primary is-fullwidth" href="{{ url_for('page.nouvelleintervention') }}">Nouvelle intervention</a>
+                <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('page.ajouterbien') }}">Ajouter bien</a>
+                <a class="button is-primary is-fullwidth mb-2" href="{{ url_for('page.nouvelleintervention') }}">Nouvelle intervention</a>
                 <button
                     id="ouvrir-gestionnaire-modal"
-                    class="button is-primary is-fullwidth"
+                    class="button is-primary is-fullwidth mb-2"
                     type="button"
                     aria-haspopup="dialog"
                     aria-controls="gestionnaire-modal"
                 >Ajouter gestionnaire de biens</button>
                 <button
                     id="ouvrir-locataire-modal"
-                    class="button is-primary is-fullwidth"
+                    class="button is-primary is-fullwidth mb-2"
                     type="button"
                     aria-haspopup="dialog"
                     aria-controls="locataire-modal"
                 >Ajouter locataire</button>
             </nav>
-            <p id="gestionnaire-status" class="status" role="status" aria-live="polite"></p>
-            <p id="locataire-status" class="status" role="status" aria-live="polite"></p>
+            <p id="gestionnaire-status" class="help" role="status" aria-live="polite"></p>
+            <p id="locataire-status" class="help" role="status" aria-live="polite"></p>
         </aside>
-        <div class="column">
-            <section class="bloc" aria-labelledby="biens-title">
-                <h2 id="biens-title">Biens enregistrés</h2>
-                <p id="page-status" class="status" role="status" aria-live="polite">Chargement des biens…</p>
-                <div class="table-container">
-                    <table id="biens-table" class="table is-fullwidth is-striped is-hoverable" hidden>
+        <div class="contenu-central column">
+            <section class="box" aria-labelledby="biens-title">
+                <h2 id="biens-title" class="titre-box">Biens enregistrés</h2>
+                <p id="page-status" class="help" role="status" aria-live="polite">Chargement des biens…</p>
+                <div class="table-container mt-4">
+                    <table id="biens-table" class="table is-fullwidth is-striped is-hoverable" data-url-info="{{ url_for('page.infobien') }}" hidden>
                         <thead>
                             <tr>
                                 <th>Adresse</th>
@@ -49,7 +49,7 @@
                         <tbody id="biens-table-body"></tbody>
                     </table>
                 </div>
-                <noscript>JavaScript est nécessaire pour afficher cette page.</noscript>
+                <noscript><p class="notification is-warning">JavaScript est nécessaire pour afficher cette page.</p></noscript>
             </section>
         </div>
     </div>
@@ -67,15 +67,15 @@
                 aria-label="Fermer"
             ></button>
         </header>
-        <section class="modal-card-body">
-            <label for="gestionnaire-nom">Nom du gestionnaire de biens</label>
-            <input id="gestionnaire-nom" name="nom" type="text" maxlength="120" required>
+        <div class="modal-card-body">
+            <label class="label" for="IPT_gestionnaire_nom">Nom du gestionnaire de biens</label>
+            <input class="input" id="IPT_gestionnaire_nom" name="nom" type="text" maxlength="120" required>
 
-            <label for="gestionnaire-adresse">Adresse du gestionnaire de biens</label>
-            <input id="gestionnaire-adresse" name="adresse" type="text" maxlength="240" required>
+            <label class="label" for="IPT_gestionnaire_adresse">Adresse du gestionnaire de biens</label>
+            <input class="input" id="IPT_gestionnaire_adresse" name="adresse" type="text" maxlength="240" required>
 
-            <p id="gestionnaire-form-status" class="status" role="status" aria-live="polite"></p>
-        </section>
+            <p id="gestionnaire-form-status" class="help" role="status" aria-live="polite"></p>
+        </div>
         <footer class="modal-card-foot">
             <button class="button is-primary" type="submit">Enregistrer</button>
             <button class="button js-fermer-modale" type="button">Annuler</button>
@@ -95,42 +95,41 @@
                 aria-label="Fermer"
             ></button>
         </header>
-        <section class="modal-card-body">
-            <label for="locataire-nom">Nom</label>
-            <input id="locataire-nom" name="nom" type="text" maxlength="120" required>
+        <div class="modal-card-body">
+            <label class="label" for="IPT_locataire_nom">Nom</label>
+            <input class="input" id="IPT_locataire_nom" name="nom" type="text" maxlength="120" required>
 
-            <label for="locataire-prenom">Prénom</label>
-            <input id="locataire-prenom" name="prenom" type="text" maxlength="120" required>
+            <label class="label" for="IPT_locataire_prenom">Prénom</label>
+            <input class="input" id="IPT_locataire_prenom" name="prenom" type="text" maxlength="120" required>
 
-            <label for="IPT-locataire-date-naissance">Date de naissance</label>
-            <input id="IPT-locataire-date-naissance" name="dateNaissance" type="date">
+            <label class="label" for="IPT_locataire_date_naissance">Date de naissance</label>
+            <input class="input" id="IPT_locataire_date_naissance" name="dateNaissance" type="date">
 
-            <label for="locataire-sexe">Sexe</label>
+            <label class="label" for="SLT_locataire_sexe">Sexe</label>
             <div class="select is-fullwidth">
-                <select id="locataire-sexe" name="sexe" required>
+                <select id="SLT_locataire_sexe" name="sexe" required>
                     <option value="">Sélectionnez…</option>
                     <option value="M">Masculin</option>
                     <option value="F">Féminin</option>
                 </select>
             </div>
 
-            <label for="locataire-telephone">Numéro de téléphone</label>
-            <input id="locataire-telephone" name="telephone" type="tel" maxlength="20" required>
+            <label class="label" for="IPT_locataire_telephone">Numéro de téléphone</label>
+            <input class="input" id="IPT_locataire_telephone" name="telephone" type="tel" maxlength="20" required>
 
-            <label for="locataire-email">Adresse mail</label>
-            <input id="locataire-email" name="email" type="email" maxlength="240" required>
+            <label class="label" for="IPT_locataire_email">Adresse mail</label>
+            <input class="input" id="IPT_locataire_email" name="email" type="email" maxlength="240" required>
 
-            <p id="locataire-form-status" class="status" role="status" aria-live="polite"></p>
-        </section>
+            <p id="locataire-form-status" class="help" role="status" aria-live="polite"></p>
+        </div>
         <footer class="modal-card-foot">
             <button class="button is-primary" type="submit">Enregistrer</button>
             <button class="button js-fermer-modale" type="button">Annuler</button>
         </footer>
     </form>
 </div>
-<noscript>JavaScript est nécessaire pour afficher les biens et pour ajouter un gestionnaire de biens ou un locataire.</noscript>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/gestionbien.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/Gestion_Bien.js') }}" defer></script>
 {% endblock %}

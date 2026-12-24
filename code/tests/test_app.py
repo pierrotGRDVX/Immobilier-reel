@@ -65,19 +65,38 @@ class AppTest(unittest.TestCase):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
-                self.assertIn(b"/static/js/accueil.js", response.data)
-                self.assertIn(b"/static/css/accueil.css", response.data)
-                self.assertIn(b"id=\"property-form\"", response.data)
+                self.assertIn(b"/static/js/Accueil.js", response.data)
+                self.assertIn(b"/static/css/Accueil.css", response.data)
+                page = response.get_data(as_text=True)
+                self.assertIn('id="IPT_nom"', page)
+                self.assertIn('id="IPT_adresse"', page)
+                self.assertIn('id="IPT_prixEur"', page)
+                self.assertIn('id="IPT_surfaceM2"', page)
+                self.assertIn('id="TXT_description"', page)
+                self.assertIn('for="IPT_nom"', page)
+                self.assertIn('for="IPT_adresse"', page)
+                self.assertIn('for="IPT_prixEur"', page)
+                self.assertIn('for="IPT_surfaceM2"', page)
+                self.assertIn('for="TXT_description"', page)
+                self.assertIn(b"id=\"formulaire-bien\"", response.data)
 
-        with self.client.get("/static/js/accueil.js") as scriptResponse:
+        with self.client.get("/static/js/Accueil.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"handleFormSubmit", scriptResponse.data)
+            self.assertIn(b"titre-box title is-5", scriptResponse.data)
+
+        with self.client.get("/static/css/Accueil.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
 
     def test_gestionbien_page_links_matching_javascript(self):
         response = self.client.get("/gestionbien.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/gestionbien.js", response.data)
-        self.assertIn(b"/static/css/gestionbien.css", response.data)
+        self.assertIn(b"/static/js/Gestion_Bien.js", response.data)
+        self.assertIn(b"/static/css/Gestion_Bien.css", response.data)
+        page = response.get_data(as_text=True)
+        self.assertIn('data-url-info="/infobien.html"', page)
+        self.assertIn('for="IPT_gestionnaire_nom"', page)
+        self.assertIn('for="SLT_locataire_sexe"', page)
         self.assertIn(b"id=\"page-status\"", response.data)
         self.assertIn(b"Ajouter bien", response.data)
         self.assertIn(b"href=\"/ajouterbien.html\"", response.data)
@@ -95,69 +114,81 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"gestionnaire-modal\"", response.data)
         self.assertIn("Gestionnaire de biens".encode("utf-8"), response.data)
         self.assertIn(b"id=\"gestionnaire-form\"", response.data)
-        self.assertIn(b"id=\"gestionnaire-nom\"", response.data)
-        self.assertIn(b"id=\"gestionnaire-adresse\"", response.data)
+        self.assertIn(b"id=\"IPT_gestionnaire_nom\"", response.data)
+        self.assertIn(b"id=\"IPT_gestionnaire_adresse\"", response.data)
         self.assertIn(b"id=\"locataire-modal\"", response.data)
         self.assertIn(b"id=\"locataire-form\"", response.data)
-        self.assertIn(b"id=\"locataire-nom\"", response.data)
-        self.assertIn(b"id=\"locataire-prenom\"", response.data)
-        self.assertIn(b"id=\"IPT-locataire-date-naissance\"", response.data)
+        self.assertIn(b"id=\"IPT_locataire_nom\"", response.data)
+        self.assertIn(b"id=\"IPT_locataire_prenom\"", response.data)
+        self.assertIn(b"id=\"IPT_locataire_date_naissance\"", response.data)
         self.assertIn(b"name=\"dateNaissance\"", response.data)
-        self.assertIn(b"id=\"locataire-sexe\"", response.data)
-        self.assertIn(b"id=\"locataire-telephone\"", response.data)
-        self.assertIn(b"id=\"locataire-email\"", response.data)
+        self.assertIn(b"id=\"SLT_locataire_sexe\"", response.data)
+        self.assertIn(b"id=\"IPT_locataire_telephone\"", response.data)
+        self.assertIn(b"id=\"IPT_locataire_email\"", response.data)
 
-        with self.client.get("/static/js/gestionbien.js") as scriptResponse:
+        with self.client.get("/static/js/Gestion_Bien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
             self.assertIn(b"/api/properties", scriptResponse.data)
             self.assertIn(b"/api/etats-bien", scriptResponse.data)
             self.assertIn(b"/api/gestionnaires-bien", scriptResponse.data)
             self.assertIn(b"/api/locataires", scriptResponse.data)
-            self.assertIn(b"/infobien.html?id=", scriptResponse.data)
+            self.assertIn(b"dataset.urlInfo", scriptResponse.data)
+            self.assertIn(b"tabIndex = 0", scriptResponse.data)
+            self.assertIn(b"keydown", scriptResponse.data)
             self.assertIn(b"enregistrerGestionnaire", scriptResponse.data)
             self.assertIn(b"enregistrerLocataire", scriptResponse.data)
             self.assertIn(b"dateNaissance", scriptResponse.data)
 
+        with self.client.get("/static/css/Gestion_Bien.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
+
     def test_ajouterbien_page_links_matching_javascript(self):
         response = self.client.get("/ajouterbien.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/ajouterbien.js", response.data)
-        self.assertIn(b"/static/css/ajouterbien.css", response.data)
-        self.assertIn(b"id=\"property-form\"", response.data)
+        self.assertIn(b"/static/js/Ajouter_Bien.js", response.data)
+        self.assertIn(b"/static/css/Ajouter_Bien.css", response.data)
+        page = response.get_data(as_text=True)
+        self.assertIn('id="IPT_nom"', page)
+        self.assertIn('id="IPT_prixEur"', page)
+        self.assertIn('id="TXT_description"', page)
+        self.assertIn('for="SLT_adresse_bien"', page)
+        self.assertIn('for="SLT_personne"', page)
+        self.assertIn('for="SLT_ville"', page)
+        self.assertIn(b"id=\"formulaire-bien\"", response.data)
         self.assertIn(b">Adresse</h2>", response.data)
-        self.assertIn(b"id=\"adresseBienId\"", response.data)
+        self.assertIn(b"id=\"SLT_adresse_bien\"", response.data)
         self.assertIn(b"id=\"adresseBienStatus\"", response.data)
-        self.assertNotIn(b"id=\"address\"", response.data)
+        self.assertNotIn(b"id=\"IPT_adresse\"", response.data)
         self.assertIn(b"id=\"caracteristiques-title\"", response.data)
-        self.assertEqual(response.data.count(b"<section class=\"bloc"), 4)
+        self.assertEqual(response.data.count(b"<section class=\"box"), 4)
         self.assertIn("Caractéristiques du bien".encode("utf-8"), response.data)
-        self.assertIn(b"id=\"surfaceM2\"", response.data)
-        self.assertIn(b"id=\"nombreChambres\"", response.data)
-        self.assertIn(b"id=\"nombreSanitaires\"", response.data)
-        self.assertIn(b"id=\"nombreSallesDeBain\"", response.data)
-        self.assertIn(b"id=\"etageParticulier\"", response.data)
-        self.assertIn(b"id=\"typeEtage\"", response.data)
+        self.assertIn(b"id=\"IPT_surfaceM2\"", response.data)
+        self.assertIn(b"id=\"IPT_nombre_chambres\"", response.data)
+        self.assertIn(b"id=\"IPT_nombre_sanitaires\"", response.data)
+        self.assertIn(b"id=\"IPT_nombre_salles_de_bain\"", response.data)
+        self.assertIn(b"id=\"IPT_etage\"", response.data)
+        self.assertIn(b"id=\"SLT_type_etage\"", response.data)
         self.assertIn(b"value=\"plain-pied\"", response.data)
         self.assertIn(b"value=\"plusieurs-etages\"", response.data)
         self.assertIn("Plusieurs étages".encode("utf-8"), response.data)
         self.assertLess(
-            response.data.index(b"id=\"typeEtage\""),
-            response.data.index(b"class=\"check-grid\""),
+            response.data.index(b"id=\"SLT_type_etage\""),
+            response.data.index(b"role=\"group\""),
         )
-        self.assertIn(b"id=\"hasGarage\"", response.data)
-        self.assertIn(b"id=\"hasGarageFerme\"", response.data)
-        self.assertIn(b"id=\"hasGrenier\"", response.data)
-        self.assertIn(b"id=\"hasCave\"", response.data)
-        self.assertIn(b"id=\"hasJardin\"", response.data)
+        self.assertIn(b"id=\"IPT_garage\"", response.data)
+        self.assertIn(b"id=\"IPT_garage_ferme\"", response.data)
+        self.assertIn(b"id=\"IPT_grenier\"", response.data)
+        self.assertIn(b"id=\"IPT_cave\"", response.data)
+        self.assertIn(b"id=\"IPT_jardin\"", response.data)
         self.assertIn(b"id=\"assurance-title\"", response.data)
         self.assertIn(b">Assurance</h2>", response.data)
         self.assertIn(b"id=\"assurance-form\"", response.data)
-        self.assertIn(b"id=\"numeroAssure\"", response.data)
-        self.assertIn(b"id=\"numeroContrat\"", response.data)
-        self.assertIn(b"id=\"nomAgence\"", response.data)
-        self.assertIn(b"id=\"adresseAgence\"", response.data)
-        self.assertIn(b"id=\"personneId\"", response.data)
+        self.assertIn(b"id=\"IPT_numero_assure\"", response.data)
+        self.assertIn(b"id=\"IPT_numero_contrat\"", response.data)
+        self.assertIn(b"id=\"IPT_nom_agence\"", response.data)
+        self.assertIn(b"id=\"IPT_adresse_agence\"", response.data)
+        self.assertIn(b"id=\"SLT_personne\"", response.data)
         self.assertIn(b"id=\"proprioStatus\"", response.data)
         self.assertIn(b"id=\"enregistrement-global\"", response.data)
         self.assertIn(b"id=\"enregistrementGlobalStatus\"", response.data)
@@ -178,7 +209,7 @@ class AppTest(unittest.TestCase):
         )
         self.assertLess(
             response.data.index(b"id=\"caracteristiques-title\""),
-            response.data.index(b"id=\"surfaceM2\""),
+            response.data.index(b"id=\"IPT_surfaceM2\""),
         )
         self.assertIn(b"id=\"type-bien-title\"", response.data)
         self.assertIn(b"Type de bien", response.data)
@@ -200,18 +231,19 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"Ajouter adresse", response.data)
         self.assertIn(b"id=\"adresse-modal\"", response.data)
         self.assertIn(b"id=\"adresse-form\"", response.data)
-        self.assertIn(b"id=\"villeId\"", response.data)
-        self.assertIn(b"id=\"nomRue\"", response.data)
-        self.assertIn(b"id=\"numeroRue\"", response.data)
-        self.assertIn(b"id=\"complement\"", response.data)
+        self.assertIn(b"id=\"SLT_ville\"", response.data)
+        self.assertIn(b"id=\"IPT_nom_rue\"", response.data)
+        self.assertIn(b"id=\"IPT_numero_rue\"", response.data)
+        self.assertIn(b"id=\"IPT_complement\"", response.data)
         self.assertIn(b"id=\"ouvrir-ville-modal\"", response.data)
         self.assertIn(b"id=\"popupVille\"", response.data)
         self.assertIn(b"id=\"formulaireVille\"", response.data)
         self.assertIn(b"Ajouter ville", response.data)
         self.assertIn(b"name=\"ville\"", response.data)
         self.assertIn(b"name=\"codePostal\"", response.data)
+        self.assertIn('<input class="input" id="IPT_numero_rue" name="numeroRue" type="text" maxlength="20">', page)
 
-        with self.client.get("/static/js/ajouterbien.js") as scriptResponse:
+        with self.client.get("/static/js/Ajouter_Bien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"enregistrerGlobal", scriptResponse.data)
             self.assertIn(b"envoyerBien", scriptResponse.data)
@@ -221,6 +253,8 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"chargerTypesBien", scriptResponse.data)
             self.assertIn(b"/api/types-bien", scriptResponse.data)
             self.assertIn(b"chargerTypesUtilisation", scriptResponse.data)
+            self.assertIn(b"RDO_type_bien_", scriptResponse.data)
+            self.assertIn(b"RDO_type_utilisation_", scriptResponse.data)
             self.assertIn(b"/api/types-utilisation", scriptResponse.data)
             self.assertIn(b"chargerVilles", scriptResponse.data)
             self.assertIn(b"enregistrerAdresse", scriptResponse.data)
@@ -234,26 +268,32 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"popupVille", scriptResponse.data)
             self.assertIn(b"showModal", scriptResponse.data)
 
+        with self.client.get("/static/css/Ajouter_Bien.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
+
     def test_nouvelle_intervention_page_links_matching_javascript(self):
         response = self.client.get("/nouvelleintervention.html")
 
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/nouvelleintervention.js", response.data)
-        self.assertIn(b"/static/css/nouvelleintervention.css", response.data)
-        self.assertEqual(response.data.count(b"<section class=\"bloc\""), 2)
+        self.assertIn(b"/static/js/Nouvelle_Intervention.js", response.data)
+        self.assertIn(b"/static/css/Nouvelle_Intervention.css", response.data)
+        page = response.get_data(as_text=True)
+        self.assertIn('for="SLT_bien"', page)
+        self.assertIn('for="SLT_type_intervention"', page)
+        self.assertEqual(response.data.count(b"<section class=\"column box\""), 2)
         self.assertIn(b"id=\"bien-title\"", response.data)
         self.assertIn(b">Bien</h2>", response.data)
-        self.assertIn(b"id=\"bienId\"", response.data)
+        self.assertIn(b"id=\"SLT_bien\"", response.data)
         self.assertIn(b"name=\"bienId\"", response.data)
         self.assertIn(b"id=\"bien-status\"", response.data)
         self.assertIn(b"id=\"intervention-title\"", response.data)
         self.assertIn(b">Intervention</h2>", response.data)
-        self.assertIn(b"id=\"typeIntervention\"", response.data)
+        self.assertIn(b"id=\"SLT_type_intervention\"", response.data)
         self.assertIn(b"name=\"typeIntervention\"", response.data)
         self.assertIn(b"id=\"intervention-status\"", response.data)
         self.assertIn(b"href=\"/gestionbien.html\"", response.data)
 
-        with self.client.get("/static/js/nouvelleintervention.js") as scriptResponse:
+        with self.client.get("/static/js/Nouvelle_Intervention.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"chargerBiens", scriptResponse.data)
             self.assertIn(b"chargerTypesIntervention", scriptResponse.data)
@@ -263,17 +303,17 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"property.address", scriptResponse.data)
             self.assertIn(b"typeIntervention.nom", scriptResponse.data)
 
-        with self.client.get("/static/css/nouvelleintervention.css") as styleResponse:
+        with self.client.get("/static/css/Nouvelle_Intervention.css") as styleResponse:
             self.assertEqual(styleResponse.status_code, 200)
-            self.assertIn(b".intervention-form", styleResponse.data)
+            self.assertIn(b"#formulaire-intervention", styleResponse.data)
 
     def test_proprio_page_links_matching_javascript(self):
         response = self.client.get("/proprio.html")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/static/js/proprio.js", response.data)
+        self.assertIn(b"/static/js/Proprietaire.js", response.data)
         self.assertIn(b"id=\"page-status\"", response.data)
 
-        with self.client.get("/static/js/proprio.js") as scriptResponse:
+        with self.client.get("/static/js/Proprietaire.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
 
@@ -282,8 +322,8 @@ class AppTest(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         page = response.get_data(as_text=True)
-        self.assertIn('<div class="column contenu-central">', page)
-        self.assertIn('<aside class="column is-one-quarter barre-laterale">', page)
+        self.assertIn('<div class="contenu-central column">', page)
+        self.assertIn('<aside class="barre-laterale column is-one-quarter">', page)
         self.assertIn('<section class="box" aria-labelledby="titre-liste-locataires">', page)
         self.assertIn("Liste des locataires", page)
         self.assertIn("Gestion des Locataires | Immobilier-reel", page)
@@ -299,14 +339,14 @@ class AppTest(unittest.TestCase):
         self.assertIn("Sexe", page)
         self.assertEqual(page.count("<th scope="), 4)
         self.assertIn("fontawesome-free@6.7.2", page)
-        self.assertIn("/static/css/gestion-locataires.css", page)
-        self.assertIn("/static/js/gestion-locataires.js", page)
+        self.assertIn("/static/css/Gestion_Locataires.css", page)
+        self.assertIn("/static/js/Gestion_Locataires.js", page)
         self.assertLess(
-            page.index('<div class="column contenu-central">'),
+            page.index('<div class="contenu-central column">'),
             page.index('<section class="box"'),
         )
 
-        with self.client.get("/static/js/gestion-locataires.js") as scriptResponse:
+        with self.client.get("/static/js/Gestion_Locataires.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"chargerLocataires", scriptResponse.data)
             self.assertIn(b"dataset.urlInfosLocataire", scriptResponse.data)
@@ -319,7 +359,7 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"fa-circle-question", scriptResponse.data)
             self.assertIn(b"textContent", scriptResponse.data)
 
-        with self.client.get("/static/css/gestion-locataires.css") as styleResponse:
+        with self.client.get("/static/css/Gestion_Locataires.css") as styleResponse:
             self.assertEqual(styleResponse.status_code, 200)
             self.assertIn(b".titre-box", styleResponse.data)
 
@@ -329,8 +369,8 @@ class AppTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         page = response.get_data(as_text=True)
         self.assertIn('<h1 class="title">Informations du locataire</h1>', page)
-        self.assertIn('<div class="column contenu-central">', page)
-        self.assertIn('<aside class="column is-one-quarter barre-laterale">', page)
+        self.assertIn('<div class="contenu-central column">', page)
+        self.assertIn('<aside class="barre-laterale column is-one-quarter">', page)
         self.assertIn('id="statut-infos-locataire"', page)
         self.assertIn('id="infos-locataire"', page)
         self.assertIn("Identité", page)
@@ -348,8 +388,8 @@ class AppTest(unittest.TestCase):
         self.assertEqual(page.count("Fonctionnalité à venir."), 2)
         self.assertIn("Retour à la liste des locataires", page)
         self.assertIn("fontawesome-free@6.7.2", page)
-        self.assertIn("/static/css/infos-locataire.css", page)
-        self.assertIn("/static/js/infos-locataire.js", page)
+        self.assertIn("/static/css/Infos_Locataire.css", page)
+        self.assertIn("/static/js/Infos_Locataire.js", page)
         self.assertLess(
             page.index('id="titre-identite-locataire"'),
             page.index('id="titre-contact-locataire"'),
@@ -363,7 +403,7 @@ class AppTest(unittest.TestCase):
             page.index('id="titre-location-locataire"'),
         )
 
-        with self.client.get("/static/js/infos-locataire.js") as scriptResponse:
+        with self.client.get("/static/js/Infos_Locataire.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"chargerInfosLocataire", scriptResponse.data)
             self.assertIn(b"/api/locataires", scriptResponse.data)
@@ -373,7 +413,7 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"fa-venus", scriptResponse.data)
             self.assertIn(b"fa-circle-question", scriptResponse.data)
 
-        with self.client.get("/static/css/infos-locataire.css") as styleResponse:
+        with self.client.get("/static/css/Infos_Locataire.css") as styleResponse:
             self.assertEqual(styleResponse.status_code, 200)
             self.assertIn(b".photo-locataire", styleResponse.data)
             self.assertIn(b".info-list", styleResponse.data)
@@ -421,10 +461,18 @@ class AppTest(unittest.TestCase):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
                 page = response.get_data(as_text=True)
-                self.assertIn('<section class="hero is-primary">', page)
-                self.assertIn("Paramètres", page)
+                self.assertIn('<header class="hero is-primary">', page)
+                self.assertIn('<button class="button is-small is-light" type="button" disabled>Paramètres</button>', page)
+                self.assertNotIn('href="#"', page)
                 self.assertIn("bulma@1.0.2/css/bulma.min.css", page)
-                self.assertIn("/static/css/base.css", page)
+                self.assertIn("/static/css/Base.css", page)
+                self.assertIn('class="barre-laterale column is-one-quarter"', page)
+                self.assertIn('class="contenu-central column"', page)
+                self.assertIn('class="titre-box"', page)
+                self.assertNotIn('<style', page)
+                self.assertNotIn('<script>', page)
+                self.assertEqual(page.count('<h1'), 1)
+                self.assertEqual(page.count('<title>'), 1)
                 self.assertIn(f'<h1 class="title">{pageTitle}</h1>', page)
                 self.assertIn(f'<p class="subtitle">{pageSubtitle}</p>', page)
                 for label in ("Accueil", "Bien", "Propriétaire", "Locataires"):
@@ -713,11 +761,15 @@ class AppTest(unittest.TestCase):
         page = response.get_data(as_text=True)
         self.assertIn('<h1 class="title">5 place du Marché, 33000 Bordeaux</h1>', page)
         self.assertIn('<p class="subtitle">5 place du Marché</p>', page)
-        self.assertIn("/static/js/infobien.js", page)
-        self.assertIn("/static/css/infobien.css", page)
+        self.assertIn("/static/js/Info_Bien.js", page)
+        self.assertIn("/static/css/Info_Bien.css", page)
         self.assertIn('id="page-status"', page)
         self.assertIn('id="infos-bien"', page)
-        self.assertEqual(page.count('<section class="bloc info-box"'), 5)
+        self.assertIn('class="barre-laterale column is-one-quarter"', page)
+        self.assertIn('class="contenu-central column"', page)
+        self.assertIn('class="titre-box"', page)
+        self.assertIn('for="SLT_locataire"', page)
+        self.assertEqual(page.count('<section class="column is-half box"'), 5)
         for title in (
             "État du bien",
             "Propriétaire",
@@ -742,12 +794,12 @@ class AppTest(unittest.TestCase):
         self.assertIn("Ajouter locataire", page)
         self.assertIn('id="locataire-modal"', page)
         self.assertIn("Ajouter un locataire", page)
-        self.assertIn('id="locataire-select"', page)
+        self.assertIn('id="SLT_locataire"', page)
         self.assertIn('id="enregistrer-locataire"', page)
         self.assertIn("Retour à la gestion des biens", page)
         self.assertEqual(page.count("is-active"), 1)
 
-        with self.client.get("/static/js/infobien.js") as scriptResponse:
+        with self.client.get("/static/js/Info_Bien.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
             self.assertIn(b"/api/etats-bien", scriptResponse.data)
@@ -757,6 +809,9 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"locataireId", scriptResponse.data)
             self.assertIn(b"affectations-locataires", scriptResponse.data)
             self.assertIn(b"POST", scriptResponse.data)
+
+        with self.client.get("/static/css/Info_Bien.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
 
     def test_infobien_with_unknown_property_returns_404(self):
         response = self.client.get(f"/infobien.html?id={'0' * 32}")

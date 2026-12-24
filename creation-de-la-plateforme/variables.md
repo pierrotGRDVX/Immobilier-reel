@@ -114,7 +114,7 @@ Ces noms et leurs usages ont été validés par l’utilisateur avant leur inser
 
 ## Noms validés pour la fiche locataire
 
-Ces noms et leurs usages ont été validés par l’utilisateur avant leur insertion dans le code. Le nom de page retenu est `infos-locataire`, conformément aux règles de nommage.
+Ces noms et leurs usages ont été validés par l’utilisateur avant leur insertion dans le code. Le nom initial `infos-locataire` a ensuite été remplacé par `Infos_Locataire` lors de l’intégration des conventions de `main`.
 
 | Élément | Nom | Usage |
 | --- | --- | --- |
@@ -141,3 +141,11 @@ Ces noms et leurs usages ont été validés par l’utilisateur avant leur inser
 | Test Flask | `test_locataire_get_api` | Vérifie la lecture d’un locataire par son identifiant. |
 | Test Flask | `test_infos_locataire_page` | Vérifie la route, les boxes et les ressources de la fiche. |
 | Test DAO | `test_migration_adds_date_naissance` | Vérifie l’ajout de la date à une base locataire existante. |
+
+## Noms validés pour l’intégration des conventions de main
+
+| Élément | Nom | Usage |
+| --- | --- | --- |
+| Page et ressources | `Gestion_Locataires` | Remplace `gestion-locataires` pour le template, la feuille CSS et le script de la liste. |
+| Page et ressources | `Infos_Locataire` | Remplace `infos-locataire` pour le template, la feuille CSS et le script de la fiche. |
+| Identifiant HTML | `IPT_locataire_date_naissance` | Remplace `IPT-locataire-date-naissance` dans le formulaire de `Gestion_Bien.html`. |
