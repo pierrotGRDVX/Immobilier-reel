@@ -28,6 +28,22 @@ async function chargerLocataires() {
 
         for (const locataire of locataires) {
             const ligne = document.createElement("tr");
+            ligne.classList.add("is-clickable");
+            ligne.tabIndex = 0;
+            ligne.setAttribute("role", "link");
+            ligne.setAttribute(
+                "aria-label",
+                `Voir la fiche de ${locataire.nom} ${locataire.prenom}`
+            );
+            ligne.addEventListener("click", () => {
+                window.location.href = `${locatairesTable.dataset.urlInfosLocataire}?id=${encodeURIComponent(locataire.id)}`;
+            });
+            ligne.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    ligne.click();
+                }
+            });
             ligne.append(
                 creerCellule(locataire.id),
                 creerCellule(locataire.nom),

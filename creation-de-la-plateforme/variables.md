@@ -111,3 +111,33 @@ Ces noms et leurs usages ont été validés par l’utilisateur avant leur inser
 | Variable locale JavaScript | `classeIcone` | Classe Font Awesome associée à la valeur de sexe. |
 | Variable locale JavaScript | `ligne` | Ligne du tableau correspondant à un locataire. |
 | Test Flask | `test_gestion_locataires_page` | Vérifie la route, le contenu et les ressources de la page. |
+
+## Noms validés pour la fiche locataire
+
+Ces noms et leurs usages ont été validés par l’utilisateur avant leur insertion dans le code. Le nom de page retenu est `infos-locataire`, conformément aux règles de nommage.
+
+| Élément | Nom | Usage |
+| --- | --- | --- |
+| Champ métier | `dateNaissance` | Date de naissance facultative dans la BDD, le DTO, le DAO, le JSON et le formulaire ; stockée en AAAA-MM-JJ et affichée en JJ/MM/AAAA. |
+| Variable Python | `colonnesLocataire` | Colonnes de la table locataire inspectées pour migrer les bases existantes. |
+| Page et ressources | `infos-locataire` | Nom commun du template HTML, de la feuille CSS et du script JavaScript de la fiche. |
+| Route Flask | `infosLocataire` | Fonction qui expose la fiche locataire. |
+| Route API | `get_locataire` | Fonction qui renvoie un locataire par son identifiant. |
+| Fonction JavaScript | `chargerInfosLocataire` | Charge et affiche les informations du locataire sélectionné. |
+| Identifiant HTML | `statut-infos-locataire` | Message de chargement ou d’erreur de la fiche. |
+| Identifiant HTML | `infos-locataire` | Conteneur des informations affiché après le chargement. |
+| Identifiant HTML | `titre-identite-locataire` | Titre de la box Identité et libellé de sa région. |
+| Identifiant HTML | `titre-contact-locataire` | Titre de la box Contact et libellé de sa région. |
+| Identifiant HTML | `titre-photo-locataire` | Titre de la box Photo et libellé de sa région. |
+| Identifiant HTML | `titre-location-locataire` | Titre de la box Location et libellé de sa région. |
+| Identifiant HTML | `info-locataire-prenom` | Valeur du prénom dans la box Identité. |
+| Identifiant HTML | `info-locataire-date-naissance` | Date de naissance formatée dans la box Identité. |
+| Identifiant HTML | `IPT-locataire-date-naissance` | Champ de saisie de la date dans le formulaire d’ajout existant. |
+| Attribut HTML | `data-url-infos-locataire` | URL de la fiche générée avec `url_for` et utilisée par les lignes du tableau. |
+| Variable JavaScript | `infosLocataire` | Référence vers le conteneur des informations du locataire. |
+| Variable JavaScript | `infoLocatairePrenom` | Référence vers la valeur du prénom. |
+| Variable JavaScript | `infoLocataireDateNaissance` | Référence vers la date de naissance formatée. |
+| Classe CSS | `photo-locataire` | Emplacement réservé à la future photo du locataire. |
+| Test Flask | `test_locataire_get_api` | Vérifie la lecture d’un locataire par son identifiant. |
+| Test Flask | `test_infos_locataire_page` | Vérifie la route, les boxes et les ressources de la fiche. |
+| Test DAO | `test_migration_adds_date_naissance` | Vérifie l’ajout de la date à une base locataire existante. |

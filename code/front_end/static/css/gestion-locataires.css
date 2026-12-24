@@ -5,3 +5,12 @@
 .contenu-central .titre-box {
     margin-bottom: 1rem;
 }
+
+#table-locataires tbody tr.is-clickable {
+    cursor: pointer;
+}
+
+#table-locataires tbody tr.is-clickable:focus-visible {
+    outline: 3px solid #315efb;
+    outline-offset: -3px;
+}

@@ -16,7 +16,7 @@
                 <h2 id="titre-liste-locataires" class="titre-box title is-4">Liste des locataires</h2>
                 <p id="statut-locataires" class="status" role="status" aria-live="polite">Chargement des locataires…</p>
                 <div class="table-container">
-                    <table id="table-locataires" class="table is-fullwidth is-striped is-hoverable" hidden>
+                    <table id="table-locataires" class="table is-fullwidth is-striped is-hoverable" data-url-infos-locataire="{{ url_for('page.infosLocataire') }}" hidden>
                         <thead>
                             <tr>
                                 <th scope="col">Identifiant BDD</th>

@@ -31,6 +31,15 @@ def gestionLocataires():
     )
 
 
+@pageBlueprint.get("/infos-locataire.html")
+def infosLocataire():
+    return render_template(
+        "infos-locataire.html",
+        pageTitle="Informations du locataire",
+        pageSubtitle="Consultez les informations personnelles et les locations du locataire.",
+    )
+
+
 @pageBlueprint.get("/infobien.html")
 def infobien():
     propertyId = request.args.get("id")

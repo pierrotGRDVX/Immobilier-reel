@@ -40,11 +40,23 @@ class AppTest(unittest.TestCase):
             )
         return curseur.lastrowid
 
-    def create_locataire(self, nom="Dupont", prenom="Jean", sexe="M", telephone="0612345678", email="jean.dupont@example.com"):
+    def create_locataire(
+        self,
+        nom="Dupont",
+        prenom="Jean",
+        sexe="M",
+        telephone="0612345678",
+        email="jean.dupont@example.com",
+        dateNaissance=None,
+    ):
         with self.app.extensions["locataire_dao"].connect() as connection:
             curseur = connection.execute(
-                "INSERT INTO locataire (nom, prenom, sexe, telephone, email) VALUES (?, ?, ?, ?, ?)",
-                (nom, prenom, sexe, telephone, email),
+                """
+                INSERT INTO locataire (
+                    nom, prenom, dateNaissance, sexe, telephone, email
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (nom, prenom, dateNaissance, sexe, telephone, email),
             )
         return curseur.lastrowid
 
@@ -89,6 +101,8 @@ class AppTest(unittest.TestCase):
         self.assertIn(b"id=\"locataire-form\"", response.data)
         self.assertIn(b"id=\"locataire-nom\"", response.data)
         self.assertIn(b"id=\"locataire-prenom\"", response.data)
+        self.assertIn(b"id=\"IPT-locataire-date-naissance\"", response.data)
+        self.assertIn(b"name=\"dateNaissance\"", response.data)
         self.assertIn(b"id=\"locataire-sexe\"", response.data)
         self.assertIn(b"id=\"locataire-telephone\"", response.data)
         self.assertIn(b"id=\"locataire-email\"", response.data)
@@ -103,6 +117,7 @@ class AppTest(unittest.TestCase):
             self.assertIn(b"/infobien.html?id=", scriptResponse.data)
             self.assertIn(b"enregistrerGestionnaire", scriptResponse.data)
             self.assertIn(b"enregistrerLocataire", scriptResponse.data)
+            self.assertIn(b"dateNaissance", scriptResponse.data)
 
     def test_ajouterbien_page_links_matching_javascript(self):
         response = self.client.get("/ajouterbien.html")
@@ -276,6 +291,7 @@ class AppTest(unittest.TestCase):
         self.assertIn('href="/gestionbien.html"', page)
         self.assertIn('id="statut-locataires"', page)
         self.assertIn('id="table-locataires"', page)
+        self.assertIn('data-url-infos-locataire="/infos-locataire.html"', page)
         self.assertIn('id="corps-table-locataires"', page)
         self.assertIn("Identifiant BDD", page)
         self.assertIn("Nom", page)
@@ -293,6 +309,10 @@ class AppTest(unittest.TestCase):
         with self.client.get("/static/js/gestion-locataires.js") as scriptResponse:
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"chargerLocataires", scriptResponse.data)
+            self.assertIn(b"dataset.urlInfosLocataire", scriptResponse.data)
+            self.assertIn(b"setAttribute(\"role\", \"link\")", scriptResponse.data)
+            self.assertIn(b"keydown", scriptResponse.data)
+            self.assertIn(b"Enter", scriptResponse.data)
             self.assertIn(b"/api/locataires", scriptResponse.data)
             self.assertIn(b"fa-mars", scriptResponse.data)
             self.assertIn(b"fa-venus", scriptResponse.data)
@@ -302,6 +322,61 @@ class AppTest(unittest.TestCase):
         with self.client.get("/static/css/gestion-locataires.css") as styleResponse:
             self.assertEqual(styleResponse.status_code, 200)
             self.assertIn(b".titre-box", styleResponse.data)
+
+    def test_infos_locataire_page(self):
+        response = self.client.get("/infos-locataire.html")
+
+        self.assertEqual(response.status_code, 200)
+        page = response.get_data(as_text=True)
+        self.assertIn('<h1 class="title">Informations du locataire</h1>', page)
+        self.assertIn('<div class="column contenu-central">', page)
+        self.assertIn('<aside class="column is-one-quarter barre-laterale">', page)
+        self.assertIn('id="statut-infos-locataire"', page)
+        self.assertIn('id="infos-locataire"', page)
+        self.assertIn("Identité", page)
+        self.assertIn("Contact", page)
+        self.assertIn("Photo", page)
+        self.assertIn("Location", page)
+        self.assertIn('id="info-locataire-nom"', page)
+        self.assertIn('id="info-locataire-prenom"', page)
+        self.assertIn('id="info-locataire-date-naissance"', page)
+        self.assertIn('id="info-locataire-sexe"', page)
+        self.assertIn('id="info-locataire-telephone"', page)
+        self.assertIn('id="info-locataire-email"', page)
+        self.assertIn('class="photo-locataire has-text-centered has-text-grey"', page)
+        self.assertEqual(page.count('<section class="box info-box'), 4)
+        self.assertEqual(page.count("Fonctionnalité à venir."), 2)
+        self.assertIn("Retour à la liste des locataires", page)
+        self.assertIn("fontawesome-free@6.7.2", page)
+        self.assertIn("/static/css/infos-locataire.css", page)
+        self.assertIn("/static/js/infos-locataire.js", page)
+        self.assertLess(
+            page.index('id="titre-identite-locataire"'),
+            page.index('id="titre-contact-locataire"'),
+        )
+        self.assertLess(
+            page.index('id="titre-contact-locataire"'),
+            page.index('id="titre-photo-locataire"'),
+        )
+        self.assertLess(
+            page.index('id="titre-photo-locataire"'),
+            page.index('id="titre-location-locataire"'),
+        )
+
+        with self.client.get("/static/js/infos-locataire.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"chargerInfosLocataire", scriptResponse.data)
+            self.assertIn(b"/api/locataires", scriptResponse.data)
+            self.assertIn(b"dateNaissance", scriptResponse.data)
+            self.assertIn(b"document.title", scriptResponse.data)
+            self.assertIn(b"fa-mars", scriptResponse.data)
+            self.assertIn(b"fa-venus", scriptResponse.data)
+            self.assertIn(b"fa-circle-question", scriptResponse.data)
+
+        with self.client.get("/static/css/infos-locataire.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
+            self.assertIn(b".photo-locataire", styleResponse.data)
+            self.assertIn(b".info-list", styleResponse.data)
 
     def test_base_hero_and_tabs(self):
         expectedPages = {
@@ -333,6 +408,11 @@ class AppTest(unittest.TestCase):
             "/gestion-locataires.html": (
                 "Gestion des Locataires",
                 "Consultez la liste des locataires de la plateforme.",
+                "Locataires",
+            ),
+            "/infos-locataire.html": (
+                "Informations du locataire",
+                "Consultez les informations personnelles et les locations du locataire.",
                 "Locataires",
             ),
         }
@@ -546,6 +626,7 @@ class AppTest(unittest.TestCase):
         locataireData = {
             "nom": "Dupont",
             "prenom": "Jean",
+            "dateNaissance": "2000-01-31",
             "sexe": "M",
             "telephone": "0612345678",
             "email": "jean.dupont@example.com",
@@ -560,6 +641,7 @@ class AppTest(unittest.TestCase):
                 "id": 1,
                 "nom": "Dupont",
                 "prenom": "Jean",
+                "dateNaissance": "2000-01-31",
                 "sexe": "M",
                 "telephone": "0612345678",
                 "email": "jean.dupont@example.com",
@@ -585,9 +667,33 @@ class AppTest(unittest.TestCase):
         self.assertEqual(
             response.get_json(),
             [
-                {"id": durandId, "nom": "Durand", "prenom": "Alice", "sexe": "F", "telephone": "0622222222", "email": "alice.durand@example.com"},
-                {"id": martinId, "nom": "Martin", "prenom": "Bob", "sexe": "M", "telephone": "0611111111", "email": "bob.martin@example.com"},
+                {"id": durandId, "nom": "Durand", "prenom": "Alice", "dateNaissance": None, "sexe": "F", "telephone": "0622222222", "email": "alice.durand@example.com"},
+                {"id": martinId, "nom": "Martin", "prenom": "Bob", "dateNaissance": None, "sexe": "M", "telephone": "0611111111", "email": "bob.martin@example.com"},
             ],
+        )
+
+    def test_locataire_get_api(self):
+        locataireId = self.create_locataire(dateNaissance="1990-05-20")
+
+        response = self.client.get(f"/api/locataires/{locataireId}")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.get_json(),
+            {
+                "id": locataireId,
+                "nom": "Dupont",
+                "prenom": "Jean",
+                "dateNaissance": "1990-05-20",
+                "sexe": "M",
+                "telephone": "0612345678",
+                "email": "jean.dupont@example.com",
+            },
+        )
+        self.assertEqual(self.client.get("/api/locataires/999").status_code, 404)
+        self.assertEqual(
+            self.client.get("/api/locataires/999").get_json(),
+            {"error": "Locataire introuvable."},
         )
 
     def test_missing_locataire_payload_returns_400(self):

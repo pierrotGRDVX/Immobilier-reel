@@ -9,6 +9,7 @@ class LocataireDTOTest(unittest.TestCase):
             id=1,
             nom="  Dupont  ",
             prenom="  Jean  ",
+            dateNaissance="  2000-01-31  ",
             sexe="  M  ",
             telephone="  0612345678  ",
             email="  jean.dupont@example.com  ",
@@ -16,6 +17,7 @@ class LocataireDTOTest(unittest.TestCase):
 
         self.assertEqual(locataireDTO.nom, "Dupont")
         self.assertEqual(locataireDTO.prenom, "Jean")
+        self.assertEqual(locataireDTO.dateNaissance, "2000-01-31")
         self.assertEqual(locataireDTO.sexe, "M")
         self.assertEqual(locataireDTO.telephone, "0612345678")
         self.assertEqual(locataireDTO.email, "jean.dupont@example.com")
@@ -25,6 +27,7 @@ class LocataireDTOTest(unittest.TestCase):
                 "id": 1,
                 "nom": "Dupont",
                 "prenom": "Jean",
+                "dateNaissance": "2000-01-31",
                 "sexe": "M",
                 "telephone": "0612345678",
                 "email": "jean.dupont@example.com",
@@ -43,6 +46,7 @@ class LocataireDTOTest(unittest.TestCase):
         )
 
         self.assertIsNone(locataireDTO.id)
+        self.assertIsNone(locataireDTO.dateNaissance)
         self.assertEqual(locataireDTO.nom, "Dupont")
         self.assertEqual(locataireDTO.prenom, "Jean")
 
@@ -59,6 +63,9 @@ class LocataireDTOTest(unittest.TestCase):
             {"id": 1, "nom": "Dupont", "prenom": "Jean", "sexe": " ", "telephone": "0612345678", "email": "jean@example.com"},
             {"id": 1, "nom": "Dupont", "prenom": "Jean", "sexe": "M", "telephone": "", "email": "jean@example.com"},
             {"id": 1, "nom": "Dupont", "prenom": "Jean", "sexe": "M", "telephone": "0612345678", "email": " "},
+            {"id": 1, "nom": "Dupont", "prenom": "Jean", "dateNaissance": "31/01/2000", "sexe": "M", "telephone": "0612345678", "email": "jean@example.com"},
+            {"id": 1, "nom": "Dupont", "prenom": "Jean", "dateNaissance": "2023-02-30", "sexe": "M", "telephone": "0612345678", "email": "jean@example.com"},
+            {"id": 1, "nom": "Dupont", "prenom": "Jean", "dateNaissance": "2000-1-01", "sexe": "M", "telephone": "0612345678", "email": "jean@example.com"},
         )
 
         for fields in invalidValues:
