@@ -28,7 +28,9 @@ La convention de `variables.md` reste applicable à toutes les variables, foncti
 | Route Flask | `code/routage/app.py` | Exposer le template avec `render_template`. |
 | Tests de la page | `code/tests/` | Couvrir la route, le contenu et les ressources associés. |
 
-Le nom `<nom>` doit être écrit en minuscules, sans accents, sans espaces ni caractères spéciaux. Lorsque plusieurs mots sont nécessaires, ils doivent être séparés par des tirets, par exemple `detail-bien.html`, `detail-bien.css` et `detail-bien.js`.
+Le nom `<nom>` des fichiers HTML et JavaScript doit commencer chaque mot par une majuscule. Lorsque le nom comporte plusieurs mots, ceux-ci doivent être séparés par un underscore (`_`), par exemple `Detail_Bien.html` et `Detail_Bien.js`. Un mot peut être raccourci si son sens reste clair, par exemple `Gest_Bien.html` et `Gest_Bien.js` pour « Gestion Bien ». Les noms restent sans accents, sans espaces ni caractères spéciaux autres que `_`.
+
+Le nom de chaque fichier HTML ou JavaScript doit être proposé à l’utilisateur avant sa création. La feuille de style associée reprend exactement le même nom que le template.
 
 Chaque page doit être associée à un script portant exactement le même nom, conformément au `README.md`. Une feuille de style portant le même nom est requise lorsque la page possède des styles spécifiques. Le template `base.html` est un template commun, pas une page autonome : il ne doit ni avoir de route propre ni être soumis à cette association de fichiers.
 
