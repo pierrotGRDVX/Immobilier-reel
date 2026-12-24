@@ -40,6 +40,22 @@ Les identifiants doivent utiliser l’alphabet latin sans accents, sans espaces 
 
 Les noms comme `data`, `value`, `temp`, `flag` ou `object` sont interdits lorsqu’ils ne précisent pas la nature de la donnée. Les noms d’une seule lettre sont réservés aux index ou compteurs de boucle à portée très limitée.
 
+## Champs du formulaire d’adresse
+
+Le template réutilisable `code/front_end/templates/templates situationel/popup-adresse.html` utilise les champs suivants :
+
+| Nom du champ | Identifiant HTML | Usage |
+| --- | --- | --- |
+| `numeroRue` | `IPTNumeroRue` | Numéro de rue facultatif, pouvant contenir une mention comme « bis ». |
+| `nomRue` | `IPTNomRue` | Nom de la rue obligatoire. |
+| `codePostal` | `IPTCodePostal` | Code postal obligatoire de cinq chiffres, saisi comme texte pour conserver les zéros initiaux. |
+| `ville` | `IPTVille` | Nom de la ville obligatoire. |
+| `complementAdresse1` | `IPTComplementAdresse1` | Premier complément d’adresse facultatif, par exemple une résidence. |
+| `complementAdresse2` | `IPTComplementAdresse2` | Deuxième complément d’adresse facultatif, par exemple un bâtiment et un appartement. |
+| `complementAdresse3` | `IPTComplementAdresse3` | Troisième complément d’adresse facultatif pour toute autre précision. |
+
+La correspondance de ces champs avec l’API et la base de données sera définie lors de l’implémentation de leur enregistrement.
+
 ## Exemples
 
 | À éviter | À privilégier | Raison |

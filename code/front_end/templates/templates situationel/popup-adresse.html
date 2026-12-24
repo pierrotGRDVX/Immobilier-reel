@@ -1,0 +1,129 @@
+<div id="popup-adresse" class="modal" aria-hidden="true">
+    <div class="modal-background js-fermer-modale" aria-hidden="true"></div>
+    <form
+        id="formulaire-adresse"
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titre-popup-adresse"
+    >
+        <header class="modal-card-head">
+            <h2 id="titre-popup-adresse" class="modal-card-title">Nouvelle adresse</h2>
+            <button
+                class="delete js-fermer-modale"
+                type="button"
+                aria-label="Fermer la fenêtre"
+            ></button>
+        </header>
+        <div class="modal-card-body">
+            <div class="field">
+                <label class="label" for="IPTNumeroRue">Numéro de rue</label>
+                <div class="control">
+                    <input
+                        id="IPTNumeroRue"
+                        name="numeroRue"
+                        class="input"
+                        type="text"
+                        maxlength="20"
+                        placeholder="3 bis"
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="IPTNomRue">Nom de la rue</label>
+                <div class="control">
+                    <input
+                        id="IPTNomRue"
+                        name="nomRue"
+                        class="input"
+                        type="text"
+                        maxlength="160"
+                        placeholder="rue de l’exemple"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="IPTCodePostal">Code postal</label>
+                <div class="control">
+                    <input
+                        id="IPTCodePostal"
+                        name="codePostal"
+                        class="input"
+                        type="text"
+                        inputmode="numeric"
+                        pattern="[0-9]{5}"
+                        minlength="5"
+                        maxlength="5"
+                        autocomplete="postal-code"
+                        placeholder="49000"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="IPTVille">Ville</label>
+                <div class="control">
+                    <input
+                        id="IPTVille"
+                        name="ville"
+                        class="input"
+                        type="text"
+                        maxlength="120"
+                        autocomplete="address-level2"
+                        placeholder="Angers"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="IPTComplementAdresse1">Complément d’adresse 1</label>
+                <div class="control">
+                    <input
+                        id="IPTComplementAdresse1"
+                        name="complementAdresse1"
+                        class="input"
+                        type="text"
+                        maxlength="240"
+                        placeholder="Résidence Contes de Flandres"
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="IPTComplementAdresse2">Complément d’adresse 2</label>
+                <div class="control">
+                    <input
+                        id="IPTComplementAdresse2"
+                        name="complementAdresse2"
+                        class="input"
+                        type="text"
+                        maxlength="240"
+                        placeholder="BAT A - app303"
+                    >
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="label" for="IPTComplementAdresse3">Complément d’adresse 3</label>
+                <div class="control">
+                    <input
+                        id="IPTComplementAdresse3"
+                        name="complementAdresse3"
+                        class="input"
+                        type="text"
+                        maxlength="240"
+                        placeholder="Tout autre renseignement"
+                    >
+                </div>
+            </div>
+        </div>
+        <footer class="modal-card-foot">
+            <button class="button is-primary" type="submit">Enregistrer</button>
+        </footer>
+    </form>
+</div>
