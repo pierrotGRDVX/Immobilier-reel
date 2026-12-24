@@ -84,3 +84,30 @@ Avant de valider toute création ou modification d’une variable :
 - [ ] Les tests et la documentation concernés ont été mis à jour.
 
 Tous les points applicables doivent être validés lors de la revue de code.
+
+## Noms validés pour la page Gestion des locataires
+
+Ces noms et leurs usages ont été validés par l’utilisateur avant leur insertion dans le code.
+
+| Élément | Nom | Usage |
+| --- | --- | --- |
+| Page et ressources | `gestion-locataires` | Nom commun du template HTML, de la feuille CSS et du script JavaScript. |
+| Route Flask | `gestionLocataires` | Fonction qui expose et rend la page de gestion des locataires. |
+| Identifiant HTML | `titre-liste-locataires` | Titre de la box « Liste des locataires » et libellé de sa région. |
+| Identifiant HTML | `statut-locataires` | Message de chargement, de liste vide ou d’erreur. |
+| Identifiant HTML | `table-locataires` | Tableau des locataires manipulé par le script. |
+| Identifiant HTML | `corps-table-locataires` | Corps du tableau dans lequel les lignes sont insérées. |
+| Constante JavaScript | `locatairesTable` | Référence vers le tableau des locataires. |
+| Constante JavaScript | `locatairesTableBody` | Référence vers le corps du tableau des locataires. |
+| Fonction JavaScript | `chargerLocataires` | Charge les locataires via l’API et gère tous les états de la liste. |
+| Fonction JavaScript | `creerCellule` | Crée une cellule de tableau contenant un texte. |
+| Paramètre JavaScript | `texte` | Contenu textuel à insérer dans une cellule. |
+| Variable locale JavaScript | `cellule` | Cellule de tableau en cours de création. |
+| Fonction JavaScript | `creerCelluleSexe` | Crée la cellule contenant l’icône et le libellé accessible du sexe. |
+| Paramètre JavaScript | `sexe` | Valeur de sexe renvoyée par l’API pour un locataire. |
+| Variable locale JavaScript | `icone` | Icône Font Awesome représentant le sexe. |
+| Variable locale JavaScript | `texteCache` | Libellé du sexe réservé aux lecteurs d’écran. |
+| Variable locale JavaScript | `libelleSexe` | Texte accessible associé à la valeur de sexe. |
+| Variable locale JavaScript | `classeIcone` | Classe Font Awesome associée à la valeur de sexe. |
+| Variable locale JavaScript | `ligne` | Ligne du tableau correspondant à un locataire. |
+| Test Flask | `test_gestion_locataires_page` | Vérifie la route, le contenu et les ressources de la page. |

@@ -262,6 +262,44 @@ class AppTest(unittest.TestCase):
             self.assertEqual(scriptResponse.status_code, 200)
             self.assertIn(b"pageStatus", scriptResponse.data)
 
+    def test_gestion_locataires_page(self):
+        response = self.client.get("/gestion-locataires.html")
+
+        self.assertEqual(response.status_code, 200)
+        page = response.get_data(as_text=True)
+        self.assertIn('<div class="column contenu-central">', page)
+        self.assertIn('<aside class="column is-one-quarter barre-laterale">', page)
+        self.assertIn('<section class="box" aria-labelledby="titre-liste-locataires">', page)
+        self.assertIn("Liste des locataires", page)
+        self.assertIn('id="statut-locataires"', page)
+        self.assertIn('id="table-locataires"', page)
+        self.assertIn('id="corps-table-locataires"', page)
+        self.assertIn("Identifiant BDD", page)
+        self.assertIn("Nom", page)
+        self.assertIn("Prénom", page)
+        self.assertIn("Sexe", page)
+        self.assertEqual(page.count("<th scope="), 4)
+        self.assertIn("fontawesome-free@6.7.2", page)
+        self.assertIn("/static/css/gestion-locataires.css", page)
+        self.assertIn("/static/js/gestion-locataires.js", page)
+        self.assertLess(
+            page.index('<div class="column contenu-central">'),
+            page.index('<section class="box"'),
+        )
+
+        with self.client.get("/static/js/gestion-locataires.js") as scriptResponse:
+            self.assertEqual(scriptResponse.status_code, 200)
+            self.assertIn(b"chargerLocataires", scriptResponse.data)
+            self.assertIn(b"/api/locataires", scriptResponse.data)
+            self.assertIn(b"fa-mars", scriptResponse.data)
+            self.assertIn(b"fa-venus", scriptResponse.data)
+            self.assertIn(b"fa-circle-question", scriptResponse.data)
+            self.assertIn(b"textContent", scriptResponse.data)
+
+        with self.client.get("/static/css/gestion-locataires.css") as styleResponse:
+            self.assertEqual(styleResponse.status_code, 200)
+            self.assertIn(b".titre-box", styleResponse.data)
+
     def test_base_hero_and_tabs(self):
         expectedPages = {
             "/": (
@@ -289,6 +327,11 @@ class AppTest(unittest.TestCase):
                 "Cette page permettra de gérer les propriétaires de la plateforme.",
                 "Propriétaire",
             ),
+            "/gestion-locataires.html": (
+                "Gestion des locataires",
+                "Consultez la liste des locataires de la plateforme.",
+                "Locataires",
+            ),
         }
         for path, (pageTitle, pageSubtitle, activeLabel) in expectedPages.items():
             with self.subTest(path=path):
@@ -301,7 +344,7 @@ class AppTest(unittest.TestCase):
                 self.assertIn("/static/css/base.css", page)
                 self.assertIn(f'<h1 class="title">{pageTitle}</h1>', page)
                 self.assertIn(f'<p class="subtitle">{pageSubtitle}</p>', page)
-                for label in ("Accueil", "Bien", "Propriétaire"):
+                for label in ("Accueil", "Bien", "Propriétaire", "Locataires"):
                     self.assertIn(f">{label}</a></li>", page)
                 self.assertEqual(page.count("is-active"), 1)
                 self.assertIsNotNone(re.search(

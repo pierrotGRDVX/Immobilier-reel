@@ -1,0 +1,7 @@
+.contenu-central {
+    min-width: 0;
+}
+
+.contenu-central .titre-box {
+    margin-bottom: 1rem;
+}

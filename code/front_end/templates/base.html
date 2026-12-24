@@ -29,6 +29,7 @@
                         <li class="{{ 'is-active' if activeTab | default('') == 'accueil' else '' }}"><a href="{{ url_for('page.accueil') }}">Accueil</a></li>
                         <li class="{{ 'is-active' if activeTab | default('') == 'gestionbien' else '' }}"><a href="{{ url_for('page.gestionbien') }}">Bien</a></li>
                         <li class="{{ 'is-active' if activeTab | default('') == 'proprietaire' else '' }}"><a href="{{ url_for('page.proprio') }}">Propriétaire</a></li>
+                        <li class="{{ 'is-active' if activeTab | default('') == 'locataires' else '' }}"><a href="{{ url_for('page.gestionLocataires') }}">Locataires</a></li>
                     </ul>
                 </div>
             </nav>

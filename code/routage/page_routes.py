@@ -22,6 +22,15 @@ def gestionbien():
     )
 
 
+@pageBlueprint.get("/gestion-locataires.html")
+def gestionLocataires():
+    return render_template(
+        "gestion-locataires.html",
+        pageTitle="Gestion des locataires",
+        pageSubtitle="Consultez la liste des locataires de la plateforme.",
+    )
+
+
 @pageBlueprint.get("/infobien.html")
 def infobien():
     propertyId = request.args.get("id")
