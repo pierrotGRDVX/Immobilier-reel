@@ -1,0 +1,51 @@
+{% extends "Base.html" %}
+{% set activeTab = "gestionbien" %}
+
+{% block title %}Nouvelle Intervention | Immobilier-reel{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/Nouvelle_Intervention.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="columns">
+        <aside class="barre-laterale column is-one-quarter">
+            <nav class="menu" aria-label="Navigation des interventions">
+                <p class="menu-label">Gestion des biens</p>
+                <a class="button is-light is-fullwidth" href="{{ url_for('page.gestionbien') }}">Retour à la gestion des biens</a>
+            </nav>
+        </aside>
+        <div class="contenu-central column">
+            <form id="formulaire-intervention" class="columns">
+                <section class="column box" aria-labelledby="bien-title">
+                    <h2 id="bien-title" class="titre-box">Bien</h2>
+                    <label class="label" for="SLT_bien">Bien concerné</label>
+                    <div class="select is-fullwidth">
+                        <select id="SLT_bien" name="bienId" required disabled>
+                            <option value="">Chargement des biens…</option>
+                        </select>
+                    </div>
+                    <p id="bien-status" class="help" role="status" aria-live="polite">Chargement des biens…</p>
+                </section>
+
+                <section class="column box" aria-labelledby="intervention-title">
+                    <h2 id="intervention-title" class="titre-box">Intervention</h2>
+                    <label class="label" for="SLT_type_intervention">Intervention effectuée</label>
+                    <div class="select is-fullwidth">
+                        <select id="SLT_type_intervention" name="typeIntervention" required disabled>
+                            <option value="">Chargement des interventions…</option>
+                        </select>
+                    </div>
+                    <p id="intervention-status" class="help" role="status" aria-live="polite">Chargement des interventions…</p>
+                </section>
+            </form>
+            <noscript><p class="notification is-warning">JavaScript est nécessaire pour charger les biens et les types d’intervention.</p></noscript>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/Nouvelle_Intervention.js') }}" defer></script>
+{% endblock %}

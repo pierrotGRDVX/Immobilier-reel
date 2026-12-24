@@ -23,7 +23,7 @@ class AdresseDTO:
         ):
             raise ValueError("villeId doit être un entier strictement positif.")
         object.__setattr__(self, "nomRue", self._required_string(self.nomRue, "nomRue"))
-        object.__setattr__(self, "numeroRue", self._required_string(self.numeroRue, "numeroRue"))
+        object.__setattr__(self, "numeroRue", self._optional_string(self.numeroRue, "numeroRue"))
         object.__setattr__(self, "complement", self._optional_string(self.complement, "complement"))
 
     @classmethod
@@ -36,7 +36,7 @@ class AdresseDTO:
                 id=data.get("id"),
                 villeId=data["villeId"],
                 nomRue=data["nomRue"],
-                numeroRue=data["numeroRue"],
+                numeroRue=data.get("numeroRue", ""),
                 complement=data.get("complement", ""),
             )
         except KeyError as error:

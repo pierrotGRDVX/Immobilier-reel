@@ -5,13 +5,13 @@ const VILLES_API_URL = "/api/villes";
 const ADRESSES_API_URL = "/api/adresses";
 const PROPRIOS_API_URL = "/api/proprios";
 const ASSURANCES_API_URL = "/api/assurances";
-const propertyForm = document.querySelector("#property-form");
+const propertyForm = document.querySelector("#formulaire-bien");
 const boutonEnregistrementGlobal = document.querySelector("#enregistrement-global");
 const enregistrementGlobalStatus = document.querySelector("#enregistrementGlobalStatus");
-const adresseBienSelect = document.querySelector("#adresseBienId");
+const adresseBienSelect = document.querySelector("#SLT_adresse_bien");
 const adresseBienStatus = document.querySelector("#adresseBienStatus");
-const hasGarage = document.querySelector("#hasGarage");
-const hasGarageFerme = document.querySelector("#hasGarageFerme");
+const hasGarage = document.querySelector("#IPT_garage");
+const hasGarageFerme = document.querySelector("#IPT_garage_ferme");
 const typesBienFieldset = document.querySelector("#types-bien-fieldset");
 const typesBienList = document.querySelector("#types-bien-list");
 const typesBienStatus = document.querySelector("#types-bien-status");
@@ -20,14 +20,14 @@ const typesUtilisationList = document.querySelector("#types-utilisation-list");
 const typesUtilisationStatus = document.querySelector("#types-utilisation-status");
 const adresseModal = document.querySelector("#adresse-modal");
 const adresseForm = document.querySelector("#adresse-form");
-const villeSelect = document.querySelector("#villeId");
+const villeSelect = document.querySelector("#SLT_ville");
 const adresseFormStatus = document.querySelector("#adresse-form-status");
 const adresseStatus = document.querySelector("#adresse-status");
 const ouvrirAdresseModalButton = document.querySelector("#ouvrir-adresse-modal");
 const boutonFermeture = document.querySelector("#fermer-adresse-modal");
 const boutonsFermeture = document.querySelectorAll(".js-fermer-modale");
 const assuranceForm = document.querySelector("#assurance-form");
-const proprioSelect = document.querySelector("#personneId");
+const proprioSelect = document.querySelector("#SLT_personne");
 const proprioStatus = document.querySelector("#proprioStatus");
 const adresseSubmitButton = adresseForm.querySelector("button[type='submit']");
 const popupVille = document.querySelector("#popupVille");
@@ -104,9 +104,9 @@ async function chargerTypesBien() {
         const typesBien = await readResponse(reponse);
         typesBienList.replaceChildren();
         typesBien.forEach((typeBien) => {
-            const radioId = `type-bien-${typeBien.id}`;
+            const radioId = `RDO_type_bien_${typeBien.id}`;
             const label = document.createElement("label");
-            label.className = "radio-option";
+            label.className = "radio";
             label.htmlFor = radioId;
 
             const radio = document.createElement("input");
@@ -140,9 +140,9 @@ async function chargerTypesUtilisation() {
         const typesUtilisation = await readResponse(reponse);
         typesUtilisationList.replaceChildren();
         typesUtilisation.forEach((typeUtilisation) => {
-            const radioId = `type-utilisation-${typeUtilisation.id}`;
+            const radioId = `RDO_type_utilisation_${typeUtilisation.id}`;
             const label = document.createElement("label");
-            label.className = "radio-option";
+            label.className = "radio";
             label.htmlFor = radioId;
 
             const radio = document.createElement("input");

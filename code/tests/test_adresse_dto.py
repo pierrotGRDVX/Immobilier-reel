@@ -60,6 +60,11 @@ class AdresseDTOTest(unittest.TestCase):
 
         self.assertEqual(adresseDTO.complement, "")
 
+        del self.adresseData["numeroRue"]
+        adresseDTO = AdresseDTO.from_dict(self.adresseData)
+
+        self.assertEqual(adresseDTO.numeroRue, "")
+
     def test_missing_required_field_is_rejected(self):
         del self.adresseData["nomRue"]
 
@@ -71,7 +76,7 @@ class AdresseDTOTest(unittest.TestCase):
             ("villeId", 0),
             ("villeId", True),
             ("nomRue", " "),
-            ("numeroRue", ""),
+            ("numeroRue", None),
             ("complement", None),
         )
 
