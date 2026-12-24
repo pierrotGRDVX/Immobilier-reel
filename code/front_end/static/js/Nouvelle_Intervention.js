@@ -1,8 +1,8 @@
 const PROPERTY_API_URL = "/api/properties";
 const TYPE_INTERVENTION_API_URL = "/api/types-intervention";
-const bienSelect = document.querySelector("#bienId");
+const bienSelect = document.querySelector("#SLT_bien");
 const bienStatus = document.querySelector("#bien-status");
-const typeInterventionSelect = document.querySelector("#typeIntervention");
+const typeInterventionSelect = document.querySelector("#SLT_type_intervention");
 const typeInterventionStatus = document.querySelector("#intervention-status");
 
 async function readResponse(response) {

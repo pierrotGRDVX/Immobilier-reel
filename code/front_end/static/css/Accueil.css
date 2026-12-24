@@ -1,0 +1,17 @@
+form {
+    display: grid;
+    gap: 0.65rem;
+}
+
+#liste-biens {
+    margin: 0;
+    list-style: none;
+}
+
+#liste-biens .box {
+    height: 100%;
+}
+
+#liste-biens .title {
+    margin-bottom: 0.5rem;
+}

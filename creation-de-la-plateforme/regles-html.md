@@ -14,7 +14,7 @@ La convention de `variables.md` reste applicable à toutes les variables, foncti
 4. **Préfixer les identifiants des éléments utilisés par les scripts selon leur type** : les `box` Bulma doivent commencer par `box`, les `input` par `IPT`, les `select` par `SLT`, les `textarea` par `TXT` et les boutons radio (`input type="radio"`) par `RDO`. Le reste de l’identifiant doit respecter les règles de nécessité et de compréhensibilité définies ci-dessus.
 5. **Identifier les titres de box pour leur formatage CSS** : lorsqu’une `box` Bulma contient un titre décrivant son contenu, ce titre doit être nommé « titre box » et porter la classe `titre-box`, afin que le CSS associé puisse lui appliquer un formatage spécial.
 6. **Structurer chaque page en trois éléments** :
-   - **En-tête** : il est constitué par le template `base.html` ;
+   - **En-tête** : il est constitué par le template `Base.html` ;
    - **Contenu central** : l’élément central est désigné par « contenu central » et porte la classe `contenu-central` ;
    - **Barre latérale** : l’élément latéral est désigné par « barre latérale » et porte la classe `barre-laterale`.
 
@@ -32,7 +32,7 @@ Le nom `<nom>` des fichiers HTML et JavaScript doit commencer chaque mot par une
 
 Le nom de chaque fichier HTML ou JavaScript doit être proposé à l’utilisateur avant sa création. La feuille de style associée reprend exactement le même nom que le template.
 
-Chaque page doit être associée à un script portant exactement le même nom, conformément au `README.md`. Une feuille de style portant le même nom est requise lorsque la page possède des styles spécifiques. Le template `base.html` est un template commun, pas une page autonome : il ne doit ni avoir de route propre ni être soumis à cette association de fichiers.
+Chaque page doit être associée à un script portant exactement le même nom, conformément au `README.md`. Une feuille de style portant le même nom est requise lorsque la page possède des styles spécifiques. Le template `Base.html` est un template commun, pas une page autonome : il ne doit ni avoir de route propre ni être soumis à cette association de fichiers.
 
 ## Route et rendu Flask
 
@@ -44,18 +44,18 @@ Chaque page doit être associée à un script portant exactement le même nom, c
 
 ## Utilisation du template commun
 
-Toute nouvelle page ou page refondue doit hériter de `code/front_end/templates/base.html` avec `{% extends "base.html" %}`.
+Toute nouvelle page ou page refondue doit hériter de `code/front_end/templates/Base.html` avec `{% extends "Base.html" %}`.
 
 - Le bloc `title` définit le titre propre à la page.
 - Le bloc `styles` contient les liens vers ses feuilles de style.
 - Le bloc `content` contient son contenu principal.
 - Le bloc `scripts` contient ses scripts.
 
-Le template enfant ne doit pas dupliquer le `<!doctype html>`, l’élément `<html>`, le `<head>`, l’en-tête ou la navigation fournis par `base.html`. Il définit le contenu central et la barre latérale sans dupliquer la structure commune. Une modification du template commun doit être revue pour toutes les pages qui en héritent.
+Le template enfant ne doit pas dupliquer le `<!doctype html>`, l’élément `<html>`, le `<head>`, l’en-tête ou la navigation fournis par `Base.html`. Il définit le contenu central et la barre latérale sans dupliquer la structure commune. Une modification du template commun doit être revue pour toutes les pages qui en héritent.
 
 ## Structure HTML et contenu
 
-1. **Conserver un document français valide** : `base.html` doit conserver `<!doctype html>`, `<html lang="fr">`, l’encodage `utf-8` et la balise `viewport` adaptée aux écrans mobiles.
+1. **Conserver un document français valide** : `Base.html` doit conserver `<!doctype html>`, `<html lang="fr">`, l’encodage `utf-8` et la balise `viewport` adaptée aux écrans mobiles.
 2. **Donner un titre unique et explicite** : chaque page doit avoir un `<title>` distinct, de préférence sous la forme `Nom de la page | Immobilier-reel`.
 3. **Utiliser une hiérarchie de titres cohérente** : la page doit contenir un seul `<h1>` principal ; les `<h2>`, `<h3>` et niveaux suivants doivent décrire les sections sans sauter de niveau pour obtenir un effet visuel.
 4. **Privilégier les éléments sémantiques** : utiliser `header`, `nav`, `main`, `section`, `article`, `form` ou `footer` selon leur rôle au lieu de remplacer systématiquement ces éléments par des `div`.
@@ -117,11 +117,11 @@ python3 -m unittest discover -s code/tests -t code -v
 - [ ] Tous les noms choisis sont compréhensibles par un utilisateur français.
 - [ ] Les identifiants des éléments utilisés par les scripts commencent par `box`, `IPT`, `SLT`, `TXT` ou `RDO` selon leur type.
 - [ ] Tout titre décrivant le contenu d’une box porte la classe `titre-box` pour son formatage CSS spécifique.
-- [ ] Chaque page comporte l’en-tête de `base.html`, le contenu central `contenu-central` et la barre latérale `barre-laterale`.
+- [ ] Chaque page comporte l’en-tête de `Base.html`, le contenu central `contenu-central` et la barre latérale `barre-laterale`.
 - [ ] Le template, le script et les styles respectent les emplacements et les règles de nommage.
 - [ ] Toute nouvelle variable a été validée et respecte `variables.md`.
 - [ ] La route Flask rend le bon template et les liens internes utilisent `url_for`.
-- [ ] La page hérite de `base.html` sans dupliquer sa structure commune.
+- [ ] La page hérite de `Base.html` sans dupliquer sa structure commune.
 - [ ] Le titre, le `<h1>`, les sections et les textes français sont explicites.
 - [ ] Le HTML est sémantique et ne contient ni style ni script incorporé.
 - [ ] Les ressources CSS et JavaScript sont chargées au bon endroit avec `url_for`.

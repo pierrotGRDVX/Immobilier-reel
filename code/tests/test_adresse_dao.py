@@ -65,7 +65,7 @@ class AdresseDAOTest(unittest.TestCase):
             AdresseDTO(
                 villeId=1,
                 nomRue="avenue des Fleurs",
-                numeroRue="25",
+                numeroRue="",
             )
         )
 
@@ -74,7 +74,7 @@ class AdresseDAOTest(unittest.TestCase):
         self.assertEqual(
             [adresse.libelle for adresse in adresses],
             [
-                "25 avenue des Fleurs, 69000 Lyon",
+                "avenue des Fleurs, 69000 Lyon",
                 "10 rue de Paris, Appartement 4B, 75001 Paris",
             ],
         )

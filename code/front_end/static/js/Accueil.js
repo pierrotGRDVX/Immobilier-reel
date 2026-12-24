@@ -1,8 +1,8 @@
 const API_URL = "/api/properties";
-const propertyForm = document.querySelector("#property-form");
-const propertyList = document.querySelector("#property-list");
-const formStatus = document.querySelector("#form-status");
-const listStatus = document.querySelector("#list-status");
+const propertyForm = document.querySelector("#formulaire-bien");
+const propertyList = document.querySelector("#liste-biens");
+const formStatus = document.querySelector("#statut-formulaire");
+const listStatus = document.querySelector("#statut-liste");
 const priceFormatter = new Intl.NumberFormat("fr-FR", {
     style: "currency",
     currency: "EUR"
@@ -18,16 +18,17 @@ async function readResponse(response) {
 
 function createPropertyItem(property) {
     const item = document.createElement("li");
-    item.className = "property-card";
+    item.className = "column box";
 
     const title = document.createElement("h3");
+    title.className = "titre-box title is-5";
     title.textContent = property.name;
 
     const address = document.createElement("p");
     address.textContent = property.address;
 
     const details = document.createElement("p");
-    details.className = "property-details";
+    details.className = "has-text-primary has-text-weight-bold";
     details.textContent = `${priceFormatter.format(property.priceEur)} — ${property.surfaceM2} m²`;
 
     item.append(title, address, details);
